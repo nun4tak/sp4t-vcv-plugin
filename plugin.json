@@ -119,6 +119,13 @@
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
+      "slug": "SP4T-Channels-In",
+      "name": "SP4T Channels In",
+      "description": "Ambisonic Multi-Channel Encoder",
+      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-channels-in",
+        "tags": ["Utility", "Polyphonic", "Panning"]
+    },
+    {
       "slug": "SP4T-Channels-Out",
       "name": "SP4T Channels Out",
       "description": "Ambisonic Multi-Channel Decoder",

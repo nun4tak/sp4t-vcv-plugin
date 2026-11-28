@@ -351,8 +351,8 @@
     <rect id="screen" x="1.728" y="11.500" width="45.600" height="34.039" rx="1.072" fill="#0d1017" />
     <text x="24.528" y="51.600" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">LAYOUT</text>
     <rect id="layout-screen" x="10.728" y="52.800" width="27.600" height="6.000" rx="0.8" fill="#0d1017" />
-    <path id="layout-prev-arrow" d="M 8.128,55.800 L 9.328,55.200 L 9.328,56.400 Z" style="fill:#737a83;stroke:none" />
-    <path id="layout-next-arrow" d="M 40.928,55.800 L 39.728,55.200 L 39.728,56.400 Z" style="fill:#737a83;stroke:none" />
+    <path id="layout-prev-arrow" d="M 1.828,55.800 L 3.028,55.200 L 3.028,56.400 Z" style="fill:#737a83;stroke:none" />
+    <path id="layout-next-arrow" d="M 47.228,55.800 L 46.028,55.200 L 46.028,56.400 Z" style="fill:#737a83;stroke:none" />
     <text x="5.228" y="69.000" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">CH</text>
     <text x="16.428" y="69.000" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AZ</text>
     <text x="31.828" y="69.000" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">ELEV</text>
@@ -360,8 +360,8 @@
     <rect id="table-screen" x="1.728" y="70.400" width="45.600" height="29.600" rx="1.072" fill="#0d1017" />
     <text x="8.756" y="107.400" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AMB</text>
     <text x="32.600" y="107.400" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">PAGE</text>
-    <path id="page-prev-arrow" d="M 17.900,114.000 L 19.100,113.400 L 19.100,114.600 Z" style="fill:#737a83;stroke:none" />
-    <path id="page-next-arrow" d="M 47.300,114.000 L 46.100,113.400 L 46.100,114.600 Z" style="fill:#737a83;stroke:none" />
+    <path id="page-prev-arrow" d="M 21.500,114.000 L 22.700,113.400 L 22.700,114.600 Z" style="fill:#737a83;stroke:none" />
+    <path id="page-next-arrow" d="M 43.700,114.000 L 42.500,113.400 L 42.500,114.600 Z" style="fill:#737a83;stroke:none" />
     <rect id="outputs-block" x="49.25" y="11.5" width="20.370" height="109.500" rx="1.374" ry="1.552" style="fill:#bbbec3;stroke:none" />
     <text x="54.350" y="14.550" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">1</text>
     <text x="64.600" y="14.550" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">2</text>
@@ -387,11 +387,11 @@
     <use id="screw-top-right" xlink:href="#ScrewSilver" x="60.96" y="0" width="5.08" height="5.08" />
     <use id="screw-bottom-left" xlink:href="#ScrewSilver" x="5.08" y="123.42" width="5.08" height="5.08" />
     <use id="screw-bottom-right" xlink:href="#ScrewSilver" x="60.96" y="123.42" width="5.08" height="5.08" />
-    <use id="prev-layout-param" xlink:href="#SP4TButton" x="1.832" y="53.154" width="5.292" height="5.292" />
-    <use id="next-layout-param" xlink:href="#SP4TButton" x="41.932" y="53.154" width="5.292" height="5.292" />
+    <use id="prev-layout-param" xlink:href="#SP4TButton" x="3.882" y="53.154" width="5.292" height="5.292" />
+    <use id="next-layout-param" xlink:href="#SP4TButton" x="39.882" y="53.154" width="5.292" height="5.292" />
     <use id="ambi-input" xlink:href="#SP4TAmbiPort" x="4.743" y="109.987" width="8.026" height="8.026" />
-    <use id="prev-page-param" xlink:href="#SP4TButton" x="19.954" y="111.354" width="5.292" height="5.292" />
-    <use id="next-page-param" xlink:href="#SP4TButton" x="39.954" y="111.354" width="5.292" height="5.292" />
+    <use id="prev-page-param" xlink:href="#SP4TButton" x="23.554" y="111.354" width="5.292" height="5.292" />
+    <use id="next-page-param" xlink:href="#SP4TButton" x="36.354" y="111.354" width="5.292" height="5.292" />
     <use id="ch1-output" xlink:href="#PJ301M" x="50.337" y="15.387" width="8.026" height="8.026" />
     <use id="ch2-output" xlink:href="#PJ301M" x="60.587" y="15.387" width="8.026" height="8.026" />
     <use id="ch3-output" xlink:href="#PJ301M" x="50.337" y="26.637" width="8.026" height="8.026" />
@@ -411,10 +411,10 @@
     <use id="poly-output" xlink:href="#PJ301M" x="55.462" y="109.987" width="8.026" height="8.026" />
   </g>
   <g id="leds" inkscape:groupmode="layer" inkscape:label="LEDs">
-    <circle id="page1-led" cx="27.500" cy="114.000" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
-    <circle id="page2-led" cx="30.900" cy="114.000" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
-    <circle id="page3-led" cx="34.300" cy="114.000" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
-    <circle id="page4-led" cx="37.700" cy="114.000" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle id="page1-led" cx="31.100" cy="112.500" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle id="page2-led" cx="34.100" cy="112.500" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle id="page3-led" cx="31.100" cy="115.500" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle id="page4-led" cx="34.100" cy="115.500" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
     <circle id="ch1-led" cx="51.250" cy="13.550" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
     <circle id="ch2-led" cx="61.500" cy="13.550" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
     <circle id="ch3-led" cx="51.250" cy="24.800" r="0.567" style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />

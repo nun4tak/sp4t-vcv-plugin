@@ -24,8 +24,8 @@
     <rect id="screen" x="1.728" y="11.5" width="45.6" height="34.039" rx="1.072" fill="#0d1017" />
     <text x="24.528" y="51.6" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">LAYOUT</text>
     <rect id="layout-screen" x="10.728" y="52.8" width="27.6" height="6" rx="0.8" fill="#0d1017" />
-    <path id="layout-prev-arrow" d="M 8.128,55.8 L 9.328,55.2 L 9.328,56.4 Z" style="fill:#61676f;stroke:none" />
-    <path id="layout-next-arrow" d="M 40.928,55.8 L 39.728,55.2 L 39.728,56.4 Z" style="fill:#61676f;stroke:none" />
+    <path id="layout-prev-arrow" d="M 1.828,55.8 L 3.028,55.2 L 3.028,56.4 Z" style="fill:#61676f;stroke:none" />
+    <path id="layout-next-arrow" d="M 47.228,55.8 L 46.028,55.2 L 46.028,56.4 Z" style="fill:#61676f;stroke:none" />
     <text x="5.228" y="69" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">CH</text>
     <text x="16.428" y="69" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AZ</text>
     <text x="31.828" y="69" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">ELEV</text>
@@ -33,8 +33,8 @@
     <rect id="table-screen" x="1.728" y="70.4" width="45.6" height="29.6" rx="1.072" fill="#0d1017" />
     <text x="8.756" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
     <text x="32.6" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">PAGE</text>
-    <path id="page-prev-arrow" d="M 17.9,114 L 19.1,113.4 L 19.1,114.6 Z" style="fill:#61676f;stroke:none" />
-    <path id="page-next-arrow" d="M 47.3,114 L 46.1,113.4 L 46.1,114.6 Z" style="fill:#61676f;stroke:none" />
+    <path id="page-prev-arrow" d="M 21.5,114 L 22.7,113.4 L 22.7,114.6 Z" style="fill:#61676f;stroke:none" />
+    <path id="page-next-arrow" d="M 43.7,114 L 42.5,113.4 L 42.5,114.6 Z" style="fill:#61676f;stroke:none" />
     <rect id="outputs-block" x="49.25" y="11.5" width="20.37" height="109.5" rx="1.374" ry="1.552" style="fill:#4a5059;stroke:none" />
     <text x="54.35" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">1</text>
     <text x="64.6" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">2</text>
@@ -55,11 +55,11 @@
     <text x="59.475" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">POLY</text>
   </g>
   <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
-    <circle id="prev-layout-param" inkscape:label="prev-layout-param" cx="4.478" cy="55.8" r="2.646" fill="#ff0000" />
-    <circle id="next-layout-param" inkscape:label="next-layout-param" cx="44.578" cy="55.8" r="2.646" fill="#ff0000" />
+    <circle id="prev-layout-param" inkscape:label="prev-layout-param" cx="6.528" cy="55.8" r="2.646" fill="#ff0000" />
+    <circle id="next-layout-param" inkscape:label="next-layout-param" cx="42.528" cy="55.8" r="2.646" fill="#ff0000" />
     <circle id="ambi-input" inkscape:label="ambi-input" cx="8.756" cy="114" r="4.013" fill="#00ff00" />
-    <circle id="prev-page-param" inkscape:label="prev-page-param" cx="22.6" cy="114" r="2.646" fill="#ff0000" />
-    <circle id="next-page-param" inkscape:label="next-page-param" cx="42.6" cy="114" r="2.646" fill="#ff0000" />
+    <circle id="prev-page-param" inkscape:label="prev-page-param" cx="26.2" cy="114" r="2.646" fill="#ff0000" />
+    <circle id="next-page-param" inkscape:label="next-page-param" cx="39" cy="114" r="2.646" fill="#ff0000" />
     <circle id="ch1-output" inkscape:label="ch1-output" cx="54.35" cy="19.4" r="4.013" fill="#0000ff" />
     <circle id="ch2-output" inkscape:label="ch2-output" cx="64.6" cy="19.4" r="4.013" fill="#0000ff" />
     <circle id="ch3-output" inkscape:label="ch3-output" cx="54.35" cy="30.65" r="4.013" fill="#0000ff" />
@@ -93,9 +93,9 @@
     <circle id="ch14-led" inkscape:label="ch14-led" cx="61.5" cy="81.05" r="0.567" fill="#ff00ff" />
     <circle id="ch15-led" inkscape:label="ch15-led" cx="51.25" cy="92.3" r="0.567" fill="#ff00ff" />
     <circle id="ch16-led" inkscape:label="ch16-led" cx="61.5" cy="92.3" r="0.567" fill="#ff00ff" />
-    <circle id="page1-led" inkscape:label="page1-led" cx="27.5" cy="114" r="0.567" fill="#ff00ff" />
-    <circle id="page2-led" inkscape:label="page2-led" cx="30.9" cy="114" r="0.567" fill="#ff00ff" />
-    <circle id="page3-led" inkscape:label="page3-led" cx="34.3" cy="114" r="0.567" fill="#ff00ff" />
-    <circle id="page4-led" inkscape:label="page4-led" cx="37.7" cy="114" r="0.567" fill="#ff00ff" />
+    <circle id="page1-led" inkscape:label="page1-led" cx="31.1" cy="112.5" r="0.567" fill="#ff00ff" />
+    <circle id="page2-led" inkscape:label="page2-led" cx="34.1" cy="112.5" r="0.567" fill="#ff00ff" />
+    <circle id="page3-led" inkscape:label="page3-led" cx="31.1" cy="115.5" r="0.567" fill="#ff00ff" />
+    <circle id="page4-led" inkscape:label="page4-led" cx="34.1" cy="115.5" r="0.567" fill="#ff00ff" />
   </g>
 </svg>

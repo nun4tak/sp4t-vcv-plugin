@@ -121,6 +121,8 @@ which contain information across more than one axis (figure 1).
 - **SP4T Stereo In** — Ambisonic encoder for one panned mono or stereo source.
 - **SP4T Source4 In** — Ambisonic encoder for up to four point sources, or 64
   with polyphonic cables.
+- **SP4T Channels In** — Encodes up to 16 channels of a speaker or microphone
+  layout into a sound field.
 
 ### Decoders
 
