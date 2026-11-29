@@ -1,6 +1,7 @@
 #include "MicPatternDisplay.hpp"
 
 #include "AmbisonicDisplay.hpp"
+#include "PolarPattern.hpp"
 #include "ScreenStyle.hpp"
 #include "SphericalCoordinates.hpp"
 
@@ -38,15 +39,11 @@ const NVGcolor MIC_RIGHT = nvgRGB(0xf0, 0x71, 0x78);
 const NVGcolor MIC_MID = nvgRGB(0xff, 0xb4, 0x54);
 const NVGcolor MIC_SIDE = nvgRGB(0xd2, 0xa6, 0xff);
 
-/** A lobe of inverted polarity is dashed, and fainter still. */
+/** A lobe of inverted polarity is dashed, and fainter still: this plot is too
+ * small for a dim plain line to read on its own. */
 const float INVERTED_ALPHA = 0.7f;
-const float DASH_LENGTH = 5.f;
-const float DASH_GAP = 3.5f;
 
 const float PATTERN_WIDTH = 1.4f;
-
-/** Samples of a polar curve, i.e. one every two degrees. */
-const int NUM_PATTERN_STEPS = 180;
 
 const char* const MODE_NAMES[AmbiMicPairDecoder::MODES_LEN] = {"X/Y", "M/S"};
 
@@ -57,56 +54,6 @@ int longestPatternText() {
 	for (int i = 0; i < NUM_NAMED_MIC_PATTERNS; i++)
 		longest = std::max(longest, std::strlen(NAMED_MIC_PATTERNS[i].abbreviation));
 	return (int) longest + 1;
-}
-
-/** One run of a polar curve: plain for the polarity of the pattern, dashed and
- * fainter for an inverted lobe. nanovg has no dash support, so the dashes are
- * stroked one by one along the polyline. */
-void strokeRun(NVGcontext* vg, const Vec* points, int n, NVGcolor color, bool positive) {
-	if (n < 2)
-		return;
-	nvgStrokeColor(vg, nvgTransRGBAf(color, positive ? 1.f : INVERTED_ALPHA));
-	nvgBeginPath(vg);
-	nvgMoveTo(vg, points[0].x, points[0].y);
-
-	if (positive) {
-		for (int i = 1; i < n; i++)
-			nvgLineTo(vg, points[i].x, points[i].y);
-		nvgStroke(vg);
-		return;
-	}
-
-	// `left` is how much of the current dash, or of the gap after it, is still
-	// to run; the pen turns over wherever that falls inside a segment.
-	bool penDown = true;
-	float left = DASH_LENGTH;
-	for (int i = 1; i < n; i++) {
-		Vec from = points[i - 1];
-		Vec to = points[i];
-		float remaining = to.minus(from).norm();
-		if (remaining <= 0.f)
-			continue;
-		while (remaining > left) {
-			Vec p = from.plus(to.minus(from).mult(left / remaining));
-			if (penDown) {
-				nvgLineTo(vg, p.x, p.y);
-				nvgStroke(vg);
-			}
-			else {
-				nvgBeginPath(vg);
-				nvgMoveTo(vg, p.x, p.y);
-			}
-			penDown = !penDown;
-			remaining -= left;
-			from = p;
-			left = penDown ? DASH_LENGTH : DASH_GAP;
-		}
-		left -= remaining;
-		if (penDown)
-			nvgLineTo(vg, to.x, to.y);
-	}
-	if (penDown)
-		nvgStroke(vg);
 }
 
 } // namespace
@@ -271,47 +218,13 @@ void MicPatternDisplay::drawPattern(NVGcontext* vg, Vec c, float radius, NVGcolo
 		return Vec(c.x - std::sin(azimuth) * gain * radius, c.y - std::cos(azimuth) * gain * radius);
 	};
 
-	// Where the curve first goes through zero, if it does at all. Walking from
-	// there keeps every lobe in one piece; a curve that keeps its polarity is
-	// one closed loop instead.
-	int start = 0;
-	bool split = false;
-	for (int i = 0; i < NUM_PATTERN_STEPS && !split; i++) {
-		if ((gainAt(i) >= 0.f) != (gainAt((i + 1) % NUM_PATTERN_STEPS) >= 0.f)) {
-			start = (i + 1) % NUM_PATTERN_STEPS;
-			split = true;
-		}
-	}
-	// A split curve ends on the zero its last lobe runs into; a loop has to
-	// come back to the sample it started from.
-	int lastStep = split ? NUM_PATTERN_STEPS - 1 : NUM_PATTERN_STEPS;
+	const NVGcolor noFill = nvgRGBA(0, 0, 0, 0);
+	PatternStyle style = {color, noFill, nvgTransRGBAf(color, INVERTED_ALPHA), noFill, true};
 
 	nvgStrokeWidth(vg, PATTERN_WIDTH);
 	nvgLineJoin(vg, NVG_ROUND);
 	nvgLineCap(vg, NVG_ROUND);
-
-	// Each lobe is laid out before being stroked, so that its dashes can be
-	// walked along it. The two spare points are the center it grows out of and
-	// the one it runs back into.
-	Vec run[NUM_PATTERN_STEPS + 3];
-	int n = 0;
-	bool positive = true;
-	for (int k = 0; k <= lastStep; k++) {
-		int i = (start + k) % NUM_PATTERN_STEPS;
-		float gain = gainAt(i);
-		if (n == 0) {
-			positive = gain >= 0.f;
-			if (split)
-				run[n++] = c;
-		}
-		run[n++] = pointAt(i, std::fabs(gain));
-
-		if (k == lastStep || (gainAt((i + 1) % NUM_PATTERN_STEPS) >= 0.f) != positive) {
-			run[n++] = split ? c : run[0];
-			strokeRun(vg, run, n, color, positive);
-			n = 0;
-		}
-	}
+	strokePolarCurve(vg, c, style, gainAt, pointAt);
 }
 
 

@@ -24,10 +24,8 @@ const float TD5_A = 31.7174744f;
 const float TD5_B = 58.2825256f;
 const float TD5_C = 121.7174744f;
 
-} // namespace
-
-
-const ChannelLayout::Preset ChannelLayout::PRESETS[] = {
+/** The layouts of Channels Out and Channels In. */
+const ChannelLayout::Preset CHANNEL_PRESETS[] = {
 	{"Stereo", 2, {{30, 0, false}, {-30, 0, false}}},
 	{"LCR", 3, {{30, 0, false}, {-30, 0, false}, {0, 0, false}}},
 	{"Quad", 4, {{45, 0, false}, {-45, 0, false}, {135, 0, false}, {-135, 0, false}}},
@@ -190,32 +188,51 @@ const ChannelLayout::Preset ChannelLayout::PRESETS[] = {
 	  {-90, -TD5_B, false}}},
 };
 
-const int ChannelLayout::NUM_PRESETS = (int) (sizeof(PRESETS) / sizeof(PRESETS[0]));
-/** The layout a new module starts with, and what "Initialize" goes back to. */
-const int ChannelLayout::DEFAULT_PRESET = 2; // Quad
-
-
-namespace {
+/** The beams of Beams Out: the geometries of Ambisonic microphone arrays,
+ * under generic names. Each one holds the directions of the channel preset of
+ * the same solid, in the same order, so that a beam layout and a speaker
+ * layout of one solid match channel by channel; arrays of more capsules than
+ * the sixteen beams of the module are left out. */
+const ChannelLayout::Preset BEAM_PRESETS[] = {
+	{"Tetrahedral",
+	 4,
+	 {{45, CUBE_ELEV, false}, {-45, -CUBE_ELEV, false}, {135, -CUBE_ELEV, false}, {-135, CUBE_ELEV, false}}},
+	{"Octahedral",
+	 6,
+	 {{0, 0, false}, {90, 0, false}, {180, 0, false}, {-90, 0, false}, {0, 90, false}, {0, -90, false}}},
+	{"Cubic",
+	 8,
+	 {{45, CUBE_ELEV, false},
+	  {-45, CUBE_ELEV, false},
+	  {135, CUBE_ELEV, false},
+	  {-135, CUBE_ELEV, false},
+	  {45, -CUBE_ELEV, false},
+	  {-45, -CUBE_ELEV, false},
+	  {135, -CUBE_ELEV, false},
+	  {-135, -CUBE_ELEV, false}}},
+	{"Icosahedral",
+	 12,
+	 {{0, 90, false},
+	  {0, ICO_ELEV, false},
+	  {72, ICO_ELEV, false},
+	  {144, ICO_ELEV, false},
+	  {-144, ICO_ELEV, false},
+	  {-72, ICO_ELEV, false},
+	  {36, -ICO_ELEV, false},
+	  {108, -ICO_ELEV, false},
+	  {180, -ICO_ELEV, false},
+	  {-108, -ICO_ELEV, false},
+	  {-36, -ICO_ELEV, false},
+	  {0, -90, false}}},
+};
 
 /** Dimmer than SCREEN_TEXT_DIM: the rows that carry nothing. */
 const NVGcolor UNUSED_COLOR = nvgRGB(0x4d, 0x53, 0x5c);
 
-/** Columns of the channel table, relative to its left edge: centre and width,
- * in mm. */
-struct Column {
-	float centre;
-	float width;
-};
-const Column COLUMN_CH = {3.5f, 7.0f};
-const Column COLUMN_AZ = {14.7f, 13.6f};
-const Column COLUMN_ELEV = {30.1f, 13.6f};
-const Column COLUMN_LFE = {41.7f, 7.6f};
-
 const float VALUE_FONT_SIZE = 10.5f;
 
 /** Sets a parameter, recording the change so that it can be undone. */
-void setParam(ChannelLayout* layout, int paramId, float value, history::ComplexAction* group) {
-	Module* module = layout->module;
+void setParam(Module* module, int paramId, float value, history::ComplexAction* group) {
 	float oldValue = module->params[paramId].getValue();
 	if (oldValue == value)
 		return;
@@ -230,7 +247,7 @@ void setParam(ChannelLayout* layout, int paramId, float value, history::ComplexA
 }
 
 /** Runs `edit` over the parameters as one undoable step. */
-template <typename Edit> void editChannels(ChannelLayout* layout, const std::string& name, const Edit& edit) {
+template <typename Edit> void editParams(const std::string& name, const Edit& edit) {
 	history::ComplexAction* group = new history::ComplexAction;
 	group->name = name;
 	edit(group);
@@ -273,39 +290,77 @@ float drawCentered(NVGcontext* vg, const std::string& text, Vec centre, float fo
 
 const NVGcolor CHANNEL_COLOR = nvgRGB(0xd4, 0xbf, 0xff);
 const NVGcolor CHANNEL_LFE_COLOR = nvgRGB(0xff, 0xb4, 0x54);
+const NVGcolor BEAM_COLOR = nvgRGB(0xaa, 0xd9, 0x4c);
 
-const float CHANNEL_TABLE_W = 45.6f;
-const float CHANNEL_TABLE_H = 29.6f;
+const ChannelLayout::Style ChannelLayout::CHANNEL_STYLE = {
+	CHANNEL_PRESETS,
+	(int) (sizeof(CHANNEL_PRESETS) / sizeof(CHANNEL_PRESETS[0])),
+	2, // Quad
+	true,
+	"Channel",
+	"NO DIRECTIONAL CHANNEL",
+	CHANNEL_COLOR,
+	45.6f,
+	29.6f,
+	{3.5f, 7.0f},
+	{14.7f, 13.6f},
+	{30.1f, 13.6f},
+	{41.7f, 7.6f},
+};
 
-namespace {
-const float ROW_H = CHANNEL_TABLE_H / ChannelLayout::ROWS_PER_PAGE;
-} // namespace
+const ChannelLayout::Style ChannelLayout::BEAM_STYLE = {
+	BEAM_PRESETS,
+	(int) (sizeof(BEAM_PRESETS) / sizeof(BEAM_PRESETS[0])),
+	0, // Tetrahedral
+	false,
+	"Beam",
+	"NO BEAM",
+	BEAM_COLOR,
+	45.6f,
+	26.2f,
+	{4.0f, 8.0f},
+	{17.4f, 16.0f},
+	{36.2f, 16.0f},
+	{0.f, 0.f},
+};
+
+
+void setParamUndoable(Module* module, int paramId, float value, const std::string& name) {
+	if (!module)
+		return;
+	editParams(name, [&](history::ComplexAction* group) { setParam(module, paramId, value, group); });
+}
 
 
 // ------------------------------------------------------------- the layout ---
 
-void ChannelLayout::config(Module* module, int azParam, int elevParam, int stateParam) {
+void ChannelLayout::config(Module* module, int azParam, int elevParam, int stateParam, const Style& style) {
 	this->module = module;
 	this->azParam = azParam;
 	this->elevParam = elevParam;
 	this->stateParam = stateParam;
-	lastPreset = DEFAULT_PRESET;
+	this->style = &style;
+	lastPreset = style.defaultPreset;
 
-	const Preset& preset = PRESETS[DEFAULT_PRESET];
+	const Preset& preset = style.presets[style.defaultPreset];
+	std::vector<std::string> states = {"Unused", style.item};
+	if (style.lfe)
+		states = {"Unused", "Directional", "LFE", "LFE"};
+
 	for (int c = 0; c < NUM_CHANNELS; c++) {
 		bool used = c < preset.numChannels;
 		float az = used ? preset.channels[c].azimuth : 0.f;
 		float elev = used ? preset.channels[c].elevation : 0.f;
 		int initial = !used ? UNUSED : (preset.channels[c].lfe ? LFE : DIRECTIONAL);
 
-		module->configParam(azParam + c, -180.f, 180.f, az, string::f("Channel %d azimuth", c + 1), "°");
-		module->configParam(elevParam + c, -90.f, 90.f, elev, string::f("Channel %d elevation", c + 1), "°");
+		module->configParam(azParam + c, -180.f, 180.f, az, string::f("%s %d azimuth", style.item, c + 1), "°");
+		module->configParam(elevParam + c, -90.f, 90.f, elev, string::f("%s %d elevation", style.item, c + 1), "°");
 		module->configSwitch(stateParam + c,
 		                     0.f,
-		                     (float) (NUM_STATES - 1),
+		                     (float) (states.size() - 1),
 		                     (float) initial,
-		                     string::f("Channel %d", c + 1),
-		                     {"Unused", "Directional", "LFE", "LFE"});
+		                     string::f("%s %d", style.item, c + 1),
+		                     states);
 
 		// A layout is typed in, not rolled: "Randomize" leaves it alone.
 		module->paramQuantities[azParam + c]->randomizeEnabled = false;
@@ -318,7 +373,7 @@ void ChannelLayout::config(Module* module, int azParam, int elevParam, int state
 int ChannelLayout::state(int channel) {
 	if (module)
 		return (int) std::round(module->params[stateParam + channel].getValue());
-	const Preset& preset = PRESETS[DEFAULT_PRESET];
+	const Preset& preset = style->presets[style->defaultPreset];
 	if (channel >= preset.numChannels)
 		return UNUSED;
 	return preset.channels[channel].lfe ? LFE : DIRECTIONAL;
@@ -328,7 +383,7 @@ int ChannelLayout::state(int channel) {
 float ChannelLayout::angle(int channel, bool elevation) {
 	if (module)
 		return module->params[(elevation ? elevParam : azParam) + channel].getValue();
-	const Preset& preset = PRESETS[DEFAULT_PRESET];
+	const Preset& preset = style->presets[style->defaultPreset];
 	if (channel >= preset.numChannels)
 		return 0.f;
 	return elevation ? preset.channels[channel].elevation : preset.channels[channel].azimuth;
@@ -349,7 +404,7 @@ namespace {
 
 /** Whether the channels hold the layout of preset `p`. */
 bool presetMatches(ChannelLayout* layout, int p) {
-	const ChannelLayout::Preset& preset = ChannelLayout::PRESETS[p];
+	const ChannelLayout::Preset& preset = layout->style->presets[p];
 	bool match = true;
 	for (int c = 0; c < ChannelLayout::NUM_CHANNELS && match; c++) {
 		int state = layout->state(c);
@@ -376,12 +431,12 @@ bool presetMatches(ChannelLayout* layout, int p) {
 
 int ChannelLayout::matchingPreset() {
 	if (!module)
-		return DEFAULT_PRESET;
+		return style->defaultPreset;
 	// The preset the layout was loaded from wins, so that picking one of two
 	// presets holding the same layout shows the name that was picked.
-	if (lastPreset >= 0 && lastPreset < NUM_PRESETS && presetMatches(this, lastPreset))
+	if (lastPreset >= 0 && lastPreset < style->numPresets && presetMatches(this, lastPreset))
 		return lastPreset;
-	for (int p = 0; p < NUM_PRESETS; p++) {
+	for (int p = 0; p < style->numPresets; p++) {
 		if (presetMatches(this, p))
 			return p;
 	}
@@ -390,34 +445,42 @@ int ChannelLayout::matchingPreset() {
 
 
 void ChannelLayout::apply(int index) {
-	if (!module || index < 0 || index >= NUM_PRESETS)
+	if (!module || index < 0 || index >= style->numPresets)
 		return;
-	const Preset& preset = PRESETS[index];
+	const Preset& preset = style->presets[index];
 	lastPreset = index;
-	editChannels(this, string::f("load %s layout", preset.name), [&](history::ComplexAction* group) {
+	editParams(string::f("load %s layout", preset.name), [&](history::ComplexAction* group) {
 		for (int c = 0; c < NUM_CHANNELS; c++) {
 			bool used = c < preset.numChannels;
 			int next = !used ? UNUSED : (preset.channels[c].lfe ? LFE : DIRECTIONAL);
-			setParam(this, azParam + c, used ? preset.channels[c].azimuth : 0.f, group);
-			setParam(this, elevParam + c, used ? preset.channels[c].elevation : 0.f, group);
-			setParam(this, stateParam + c, (float) next, group);
+			setParam(module, azParam + c, used ? preset.channels[c].azimuth : 0.f, group);
+			setParam(module, elevParam + c, used ? preset.channels[c].elevation : 0.f, group);
+			setParam(module, stateParam + c, (float) next, group);
 		}
 	});
+}
+
+
+void ChannelLayout::stepPreset(int delta) {
+	int current = matchingPreset();
+	if (current < 0)
+		apply(delta > 0 ? 0 : style->numPresets - 1);
+	else
+		apply((current + delta + style->numPresets) % style->numPresets);
 }
 
 
 void ChannelLayout::clear(int channel) {
 	if (!module)
 		return;
-	editChannels(this, "clear channel", [&](history::ComplexAction* group) {
-		setParam(this, stateParam + channel, (float) UNUSED, group);
-	});
+	editParams(string::f("clear %s", string::lowercase(style->item)),
+	           [&](history::ComplexAction* group) { setParam(module, stateParam + channel, (float) UNUSED, group); });
 }
 
 
 void ChannelLayout::reset() {
 	page = 0;
-	lastPreset = DEFAULT_PRESET;
+	lastPreset = style->defaultPreset;
 }
 
 
@@ -433,7 +496,7 @@ void ChannelLayout::fromJson(json_t* rootJ) {
 		page = math::clamp((int) json_integer_value(pageJ), 0, (int) NUM_PAGES - 1);
 	json_t* lastPresetJ = json_object_get(rootJ, "lastPreset");
 	if (lastPresetJ)
-		lastPreset = math::clamp((int) json_integer_value(lastPresetJ), -1, NUM_PRESETS - 1);
+		lastPreset = math::clamp((int) json_integer_value(lastPresetJ), -1, style->numPresets - 1);
 }
 
 
@@ -512,12 +575,13 @@ struct ChannelAngleField : LedDisplayTextField {
 		int c = channel;
 		int angle = angleParam();
 		int other = otherParam();
-		editChannels(l, "set channel angle", [&](history::ComplexAction* group) {
-			setParam(l, angle, value, group);
+		Module* module = l->module;
+		editParams(string::f("set %s angle", string::lowercase(l->style->item)), [&](history::ComplexAction* group) {
+			setParam(module, angle, value, group);
 			// A row is never half set: the other angle starts at zero.
 			if (wasUnused) {
-				setParam(l, other, 0.f, group);
-				setParam(l, l->stateParam + c, (float) ChannelLayout::DIRECTIONAL, group);
+				setParam(module, other, 0.f, group);
+				setParam(module, l->stateParam + c, (float) ChannelLayout::DIRECTIONAL, group);
 			}
 		});
 		refresh();
@@ -589,9 +653,9 @@ struct ChannelLfeCell : OpaqueWidget {
 
 		ChannelLayout* l = layout;
 		int c = channel;
-		editChannels(l, "toggle LFE channel", [&](history::ComplexAction* group) {
-			setParam(l, l->stateParam + c, (float) next, group);
-		});
+		Module* module = l->module;
+		editParams("toggle LFE channel",
+		           [&](history::ComplexAction* group) { setParam(module, l->stateParam + c, (float) next, group); });
 	}
 
 	void onButton(const ButtonEvent& e) override;
@@ -614,7 +678,8 @@ struct ChannelTableRow : OpaqueWidget {
 		channel = c;
 		azField->channel = c;
 		elevField->channel = c;
-		lfeCell->channel = c;
+		if (lfeCell)
+			lfeCell->channel = c;
 		// The text follows the channel at once: a field that is deselected
 		// after the page has turned would otherwise commit the text of the
 		// channel it used to show into the one it now shows.
@@ -628,20 +693,27 @@ struct ChannelTableRow : OpaqueWidget {
 
 
 ChannelTable::ChannelTable(ChannelLayout* layout) : layout(layout) {
-	box.size = mm2px(Vec(CHANNEL_TABLE_W, CHANNEL_TABLE_H));
+	const ChannelLayout::Style& style = *layout->style;
+	const float rowHeight = style.height / ChannelLayout::ROWS_PER_PAGE;
+	box.size = mm2px(Vec(style.width, style.height));
+
+	// A cell of a row, placed in one of the columns of the table.
+	auto place = [&](widget::Widget* cell, const ChannelLayout::Column& column) {
+		cell->box.size = mm2px(Vec(column.width, rowHeight));
+		cell->box.pos = Vec(mm2px(column.centre - column.width / 2.f), 0);
+	};
 
 	for (int r = 0; r < ChannelLayout::ROWS_PER_PAGE; r++) {
 		ChannelTableRow* row = new ChannelTableRow;
 		row->layout = layout;
 		row->table = this;
-		row->box.pos = Vec(0, mm2px(r * ROW_H));
-		row->box.size = Vec(box.size.x, mm2px(ROW_H));
+		row->box.pos = Vec(0, mm2px(r * rowHeight));
+		row->box.size = Vec(box.size.x, mm2px(rowHeight));
 
 		ChannelAngleField* az = new ChannelAngleField;
 		az->layout = layout;
 		az->table = this;
-		az->box.size = mm2px(Vec(COLUMN_AZ.width, ROW_H));
-		az->box.pos = Vec(mm2px(COLUMN_AZ.centre - COLUMN_AZ.width / 2.f), 0);
+		place(az, style.azimuthColumn);
 		row->azField = az;
 		row->addChild(az);
 
@@ -649,18 +721,19 @@ ChannelTable::ChannelTable(ChannelLayout* layout) : layout(layout) {
 		elev->layout = layout;
 		elev->table = this;
 		elev->elevation = true;
-		elev->box.size = mm2px(Vec(COLUMN_ELEV.width, ROW_H));
-		elev->box.pos = Vec(mm2px(COLUMN_ELEV.centre - COLUMN_ELEV.width / 2.f), 0);
+		place(elev, style.elevationColumn);
 		row->elevField = elev;
 		row->addChild(elev);
 
-		ChannelLfeCell* lfe = new ChannelLfeCell;
-		lfe->layout = layout;
-		lfe->table = this;
-		lfe->box.size = mm2px(Vec(COLUMN_LFE.width, ROW_H));
-		lfe->box.pos = Vec(mm2px(COLUMN_LFE.centre - COLUMN_LFE.width / 2.f), 0);
-		row->lfeCell = lfe;
-		row->addChild(lfe);
+		// Only the tables that have LFE channels have a column to toggle them.
+		if (style.lfe) {
+			ChannelLfeCell* lfe = new ChannelLfeCell;
+			lfe->layout = layout;
+			lfe->table = this;
+			place(lfe, style.lfeColumn);
+			row->lfeCell = lfe;
+			row->addChild(lfe);
+		}
 
 		rows[r] = row;
 		addChild(row);
@@ -830,10 +903,11 @@ void ChannelTableRow::onButton(const ButtonEvent& e) {
 
 	if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_RIGHT && layout->module) {
 		ui::Menu* menu = createMenu();
-		menu->addChild(createMenuLabel(string::f("Channel %d", channel + 1)));
+		menu->addChild(createMenuLabel(string::f("%s %d", layout->style->item, channel + 1)));
 		ChannelLayout* l = layout;
 		int target = channel;
-		menu->addChild(createMenuItem("Clear channel", "", [l, target]() { l->clear(target); }));
+		menu->addChild(createMenuItem(
+			string::f("Clear %s", string::lowercase(l->style->item)), "", [l, target]() { l->clear(target); }));
 		e.consume(this);
 		return;
 	}
@@ -851,7 +925,7 @@ void ChannelTableRow::drawLayer(const DrawArgs& args, int layer) {
 		NVGcolor color = rowState == ChannelLayout::UNUSED ? UNUSED_COLOR : SCREEN_TEXT_DIM;
 		drawCentered(args.vg,
 		             string::f("%d", channel + 1),
-		             Vec(mm2px(COLUMN_CH.centre), box.size.y / 2.f),
+		             Vec(mm2px(layout->style->numberColumn.centre), box.size.y / 2.f),
 		             VALUE_FONT_SIZE,
 		             color);
 	}
@@ -869,7 +943,7 @@ ChannelLayoutChoice::ChannelLayoutChoice() {
 
 void ChannelLayoutChoice::step() {
 	int preset = layout->matchingPreset();
-	text = preset < 0 ? "Custom" : ChannelLayout::PRESETS[preset].name;
+	text = preset < 0 ? "Custom" : layout->style->presets[preset].name;
 	LedDisplayChoice::step();
 }
 
@@ -913,7 +987,7 @@ void ChannelScreenNote::drawLayer(const DrawArgs& args, int layer) {
 		         SCREEN_TEXT_DIM,
 		         NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE,
 		         box.size.div(2),
-		         "NO DIRECTIONAL CHANNEL");
+		         layout->style->emptyNote);
 	if (!lfe.empty())
 		drawText(args.vg,
 		         LABEL_FONT,
@@ -933,16 +1007,16 @@ void fillChannelDisplay(ChannelLayout* layout, AmbisonicDisplay* display) {
 		if (layout->state(c) != ChannelLayout::DIRECTIONAL)
 			continue;
 		Direction direction = {layout->angle(c, false), layout->angle(c, true)};
-		display->sources.push_back({direction, string::f("%d", c + 1), CHANNEL_COLOR});
+		display->sources.push_back({direction, string::f("%d", c + 1), layout->style->color});
 	}
 }
 
 
 void appendLayoutMenu(Menu* menu, ChannelLayout* layout) {
 	int current = layout->matchingPreset();
-	for (int p = 0; p < ChannelLayout::NUM_PRESETS; p++)
+	for (int p = 0; p < layout->style->numPresets; p++)
 		menu->addChild(createCheckMenuItem(
-			ChannelLayout::PRESETS[p].name, "", [=]() { return p == current; }, [=]() { layout->apply(p); }));
+			layout->style->presets[p].name, "", [=]() { return p == current; }, [=]() { layout->apply(p); }));
 }
 
 

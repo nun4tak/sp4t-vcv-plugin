@@ -133,6 +133,8 @@ which contain information across more than one axis (figure 1).
 - **SP4T UHJ Out** — Decodes the sound field to two-channel UHJ stereo.
 - **SP4T Channels Out** — Decodes the sound field to a layout of up to 16
   output channels (speakers, virtual microphones, LFE).
+- **SP4T Beams Out** — Decodes the sound field with up to 16 virtual
+  microphones (beams) pointed in arbitrary directions.
 
 ### Processors
 

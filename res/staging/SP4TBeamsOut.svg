@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T Beams Out panel, light theme. 14 HP. Units: mm.
+     Components layer holds VCV Rack placeholders (see
+     https://vcvrack.com/manual/Panel#Adding-components); it is
+     removed when the production panel is exported. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="71.12mm" height="128.5mm" viewBox="0 0 71.12 128.5">
+  <defs id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TButton_0.svg (released position) -->
+  </defs>
+  <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
+    <rect id="background" x="0" y="0" width="71.12" height="128.5" fill="#d8dbdf" />
+    <!-- just under the top screws -->
+    <text id="title" x="35.56" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#2b3038">SP<tspan fill="#22a4e6" id="title-accent">4</tspan>T · BEAMS OUT</text>
+    <!-- between the bottom screws -->
+    <text id="brand" x="35.56" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#3a4049">\nu.na.tak\</text>
+    <!-- Screens (#0d1017): 3D view (same size and place as Channels Out:
+         beam directions in Ayu green, beam pattern inset in the bottom-left
+         corner), layout name, beam order and beam pattern (LedDisplayChoice),
+         beam table (16 rows, 4 per page: beam number, AZ and ELEV text
+         fields). Their content is drawn by the module widget. -->
+    <rect id="screen" x="1.728" y="11.5" width="45.6" height="34.039" rx="1.072" fill="#0d1017" />
+    <text x="24.528" y="50" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">LAYOUT</text>
+    <rect id="layout-screen" x="10.728" y="51" width="27.6" height="6" rx="0.8" fill="#0d1017" />
+    <path id="layout-prev-arrow" d="M 1.828,54 L 3.028,53.4 L 3.028,54.6 Z" style="fill:#737a83;stroke:none" />
+    <path id="layout-next-arrow" d="M 47.228,54 L 46.028,53.4 L 46.028,54.6 Z" style="fill:#737a83;stroke:none" />
+    <text x="8.756" y="61.8" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">ORDER</text>
+    <rect id="order-screen" x="1.728" y="63" width="14.056" height="6" rx="0.8" fill="#0d1017" />
+    <text x="32.628" y="61.8" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">PATTERN</text>
+    <rect id="pattern-screen" x="17.928" y="63" width="29.4" height="6" rx="0.8" fill="#0d1017" />
+    <text x="5.728" y="74" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">BEAM</text>
+    <text x="19.128" y="74" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AZ</text>
+    <text x="37.928" y="74" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">ELEV</text>
+    <rect id="table-screen" x="1.728" y="75.4" width="45.6" height="26.2" rx="1.072" fill="#0d1017" />
+    <text x="8.756" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AMB</text>
+    <text x="32.6" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">PAGE</text>
+    <path id="page-prev-arrow" d="M 21.5,114 L 22.7,113.4 L 22.7,114.6 Z" style="fill:#737a83;stroke:none" />
+    <path id="page-next-arrow" d="M 43.7,114 L 42.5,113.4 L 42.5,114.6 Z" style="fill:#737a83;stroke:none" />
+    <rect id="outputs-block" x="49.25" y="11.5" width="20.37" height="109.5" rx="1.374" ry="1.552" style="fill:#bbbec3;stroke:none" />
+    <text x="54.35" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">1</text>
+    <text x="64.6" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">2</text>
+    <text x="54.35" y="25.8" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">3</text>
+    <text x="64.6" y="25.8" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">4</text>
+    <text x="54.35" y="37.05" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">5</text>
+    <text x="64.6" y="37.05" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">6</text>
+    <text x="54.35" y="48.3" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">7</text>
+    <text x="64.6" y="48.3" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">8</text>
+    <text x="54.35" y="59.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">9</text>
+    <text x="64.6" y="59.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">10</text>
+    <text x="54.35" y="70.8" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">11</text>
+    <text x="64.6" y="70.8" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">12</text>
+    <text x="54.35" y="82.05" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">13</text>
+    <text x="64.6" y="82.05" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">14</text>
+    <text x="54.35" y="93.3" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">15</text>
+    <text x="64.6" y="93.3" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">16</text>
+    <text x="59.475" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">POLY</text>
+  </g>
+  <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
+    <circle id="prev-layout-param" inkscape:label="prev-layout-param" cx="6.528" cy="54" r="2.646" fill="#ff0000" />
+    <circle id="next-layout-param" inkscape:label="next-layout-param" cx="42.528" cy="54" r="2.646" fill="#ff0000" />
+    <circle id="ambi-input" inkscape:label="ambi-input" cx="8.756" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="prev-page-param" inkscape:label="prev-page-param" cx="26.2" cy="114" r="2.646" fill="#ff0000" />
+    <circle id="next-page-param" inkscape:label="next-page-param" cx="39" cy="114" r="2.646" fill="#ff0000" />
+    <circle id="beam1-output" inkscape:label="beam1-output" cx="54.35" cy="19.4" r="4.013" fill="#0000ff" />
+    <circle id="beam2-output" inkscape:label="beam2-output" cx="64.6" cy="19.4" r="4.013" fill="#0000ff" />
+    <circle id="beam3-output" inkscape:label="beam3-output" cx="54.35" cy="30.65" r="4.013" fill="#0000ff" />
+    <circle id="beam4-output" inkscape:label="beam4-output" cx="64.6" cy="30.65" r="4.013" fill="#0000ff" />
+    <circle id="beam5-output" inkscape:label="beam5-output" cx="54.35" cy="41.9" r="4.013" fill="#0000ff" />
+    <circle id="beam6-output" inkscape:label="beam6-output" cx="64.6" cy="41.9" r="4.013" fill="#0000ff" />
+    <circle id="beam7-output" inkscape:label="beam7-output" cx="54.35" cy="53.15" r="4.013" fill="#0000ff" />
+    <circle id="beam8-output" inkscape:label="beam8-output" cx="64.6" cy="53.15" r="4.013" fill="#0000ff" />
+    <circle id="beam9-output" inkscape:label="beam9-output" cx="54.35" cy="64.4" r="4.013" fill="#0000ff" />
+    <circle id="beam10-output" inkscape:label="beam10-output" cx="64.6" cy="64.4" r="4.013" fill="#0000ff" />
+    <circle id="beam11-output" inkscape:label="beam11-output" cx="54.35" cy="75.65" r="4.013" fill="#0000ff" />
+    <circle id="beam12-output" inkscape:label="beam12-output" cx="64.6" cy="75.65" r="4.013" fill="#0000ff" />
+    <circle id="beam13-output" inkscape:label="beam13-output" cx="54.35" cy="86.9" r="4.013" fill="#0000ff" />
+    <circle id="beam14-output" inkscape:label="beam14-output" cx="64.6" cy="86.9" r="4.013" fill="#0000ff" />
+    <circle id="beam15-output" inkscape:label="beam15-output" cx="54.35" cy="98.15" r="4.013" fill="#0000ff" />
+    <circle id="beam16-output" inkscape:label="beam16-output" cx="64.6" cy="98.15" r="4.013" fill="#0000ff" />
+    <circle id="poly-output" inkscape:label="poly-output" cx="59.475" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="beam1-led" inkscape:label="beam1-led" cx="51.25" cy="13.55" r="0.567" fill="#ff00ff" />
+    <circle id="beam2-led" inkscape:label="beam2-led" cx="61.5" cy="13.55" r="0.567" fill="#ff00ff" />
+    <circle id="beam3-led" inkscape:label="beam3-led" cx="51.25" cy="24.8" r="0.567" fill="#ff00ff" />
+    <circle id="beam4-led" inkscape:label="beam4-led" cx="61.5" cy="24.8" r="0.567" fill="#ff00ff" />
+    <circle id="beam5-led" inkscape:label="beam5-led" cx="51.25" cy="36.05" r="0.567" fill="#ff00ff" />
+    <circle id="beam6-led" inkscape:label="beam6-led" cx="61.5" cy="36.05" r="0.567" fill="#ff00ff" />
+    <circle id="beam7-led" inkscape:label="beam7-led" cx="51.25" cy="47.3" r="0.567" fill="#ff00ff" />
+    <circle id="beam8-led" inkscape:label="beam8-led" cx="61.5" cy="47.3" r="0.567" fill="#ff00ff" />
+    <circle id="beam9-led" inkscape:label="beam9-led" cx="51.25" cy="58.55" r="0.567" fill="#ff00ff" />
+    <circle id="beam10-led" inkscape:label="beam10-led" cx="61.5" cy="58.55" r="0.567" fill="#ff00ff" />
+    <circle id="beam11-led" inkscape:label="beam11-led" cx="51.25" cy="69.8" r="0.567" fill="#ff00ff" />
+    <circle id="beam12-led" inkscape:label="beam12-led" cx="61.5" cy="69.8" r="0.567" fill="#ff00ff" />
+    <circle id="beam13-led" inkscape:label="beam13-led" cx="51.25" cy="81.05" r="0.567" fill="#ff00ff" />
+    <circle id="beam14-led" inkscape:label="beam14-led" cx="61.5" cy="81.05" r="0.567" fill="#ff00ff" />
+    <circle id="beam15-led" inkscape:label="beam15-led" cx="51.25" cy="92.3" r="0.567" fill="#ff00ff" />
+    <circle id="beam16-led" inkscape:label="beam16-led" cx="61.5" cy="92.3" r="0.567" fill="#ff00ff" />
+    <circle id="page1-led" inkscape:label="page1-led" cx="31.1" cy="112.5" r="0.567" fill="#ff00ff" />
+    <circle id="page2-led" inkscape:label="page2-led" cx="34.1" cy="112.5" r="0.567" fill="#ff00ff" />
+    <circle id="page3-led" inkscape:label="page3-led" cx="31.1" cy="115.5" r="0.567" fill="#ff00ff" />
+    <circle id="page4-led" inkscape:label="page4-led" cx="34.1" cy="115.5" r="0.567" fill="#ff00ff" />
+  </g>
+</svg>

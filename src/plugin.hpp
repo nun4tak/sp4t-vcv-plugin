@@ -26,3 +26,4 @@ extern Model* modelNun4takSP4TUhjOut;
 extern Model* modelNun4takSP4TChannelsOut;
 extern Model* modelNun4takSP4TMix3;
 extern Model* modelNun4takSP4TChannelsIn;
+extern Model* modelNun4takSP4TBeamsOut;

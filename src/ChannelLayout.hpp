@@ -9,17 +9,19 @@
 namespace sp4t {
 
 
-/** The table of channel directions that Channels Out and Channels In share.
+/** The table of directions that Channels Out, Channels In and Beams Out share.
  *
  * Sixteen channels, each one unused, directional (an azimuth and an elevation
- * it decodes to or encodes from) or an LFE, which has no direction of its
- * own. They live in three blocks of sixteen parameters on the owning module,
- * so they are saved with the patch and the presets, reset by "Initialize" and
- * undoable; the two pieces of UI state, the page on show and the preset the
- * layout came from, are saved by the module's own JSON.
+ * it decodes to or encodes from) or, where the owning module has them, an LFE,
+ * which has no direction of its own. They live in three blocks of sixteen
+ * parameters on the owning module, so they are saved with the patch and the
+ * presets, reset by "Initialize" and undoable; the two pieces of UI state, the
+ * page on show and the preset the layout came from, are saved by the module's
+ * own JSON.
  *
- * The widgets below edit a layout rather than a module, which is what lets
- * the two modules share one table, one list of presets and one screen note.
+ * The widgets below edit a layout rather than a module, which is what lets the
+ * modules share one table, one list of presets and one screen note. What each
+ * of them makes of the table is its Style (see CHANNEL_STYLE and BEAM_STYLE).
  */
 struct ChannelLayout {
 	enum {
@@ -53,10 +55,44 @@ struct ChannelLayout {
 		PresetChannel channels[NUM_CHANNELS];
 	};
 
-	static const Preset PRESETS[];
-	static const int NUM_PRESETS;
-	/** The layout a new module starts with, and what "Initialize" returns to. */
-	static const int DEFAULT_PRESET;
+	/** One column of the table, relative to its left edge, in mm. */
+	struct Column {
+		float centre;
+		float width;
+	};
+
+	/** What a module makes of the table: its own presets, whether a row can be
+	 * an LFE channel, what one row is called and the geometry of the table. */
+	struct Style {
+		const Preset* presets;
+		int numPresets;
+		/** The layout a new module starts with, and what "Initialize" goes
+		 * back to. */
+		int defaultPreset;
+		/** Whether a row can be an LFE channel, i.e. whether the state
+		 * parameter has its two LFE values and the table its LFE column. */
+		bool lfe;
+		/** What one row is called, in parameter names, tooltips and menus. */
+		const char* item;
+		/** What the 3D view says while no row holds a direction. */
+		const char* emptyNote;
+		/** Colour the directions are drawn in on the 3D view. */
+		NVGcolor color;
+		/** Size of the table, in mm. Where it sits is up to the panel. */
+		float width;
+		float height;
+		Column numberColumn;
+		Column azimuthColumn;
+		Column elevationColumn;
+		/** Unused unless `lfe`. */
+		Column lfeColumn;
+	};
+
+	/** The channel table of Channels Out and Channels In. */
+	static const Style CHANNEL_STYLE;
+	/** The beam table of Beams Out: no LFE, and the presets are the
+	 * geometries of Ambisonic microphone arrays. */
+	static const Style BEAM_STYLE;
 
 	/** The module the channels live in, and the first parameter of each of
 	 * the three blocks of sixteen. */
@@ -64,6 +100,9 @@ struct ChannelLayout {
 	int azParam = 0;
 	int elevParam = 0;
 	int stateParam = 0;
+	/** What the owning module makes of the table; set by config(), and by the
+	 * module widget for the layout it stands in with in the browser. */
+	const Style* style = &CHANNEL_STYLE;
 
 	/** Page of the table on show. */
 	int page = 0;
@@ -74,8 +113,8 @@ struct ChannelLayout {
 	int lastPreset = 0;
 
 	/** Declares the three blocks of parameters, the default layout being the
-	 * one of DEFAULT_PRESET. */
-	void config(Module* module, int azParam, int elevParam, int stateParam);
+	 * one of `style.defaultPreset`. */
+	void config(Module* module, int azParam, int elevParam, int stateParam, const Style& style = CHANNEL_STYLE);
 
 	/** State of a channel; without a module (the browser) the default layout. */
 	int state(int channel);
@@ -88,6 +127,9 @@ struct ChannelLayout {
 	int matchingPreset();
 	/** Loads a preset, as one undoable step. */
 	void apply(int preset);
+	/** Loads the next (or previous) preset, starting at either end from a
+	 * custom layout. */
+	void stepPreset(int delta);
 	/** Gives a channel up, as one undoable step. */
 	void clear(int channel);
 	/** Back to the page and preset a new module starts on. */
@@ -98,15 +140,18 @@ struct ChannelLayout {
 };
 
 
-/** Ayu purple, telling the channel directions of these two modules apart from
- * the orange sources of the encoders. */
+/** Ayu purple, telling the channel directions of Channels Out and Channels In
+ * apart from the orange sources of the encoders. */
 extern const NVGcolor CHANNEL_COLOR;
 /** Ayu orange, for the LFE channels. */
 extern const NVGcolor CHANNEL_LFE_COLOR;
+/** Ayu green, for the beams of Beams Out and the third input of Mix3. */
+extern const NVGcolor BEAM_COLOR;
 
-/** Size of the channel table, in mm. Where it sits is up to the panel. */
-extern const float CHANNEL_TABLE_W;
-extern const float CHANNEL_TABLE_H;
+
+/** Sets a parameter of a module as one undoable step, which is how the table
+ * and the screen displays edit the parameters they stand for. */
+void setParamUndoable(Module* module, int paramId, float value, const std::string& name);
 
 
 struct ChannelTableRow;
@@ -152,7 +197,7 @@ struct ChannelScreenNote : TransparentWidget {
 /** Shows the directional channels on a 3D view, each labelled with its number. */
 void fillChannelDisplay(ChannelLayout* layout, AmbisonicDisplay* display);
 
-/** The preset submenu both modules put in their right-click menu. */
+/** The preset submenu the modules put in their right-click menu. */
 void appendLayoutMenu(Menu* menu, ChannelLayout* layout);
 
 

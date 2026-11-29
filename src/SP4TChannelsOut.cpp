@@ -440,9 +440,9 @@ struct SP4TChannelsOutWidget : ModuleWidget {
 		SP4TChannelsOut* module = getModule<SP4TChannelsOut>();
 		if (module) {
 			if (buttonTriggers[0].process(module->params[SP4TChannelsOut::PREV_LAYOUT_PARAM].getValue() > 0.f))
-				stepPreset(-1);
+				layout->stepPreset(-1);
 			if (buttonTriggers[1].process(module->params[SP4TChannelsOut::NEXT_LAYOUT_PARAM].getValue() > 0.f))
-				stepPreset(1);
+				layout->stepPreset(1);
 			if (buttonTriggers[2].process(module->params[SP4TChannelsOut::PREV_PAGE_PARAM].getValue() > 0.f))
 				table->setPage((layout->page + NUM_PAGES - 1) % NUM_PAGES);
 			if (buttonTriggers[3].process(module->params[SP4TChannelsOut::NEXT_PAGE_PARAM].getValue() > 0.f))
@@ -455,17 +455,6 @@ struct SP4TChannelsOutWidget : ModuleWidget {
 		// new module starts with rather than an empty screen.
 		sp4t::fillChannelDisplay(layout, display);
 		ModuleWidget::step();
-	}
-
-	/** Steps through the presets, starting at either end from a custom layout. */
-	void stepPreset(int delta) {
-		int current = layout->matchingPreset();
-		int next;
-		if (current < 0)
-			next = delta > 0 ? 0 : Layout::NUM_PRESETS - 1;
-		else
-			next = (current + delta + Layout::NUM_PRESETS) % Layout::NUM_PRESETS;
-		layout->apply(next);
 	}
 
 	void appendContextMenu(Menu* menu) override {

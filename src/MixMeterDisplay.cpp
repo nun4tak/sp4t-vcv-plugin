@@ -1,6 +1,7 @@
 #include "MixMeterDisplay.hpp"
 
 #include "AmbisonicDisplay.hpp"
+#include "ChannelLayout.hpp"
 #include "ScreenStyle.hpp"
 
 #include <algorithm>
@@ -13,11 +14,12 @@ namespace sp4t {
 namespace {
 
 /** Colour of each input, Ayu dark: the orange of the sources of Source4 In,
- * the purple of the channel directions of Channels Out, and a green of its own. */
+ * the purple of the channel directions of Channels Out, and the green of the
+ * beams of Beams Out. */
 const NVGcolor INPUT_COLOR[MixMeterDisplay::NUM_INPUTS] = {
 	nvgRGB(0xff, 0xb4, 0x54),
-	nvgRGB(0xd4, 0xbf, 0xff),
-	nvgRGB(0xaa, 0xd9, 0x4c),
+	CHANNEL_COLOR,
+	BEAM_COLOR,
 };
 
 /** Channels that carry nothing, as dim as the unused rows of Channels Out. */

@@ -25,4 +25,5 @@ void init(Plugin* p) {
 	p->addModel(modelNun4takSP4TChannelsOut);
 	p->addModel(modelNun4takSP4TMix3);
 	p->addModel(modelNun4takSP4TChannelsIn);
+	p->addModel(modelNun4takSP4TBeamsOut);
 }
