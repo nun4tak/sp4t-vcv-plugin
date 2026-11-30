@@ -4,6 +4,7 @@
 #include "AmbiBeamformer.hpp"
 #include "BeamPatternInset.hpp"
 #include "ChannelLayout.hpp"
+#include "ParamChoice.hpp"
 #include "ScreenStyle.hpp"
 
 #include <algorithm>
@@ -29,73 +30,6 @@ const std::vector<std::string> ORDER_NAMES = {"Auto (the order of the input)", "
 
 /** The beam pattern, named in full on the PATTERN display and in the menus. */
 const std::vector<std::string> PATTERN_NAMES = {"Cardioid", "Hypercardioid", "Max-rE"};
-
-/** Lists the values of a switch parameter, the one in force checked, and sets
- * it as one undoable step. Shared by the screen displays and the right-click
- * menu, which offer the same two lists. */
-void appendParamMenu(Menu* menu, Module* module, int paramId, const std::string& title,
-                     const std::vector<std::string>& names) {
-	int current = (int) std::round(module->params[paramId].getValue());
-	for (int i = 0; i < (int) names.size(); i++) {
-		menu->addChild(createCheckMenuItem(
-			names[i],
-			"",
-			[=]() { return i == current; },
-			[=]() { sp4t::setParamUndoable(module, paramId, (float) i, "set " + string::lowercase(title)); }));
-	}
-}
-
-
-/** A switch parameter shown as a name on a screen, which opens the list of its
- * values when clicked, as the layout display does. */
-struct ParamChoice : LedDisplayChoice {
-	Module* module = nullptr;
-	int paramId = 0;
-	std::string title;
-	/** What the display shows, one per value of the parameter. */
-	const std::vector<std::string>* texts = nullptr;
-	/** What the menu calls them, where that is not the same. */
-	const std::vector<std::string>* names = nullptr;
-
-	ParamChoice() {
-		fontPath = asset::system(sp4t::LABEL_FONT);
-		bgColor = nvgRGBA(0, 0, 0, 0);
-		color = sp4t::SCREEN_TEXT;
-		textOffset = Vec(0, 0);
-	}
-
-	/** Without a module (the browser) the value a new module starts with. */
-	int value() const {
-		if (!module)
-			return 0;
-		return math::clamp((int) std::round(module->params[paramId].getValue()), 0, (int) texts->size() - 1);
-	}
-
-	void step() override {
-		text = (*texts)[value()];
-		LedDisplayChoice::step();
-	}
-
-	void onAction(const ActionEvent& e) override {
-		if (!module)
-			return;
-		ui::Menu* menu = createMenu();
-		menu->addChild(createMenuLabel(title));
-		appendParamMenu(menu, module, paramId, title, names ? *names : *texts);
-	}
-
-	void drawLayer(const DrawArgs& args, int layer) override {
-		if (layer == 1)
-			sp4t::drawText(args.vg,
-			               sp4t::LABEL_FONT,
-			               11.f,
-			               color,
-			               NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE,
-			               box.size.div(2),
-			               text.c_str());
-		OpaqueWidget::drawLayer(args, layer);
-	}
-};
 
 } // namespace
 
@@ -340,7 +274,7 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		addParam(createParamCentered<SP4TButton>(mm2px(Vec(6.528, 54.0)), module, SP4TBeamsOut::PREV_LAYOUT_PARAM));
 		addParam(createParamCentered<SP4TButton>(mm2px(Vec(42.528, 54.0)), module, SP4TBeamsOut::NEXT_LAYOUT_PARAM));
 
-		ParamChoice* order = new ParamChoice;
+		sp4t::ParamChoice* order = new sp4t::ParamChoice;
 		order->module = module;
 		order->paramId = SP4TBeamsOut::ORDER_PARAM;
 		order->title = "Beam order";
@@ -350,7 +284,7 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		order->box.size = mm2px(Vec(14.056, 6.0));
 		addChild(order);
 
-		ParamChoice* pattern = new ParamChoice;
+		sp4t::ParamChoice* pattern = new sp4t::ParamChoice;
 		pattern->module = module;
 		pattern->paramId = SP4TBeamsOut::PATTERN_PARAM;
 		pattern->title = "Beam pattern";
@@ -427,10 +361,10 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createSubmenuItem("Layout", "", [=](Menu* sub) { sp4t::appendLayoutMenu(sub, layout); }));
 		menu->addChild(createSubmenuItem("Beam order", "", [=](Menu* sub) {
-			appendParamMenu(sub, module, SP4TBeamsOut::ORDER_PARAM, "Beam order", ORDER_NAMES);
+			sp4t::appendParamMenu(sub, module, SP4TBeamsOut::ORDER_PARAM, "Beam order", ORDER_NAMES);
 		}));
 		menu->addChild(createSubmenuItem("Beam pattern", "", [=](Menu* sub) {
-			appendParamMenu(sub, module, SP4TBeamsOut::PATTERN_PARAM, "Beam pattern", PATTERN_NAMES);
+			sp4t::appendParamMenu(sub, module, SP4TBeamsOut::PATTERN_PARAM, "Beam pattern", PATTERN_NAMES);
 		}));
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));

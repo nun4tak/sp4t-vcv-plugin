@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T Power Map panel, dark theme. 18 HP. Units: mm.
+     Components layer holds VCV Rack placeholders (see
+     https://vcvrack.com/manual/Panel#Adding-components); it is
+     removed when the production panel is exported. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="91.44mm" height="128.5mm" viewBox="0 0 91.44 128.5" id="svg15" sodipodi:docname="SP4TPowerMapTest01.svg" inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)">
+  <sodipodi:namedview id="namedview15" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:document-units="mm" inkscape:zoom="0.5814962" inkscape:cx="335.34183" inkscape:cy="358.5578" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel" />
+  <defs id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TButton_0.svg (released position) -->
+    <!-- SP4TRoundSmallKnob.svg + _bg (flat variant of RoundSmallBlackKnob, CC BY-NC 4.0) -->
+    <!-- SP4TSwitchTwo_0.svg (top position, i.e. value 0), as on the Flip panel -->
+  </defs>
+  <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
+    <rect id="background" x="0" y="0" width="91.44" height="128.5" fill="#2a2e35" />
+    <!-- just under the top screws -->
+    <text id="title" x="45.72" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#e6e1cf">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T · POWER MAP</text>
+    <!-- between the bottom screws -->
+    <text id="brand" x="45.72" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
+    <!-- Screens (#0d1017): the map (Cartesian, Hammer or three circles, with
+         its dB colour scale), the view and the method (LedDisplayChoice).
+         Their content is drawn by the module widget. -->
+    <rect id="screen" x="1.728" y="11.5" width="87.984" height="64.5" rx="1.072" fill="#0d1017" />
+    <text x="16.728" y="81.034" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text7">VIEW</text>
+    <rect id="view-screen" x="1.728" y="82.034" width="30" height="6" rx="0.8" fill="#0d1017" />
+    <text x="16.728" y="92" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text8">METHOD</text>
+    <rect id="method-screen" x="1.728" y="93" width="30" height="6" rx="0.8" fill="#0d1017" />
+    <text x="45.477" y="86.215" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text9">RANGE</text>
+    <path id="range-arc" d="m 43.5522,94.9572 a 3.85,3.85 0 1 1 3.85,0" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" />
+    <text x="59.659" y="86.215" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text10">TIME</text>
+    <path id="time-arc" d="m 57.7342,94.9572 a 3.85,3.85 0 1 1 3.85,0" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" />
+    <text x="79.404" y="92" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text11">FREEZE</text>
+    <path id="freeze-line" d="m 79.4045,99.246 v 10.141" style="fill:none;stroke:#61676f;stroke-width:0.264583px" />
+    <text x="76.485" y="103.67" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#bfbdb6" id="text12">MOM</text>
+    <text x="76.485" y="106.82" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#bfbdb6" id="text13">LATCH</text>
+    <text x="10.065" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text14">AMB</text>
+    <rect id="output-bg" x="17.041" y="102.6" width="10.048" height="18.7" rx="0.809" ry="1.552" fill="#4a5059" />
+    <text x="22.065" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text15">AMB</text>
+  </g>
+  <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
+    <circle id="range-param" inkscape:label="range-param" cx="45.478" cy="91.623" r="3.085" fill="#ff0000" />
+    <circle id="time-param" inkscape:label="time-param" cx="59.66" cy="91.623" r="3.085" fill="#ff0000" />
+    <circle id="freeze-mode-switch" inkscape:label="freeze-mode-switch" cx="79.404" cy="104.316" r="2.279" fill="#ff0000" />
+    <circle id="freeze-button" inkscape:label="freeze-button" cx="79.404" cy="96" r="2.646" fill="#ff0000" />
+    <circle id="freeze-cv-input" inkscape:label="freeze-cv-input" cx="79.404" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="ambi-input" inkscape:label="ambi-input" cx="10.065" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="ambi-output" inkscape:label="ambi-output" cx="22.065" cy="114" r="4.013" fill="#0000ff" />
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 #include "AmbisonicDisplay.hpp"
 
 #include "ScreenStyle.hpp"
+#include "SphericalProjections.hpp"
 
 #include <algorithm>
 #include <functional>
@@ -135,10 +136,8 @@ void AmbisonicDisplay::drawHammer(NVGcontext* vg, Vec size) {
 	Vec c = size.div(2);
 
 	auto project = [=](float azimuth, float elevation) -> Vec {
-		float halfLambda = azimuth * DEG2RAD / 2;
-		float phi = elevation * DEG2RAD;
-		float denom = std::sqrt(1 + std::cos(phi) * std::cos(halfLambda));
-		return Vec(c.x - a * std::cos(phi) * std::sin(halfLambda) / denom, c.y - b * std::sin(phi) / denom);
+		PlanePoint p = hammerProject(azimuth, elevation);
+		return Vec(c.x + a * p.u, c.y - b * p.v);
 	};
 
 	nvgBeginPath(vg);
@@ -182,7 +181,8 @@ void AmbisonicDisplay::drawHammer(NVGcontext* vg, Vec size) {
 void AmbisonicDisplay::drawCartesian(NVGcontext* vg, Vec size) {
 	Vec c = size.div(2);
 	auto project = [=](float azimuth, float elevation) {
-		return Vec(c.x - azimuth / 360 * size.x, c.y - elevation / 180 * size.y);
+		PlanePoint p = cartesianProject(azimuth, elevation);
+		return Vec(c.x + c.x * p.u, c.y - c.y * p.v);
 	};
 
 	// Graticules every 45 degrees (the edges are the screen borders)

@@ -145,6 +145,17 @@
       "description": "Ambisonic 3-Input Mixer",
       "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-mix3",
         "tags": ["Utility", "Polyphonic", "Mixer"]
+    },
+    {
+      "slug": "SP4T-Power-Map",
+      "name": "SP4T Power Map",
+      "description": "Ambisonic Sound-Field Visualizer",
+      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-power-map",
+      "tags": [
+        "Utility",
+        "Polyphonic",
+        "Visual"
+      ]
     }
   ]
 }
