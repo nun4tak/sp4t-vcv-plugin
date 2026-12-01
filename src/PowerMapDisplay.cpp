@@ -44,9 +44,12 @@ const float NUMBER_GUTTER = 15.f;
 /** The colour scale at the bottom of the screen: about 40 mm wide, with its
  * two labels on either side of it. */
 const float SCALE_WIDTH = 118.f;
-const float SCALE_HEIGHT = 4.f;
+const float SCALE_HEIGHT = 6.f;
 const float SCALE_LABEL_GAP = 4.f;
 const float SCALE_LABEL_ROOM = 26.f;
+/** The ends of the scale are read on their own, away from the graticule
+ * numbers, so they are set larger than those. */
+const float SCALE_LABEL_SIZE = 10.f;
 /** Height of the band it takes at the bottom. */
 const float SCALE_BAND = 13.f;
 
@@ -179,8 +182,8 @@ const uint8_t* colorTable(int colorMap) {
 
 /** Small, dim label: a graticule number or an end of the colour scale. The
  * screen is wider than the ones drawGridLabel() is sized for. */
-void drawSmallLabel(NVGcontext* vg, Vec p, const std::string& text, int align) {
-	drawText(vg, LABEL_FONT, SMALL_SIZE, SCREEN_TEXT_DIM, align, p, text.c_str());
+void drawSmallLabel(NVGcontext* vg, Vec p, const std::string& text, int align, float size = SMALL_SIZE) {
+	drawText(vg, LABEL_FONT, size, SCREEN_TEXT_DIM, align, p, text.c_str());
 }
 
 void strokePath(NVGcontext* vg, NVGcolor color, float width) {
@@ -720,14 +723,18 @@ void PowerMapDisplay::drawScale(NVGcontext* vg, Vec size) {
 	strokePath(vg, SCREEN_GRID, GRID_WIDTH);
 
 	float middle = y + SCALE_HEIGHT / 2.f;
-	drawSmallLabel(
-		vg, Vec(x - SCALE_LABEL_GAP, middle), string::f("-%.0f", rangeDb), NVG_ALIGN_RIGHT | NVG_ALIGN_MIDDLE);
+	drawSmallLabel(vg,
+	               Vec(x - SCALE_LABEL_GAP, middle),
+	               string::f("-%.0f", rangeDb),
+	               NVG_ALIGN_RIGHT | NVG_ALIGN_MIDDLE,
+	               SCALE_LABEL_SIZE);
 	// What the top of the scale is: the fixed reference, or the peak of the map
 	// itself, which is all a subspace map can ever be read against.
 	drawSmallLabel(vg,
 	               Vec(x + width + SCALE_LABEL_GAP, middle),
 	               absoluteScale() ? "0 dB" : "PEAK",
-	               NVG_ALIGN_LEFT | NVG_ALIGN_MIDDLE);
+	               NVG_ALIGN_LEFT | NVG_ALIGN_MIDDLE,
+	               SCALE_LABEL_SIZE);
 }
 
 
