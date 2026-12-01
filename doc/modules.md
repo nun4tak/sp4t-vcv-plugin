@@ -8,6 +8,81 @@ Every jack labelled **AMB** carries a whole ambisonic signal over a polyphonic
 cable with as many channels as the order it was encoded at (1st order = 4, 2nd
 order = 9, 3rd order = 16).
 
+```{warning}
+
+This page still needs some work! (draft document)
+```
+
+## Coming from ordinary audio
+
+Most of what these modules do has a counterpart in ordinary audio processing,
+and one idea covers most of it: **the ambisonic order plays the part that
+frequency plays in a filter**. The omnidirectional W channel is the DC of a
+sound field — the same from every direction — the three 1st-order channels
+are its fundamental, and every order above that adds finer detail. So
+"low" and "high" below mean low and high *spatial* frequency, and have nothing
+to do with the pitch of the sound.
+
+| If you know | In ambisonics it is | Input | Output | Module |
+|---|---|---|---|---|
+| a pan pot | encoding a source at an azimuth and an elevation | audio | sound field | [Stereo In](#sp4t-stereo-in), [Source4 In](#sp4t-source4-in) |
+| a low-pass filter | spatial blur: keep W and the low orders, roll the high ones off, and sources widen | sound field | sound field | [Blur Sharp](#sp4t-blur-sharp) |
+| a high-pass filter | spatial sharpen: attenuate W, keep the directional orders, and the image narrows | sound field | sound field | [Blur Sharp](#sp4t-blur-sharp) |
+| a stereo width control | the same control described the other way round: the balance of W against the directional part, which is what M/S width is | sound field | sound field | [Blur Sharp](#sp4t-blur-sharp) |
+| M/S processing | sending the omni part and the directional part through separate effects | sound field | sound field | [Split Insert](#sp4t-split-insert) |
+| balance, or rotating a stereo image | yaw; pitch and roll have no stereo equivalent | sound field | sound field | [Rotate](#sp4t-rotate) |
+| swapping two channels | mirroring the field across an axis | sound field | sound field | [Flip](#sp4t-flip) |
+| chorus, or a diffuser | decorrelating the channels | sound field | sound field | [Smear](#sp4t-smear) |
+| a band-pass filter | keeping the sound that arrives from one direction and attenuating the rest | sound field | sound field | *planned* |
+| a crossover, or a filter bank | a bank of beams, one output per direction | sound field | audio | [Beams Out](#sp4t-beams-out) |
+| a spectrum analyser | energy by direction instead of by frequency | sound field | screen | [Power Map](#sp4t-power-map) |
+| an envelope follower | how directional the field is, i.e. **D/T** | sound field | CV | [Follow](#sp4t-follow) |
+| a pitch tracker | where the sound comes from, held through silence while **D/T** says whether to trust it | sound field | CV | [Follow](#sp4t-follow) |
+
+Where the analogies break down:
+
+- **The spatial filters change nothing about the audio spectrum.** Blurring
+  does not make a sound darker; it makes it wider.
+- **There are no steep slopes.** Frequency runs for ten octaves, the order
+  only reaches 3 here, so a spatial filter has about four "octaves" to work
+  in and every one of them is gentle. Two sources closer together than the
+  order can resolve blur into one, the way two tones inside one analysis bin
+  do.
+- **A beam leaves the ambisonic domain.** What comes out of
+  [Beams Out](#sp4t-beams-out) is plain audio, which can no longer be rotated
+  or decoded — unlike the spatial filters above, which hand back a sound
+  field.
+- **[Gain](#sp4t-gain), [Mute](#sp4t-mute), [Split](#sp4t-split) and
+  [Merge](#sp4t-merge) are not a mixer.** They look like one, but their
+  channels are spherical harmonics, not sources. Turning one down does not
+  turn a sound down: it reshapes the whole field, every source in it at once.
+  The module that mixes sound fields the way a mixer mixes tracks is
+  [Mix3](#sp4t-mix3).
+
+### Modules that use only part of the sound field
+
+Most modules read every channel of the input and work in all three
+dimensions. These do not, which matters when a scene loses its height or its
+detail on the way through:
+
+| Module | What it uses |
+|---|---|
+| [Stereo Out](#sp4t-stereo-out) | every channel, but both virtual speakers lie in the horizontal plane in front of the listener: a source above or below is heard, its height is not. In **crude mode** it reads W and Y alone (mid/side) and ignores the rest |
+| [XY-MS Out](#sp4t-xy-ms-out) | the 1st-order horizontal channels only (W, X, Y). That is exact rather than a shortcut: a 1st-order microphone picks up no more than the 1st-order part of a field |
+| [UHJ Out](#sp4t-uhj-out) | the 1st-order horizontal channels only; height and everything above 1st order are dropped, since the UHJ format has no room for them |
+| [Channels Out](#sp4t-channels-out) | as much of the signal as the layout can carry: a horizontal ring takes 2N+1 channels for order N, a full-sphere layout (N+1)². A 3rd-order signal on a quad is decoded at 1st order and the other channels go unused |
+| [Channels In](#sp4t-channels-in), [Source4 In](#sp4t-source4-in), [Stereo In](#sp4t-stereo-in) | the encoding order is the switch on the panel, 1st to 3rd, not the highest available: a layout or a source encoded at 1st order throws its detail away before anything downstream sees it |
+
+Two more depend on the order in use rather than on the module:
+
+- [Power Map](#sp4t-power-map) and [Follow](#sp4t-follow) analyse at the order
+  of the input by default, and the menu can take them lower: at 1st order a
+  map is blurry and the follower reports the average direction of the whole
+  field rather than the loudest part of it.
+- [Blur Sharp](#sp4t-blur-sharp) has nothing to work with on a 1st-order
+  input beyond W against the three directional channels, so its **SLOPE**
+  control does nothing there.
+
 ## Encoders
 
 Modules that turn ordinary audio streams into a sound field (input: one or more
@@ -921,7 +996,7 @@ which, saved with the patch. Its CV input does the same as a click, so a
 trigger toggles the freeze. The panel has no room for the **MOM**/**LATCH**
 switch [Power Map](#sp4t-power-map) carries, so that choice moved to the
 right-click menu: in **Momentary** the direction is held only while the button
-or the gate is held, which is the one to pick for grabbing a direction in
+or the gate is held, which is the one to use for catching a direction in
 passing.
 
 The right-click menu holds the rest:
@@ -982,8 +1057,8 @@ Worth knowing when following a direction:
   The direction goes back to the front, which is where a module just placed in
   a patch starts: the outputs travel there over the slew time rather than
   jumping, so **X** ends at 5 V and the others at 0 V, and the bright arrow
-  can be watched going home. The dim one is gone, there being nothing under
-  analysis.
+  can be seen travelling back. The dim one is gone, since nothing is being
+  analysed.
 - A cable carrying nothing is a different matter. A field below about −80 dB
   re 5 V counts as silent, and the direction is then **held** where it last
   was rather than going home: gaps between notes, a drum tail, a gated source,
