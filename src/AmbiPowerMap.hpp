@@ -1,14 +1,12 @@
 #pragma once
 
-#include <simd/Vector.hpp>
+#include "ChannelBiquad.hpp"
 
 #include <atomic>
 #include <vector>
 
 
 namespace sp4t {
-
-using rack::simd::float_4;
 
 
 /** Hands the latest value of a fixed-size payload from one writer to one
@@ -208,7 +206,7 @@ private:
 	enum {
 		/** Channels of the covariance matrix per SIMD lane, and the lanes a row
 		 * of it takes. */
-		LANE = 4,
+		LANE = ChannelBiquad::LANE,
 		NUM_LANES = MAX_NUM_SH / LANE,
 	};
 
@@ -220,26 +218,6 @@ private:
 		int numSH;
 		float trace;
 		float matrix[MAX_NUM_SH * MAX_NUM_SH];
-	};
-
-	/** 2nd-order Butterworth section, applied to four channels at a time. Every
-	 * channel goes through the same filter, so only the state is per channel. */
-	struct Biquad {
-		float b0 = 1.f, b1 = 0.f, b2 = 0.f, a1 = 0.f, a2 = 0.f;
-		float_4 s1[NUM_LANES] = {};
-		float_4 s2[NUM_LANES] = {};
-
-		/** Transposed direct form II, one sample of one lane. */
-		float_4 process(int lane, float_4 x) {
-			float_4 y = b0 * x + s1[lane];
-			s1[lane] = b1 * x - a1 * y + s2[lane];
-			s2[lane] = b2 * x - a2 * y;
-			return y;
-		}
-		void clear();
-		/** RBJ cookbook low-pass (`highpass` false) or high-pass at `f`, in
-		 * cycles per sample, with the Butterworth Q. */
-		void setParameters(bool highpass, float f);
 	};
 
 	void updateAlpha();
@@ -258,8 +236,8 @@ private:
 	float alpha = 0.f;
 	/** The covariance matrix, whole and with the stride of Covariance. */
 	float covariance[MAX_NUM_SH * MAX_NUM_SH] = {};
-	Biquad highpass;
-	Biquad lowpass;
+	ChannelBiquad highpass;
+	ChannelBiquad lowpass;
 	bool filtering = false;
 	int samplesUntilSnapshot = 0;
 	int snapshotPeriod = 800;

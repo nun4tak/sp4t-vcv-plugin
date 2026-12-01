@@ -144,6 +144,10 @@ which contain information across more than one axis (figure 1).
 
 ### Utilities
 
+- **SP4T Power Map** — Maps, on screen, how much sound arrives from each
+  direction of the sphere.
+- **SP4T Follow** — Tracks the direction the strongest sound arrives from and
+  puts it out as CV.
 - **SP4T Mix3** — Mixes up to three ambisonic signals into one.
 - **SP4T Gain** — A gain per ambisonic channel.
 - **SP4T Mute** — A mute per ambisonic channel.

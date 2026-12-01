@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T Follow panel, dark theme. 8 HP. Units: mm.
+     Components layer holds VCV Rack placeholders (see
+     https://vcvrack.com/manual/Panel#Adding-components); it is
+     removed when the production panel is exported. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="40.64mm" height="128.5mm" viewBox="0 0 40.64 128.5" id="svg8" sodipodi:docname="SP4TFollowTest01.svg" inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)">
+  <sodipodi:namedview id="namedview8" inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="1.0632465" inkscape:cx="79.943833" inkscape:cy="243.1233" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel" />
+  <defs id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TSwitchTwo_0.svg (top position, i.e. value 0) -->
+    <!-- SP4TAmbiPort.svg (PJ301M with the Ayu-blue outer ring) -->
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TRoundLargeKnob_bg.svg + SP4TRoundLargeKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TButton_0.svg (released position) -->
+  </defs>
+  <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
+    <rect id="background" x="0" y="0" width="40.64" height="128.5" fill="#2a2e35" />
+    <!-- just under the top screws -->
+    <text id="title" x="20.32" y="9" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="tspan8" x="20.32" y="9">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T · FOLLOW</tspan></text>
+    <!-- between the bottom screws -->
+    <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
+    <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" style="stroke-width:1.026" />
+    <!-- output block: cartesian row (X, Y, Z) over spherical row (AZ, ELEV, D/T) -->
+    <rect id="output-block" style="fill:#4a5059;stroke:none" x="3.732" y="84.59" width="33.176" height="36.693" rx="0.809" />
+    <!-- SLEW row (knob and label level with the angle knobs of Rotate): CV input, knob, mode switch; below it: AMB input, FREEZE CV input and button -->
+    <text x="20.32" y="51.575" id="slew-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-slew" x="20.42" y="51.575">SLEW</tspan></text>
+    <g id="slew-arc" transform="matrix(0.9,0,0,0.9,-15.8897,9.9157)">
+      <path d="m 36.9655,59.95 a 6.417,6.417 0 1 1 6.535,0" id="path-slew-arc" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" />
+    </g>
+    <!-- slew mode icons, right of the switch, one level with each position:
+         top LIN (straight ramp), bottom EXP (1 - e^-t, the actual response) -->
+    <path id="lin-icon" style="fill:none;stroke:#bfbdb6;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,58.1927 3,-1.726" />
+    <path id="exp-icon" style="fill:none;stroke:#bfbdb6;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,61.4927 c 0.485,-1.226 1.324,-1.681 3,-1.726" />
+    <text x="8.756" y="71.344" id="amb-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-amb" x="8.856" y="71.344">AMB</tspan></text>
+    <!-- output labels -->
+    <text x="8.756" y="90.3" id="x-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-x" x="8.856" y="90.3">X</tspan></text>
+    <text x="20.32" y="90.3" id="y-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-y" x="20.42" y="90.3">Y</tspan></text>
+    <text x="31.884" y="90.3" id="z-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-z" x="31.984" y="90.3">Z</tspan></text>
+    <text x="8.756" y="107.4" id="az-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-az" x="8.856" y="107.4">AZ</tspan></text>
+    <text x="20.32" y="107.4" id="elev-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-elev" x="20.42" y="107.4">ELEV</tspan></text>
+    <text x="31.884" y="107.4" id="dt-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-dt" x="31.984" y="107.4">D/T</tspan></text>
+    <text x="31.884" y="71.344" id="freeze-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-freeze" x="31.984" y="71.344">FREEZE</tspan></text>
+    <!-- the freeze CV input and its button are one group, as on Power Map:
+         a line between them, clear of both by 0.6 mm -->
+    <path id="freeze-line" d="m 24.933,77.944 h 3.705" style="fill:none;stroke:#61676f;stroke-width:0.264583px" />
+  </g>
+  <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
+    <circle id="slew-param" inkscape:label="slew-param" cx="20.32" cy="58.9" r="5.054" fill="#ff0000" />
+    <circle id="freeze-cv-input" inkscape:label="freeze-cv-input" cx="20.32" cy="77.944" r="4.013" fill="#00ff00" />
+    <circle id="slew-cv-input" inkscape:label="slew-cv-input" cx="8.756" cy="58.9" r="4.013" fill="#00ff00" />
+    <circle id="slew-mode-param" inkscape:label="slew-mode-param" cx="31.884" cy="58.9" r="2.279" fill="#ff0000" />
+    <circle id="ambi-input" inkscape:label="ambi-input" cx="8.756" cy="77.944" r="4.013" fill="#00ff00" />
+    <circle id="x-output" inkscape:label="x-output" cx="8.756" cy="96.9" r="4.013" fill="#0000ff" />
+    <circle id="y-output" inkscape:label="y-output" cx="20.32" cy="96.9" r="4.013" fill="#0000ff" />
+    <circle id="z-output" inkscape:label="z-output" cx="31.884" cy="96.9" r="4.013" fill="#0000ff" />
+    <circle id="azimuth-output" inkscape:label="azimuth-output" cx="8.756" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="elevation-output" inkscape:label="elevation-output" cx="20.32" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="dt-output" inkscape:label="dt-output" cx="31.884" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="freeze-button-param" inkscape:label="freeze-button-param" cx="31.884" cy="77.944" r="2.646" fill="#ff0000" />
+  </g>
+</svg>

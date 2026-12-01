@@ -28,3 +28,4 @@ extern Model* modelNun4takSP4TMix3;
 extern Model* modelNun4takSP4TChannelsIn;
 extern Model* modelNun4takSP4TBeamsOut;
 extern Model* modelNun4takSP4TPowerMap;
+extern Model* modelNun4takSP4TFollow;

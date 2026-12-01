@@ -156,6 +156,16 @@
         "Polyphonic",
         "Visual"
       ]
+    },
+    {
+      "slug": "SP4T-Follow",
+      "name": "SP4T Follow",
+      "description": "Ambisonic Direction Follower",
+      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-follow",
+      "tags": [
+        "Utility",
+        "Polyphonic"
+      ]
     }
   ]
 }

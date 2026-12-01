@@ -12,6 +12,9 @@
 
 namespace sp4t {
 
+static_assert(AmbiPowerMap::MAX_NUM_SH == ChannelBiquad::LANE * ChannelBiquad::NUM_LANES,
+              "the filters carry one state per channel of the whole signal");
+
 
 namespace {
 
@@ -35,9 +38,6 @@ const float MIN_NORM_EPSILON = 2.23e-9f;
  * block and the product go through the cache together, which a matrix product
  * over all 16,471 of them at once does not. */
 const int GRID_BLOCK = 1024;
-
-/** Q of a 2nd-order Butterworth section. */
-const float BUTTERWORTH_Q = float(M_SQRT1_2);
 
 /** Scale of each ACN channel from SN3D to N3D, i.e. sqrt(2n+1). */
 const float N3D_SCALE[AmbiPowerMap::MAX_NUM_SH] = {
@@ -97,32 +97,6 @@ const float* powerMapGrid() {
 		return table;
 	}();
 	return grid.data();
-}
-
-
-void AmbiPowerMap::Biquad::clear() {
-	for (int l = 0; l < NUM_LANES; l++)
-		s1[l] = s2[l] = float_4::zero();
-}
-
-
-void AmbiPowerMap::Biquad::setParameters(bool highpass, float f) {
-	f = std::min(std::max(f, 1e-5f), 0.49f);
-	float w0 = 2.f * float(M_PI) * f;
-	float cosW0 = std::cos(w0);
-	float alpha = std::sin(w0) / (2.f * BUTTERWORTH_Q);
-	float a0 = 1.f + alpha;
-	if (highpass) {
-		b0 = (1.f + cosW0) / 2.f / a0;
-		b1 = -(1.f + cosW0) / a0;
-	}
-	else {
-		b0 = (1.f - cosW0) / 2.f / a0;
-		b1 = (1.f - cosW0) / a0;
-	}
-	b2 = b0;
-	a1 = -2.f * cosW0 / a0;
-	a2 = (1.f - alpha) / a0;
 }
 
 
@@ -214,11 +188,11 @@ void AmbiPowerMap::updateFilters() {
 	if (highpassHz > 0.f)
 		highpass.setParameters(true, highpassHz / sampleRate);
 	else
-		highpass = Biquad();
+		highpass = ChannelBiquad();
 	if (lowpassHz > 0.f)
 		lowpass.setParameters(false, lowpassHz / sampleRate);
 	else
-		lowpass = Biquad();
+		lowpass = ChannelBiquad();
 }
 
 

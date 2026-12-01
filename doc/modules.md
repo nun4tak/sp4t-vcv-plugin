@@ -679,7 +679,7 @@ Shows, on a large screen, how much sound arrives from each direction of the
 sphere, as a colour map. It only looks: the input is passed through to the
 **AMB** output unchanged and with no latency, so the module can sit anywhere in
 a patch, in line with the signal it watches. There is no CV output — this is a
-display, not a direction tracker.
+display; [Follow](#sp4t-follow) is the module that tracks a direction.
 
 The idea is SPARTA's PowerMap, built on the same
 [Spatial Audio Framework](https://github.com/leomccormack/Spatial_Audio_Framework)
@@ -817,6 +817,188 @@ Worth knowing when reading a map:
 - **Displays**: VIEW (cartesian, Hammer, circles), METHOD (PWD, MVDR, MUSIC,
   min-norm), each opening its list when clicked
 - **Button**: FREEZE, with a MOM/LATCH switch
+
+### SP4T Follow
+
+```{image} images/modules/SP4TFollow.svg
+:alt: SP4T Follow
+:class: module-panel
+```
+
+*Where is the sound coming from?*
+
+Estimates the direction the strongest sound of the input field arrives from —
+its **direction of arrival**, or DoA — and puts it out as CV: as a unit vector
+(**X**, **Y**, **Z**), as the same direction in angles (**AZ**, **ELEV**), and
+as **D/T**, how focused the field is around that direction. It is the direction
+tracking [Power Map](#sp4t-power-map) deliberately leaves out.
+
+There is no **AMB** output: the module only listens, so patch it from the same
+output as whatever else that signal feeds (Rack takes as many cables from an
+output as you like).
+
+The screen shows the X, Y, Z axes of the field in grey, the direction the
+outputs are on as a green arrow out to the unit sphere, and the raw estimate,
+before the slew, as the same arrow in a dim, desaturated green, which the
+bright one can be seen chasing — once it has caught up, the dim arrow is
+hidden under it. The bright arrow is always there, since it is where the
+outputs point; the dim one only while something is being analysed. An arrow
+pointing at the camera collapses to a dot, as the axes do on
+[Rotate](#sp4t-rotate).
+
+| Output | | |
+|---|---|---|
+| **X**, **Y**, **Z** | the unit vector of the direction: front, left, up | ±5 V |
+| **AZ** | azimuth, anticlockwise from the front | ±180° on ±5 V (36° per volt) |
+| **ELEV** | elevation, positive upward | ±90° on ±5 V (18° per volt) |
+| **D/T** | direct-to-total energy ratio, i.e. how focused the field is | 0 to 10 V |
+
+The direction outputs are always a unit vector: pure ambisonics knows
+directions, not distances, and the plugin stays on the sphere — how focused
+the field is goes to **D/T** rather than shortening the vector. **AZ** and
+**ELEV** use the same volts per degree as the angle CV inputs of
+[Rotate](#sp4t-rotate), so **AZ** can be patched straight into its **YAW** CV.
+
+**What the estimate is.** The direction of the (pseudo-)intensity vector of
+the field — the omnidirectional channel times the three dipoles, averaged over
+time — which is the estimate of SAF's `sldoa` without its filterbank, so there
+is no frame and no latency. What it means depends on the order:
+
+- At **1st order** the field is analysed as a whole. For a single source that
+  is its direction exactly (measured: exact to the last decimal, with
+  **D/T** = 1). With several sources playing at once, 1st order cannot tell
+  them apart: the result is their energy-weighted mean direction, which can
+  point between two sources, where there is nothing at all.
+- At **2nd and 3rd order** the sphere is first split into sectors by
+  beamforming — 4 of them at 2nd order, 9 at 3rd — and an intensity vector
+  is computed within each. The output follows the sector with the most energy,
+  i.e. the loudest region of the field, and the direction within that sector is
+  still its continuous intensity DoA, not the centre of the sector. The higher
+  the order, the narrower the sectors and the better two sources playing at
+  once are separated: with one source 6 dB above another 70° away, the estimate
+  sits about 3° off the louder one at 3rd order, and about 10° off it at 2nd.
+
+So the same module averages at 1st order and picks the loudest region above it.
+There is no switch between the two: **Analysis order** in the right-click menu
+forces the analysis down to 1st to get the average from a higher-order input.
+
+With two sources of about the same level, the output switches from one to the
+other as their levels cross, with 1.5 dB of hysteresis so that it does not
+flicker between them; **SLEW** then sets how fast it travels across.
+
+**SLEW** sets how quickly the outputs follow a change of direction, 1 ms to
+10 s logarithmically, 100 ms at twelve o'clock. The direction travels along
+the great circle between where it is and where the analysis points, so it
+always takes the short way round and never dips through the centre of the
+sphere.
+
+The switch picks the response, drawn as the shape of its own step beside each
+position:
+
+- the straight ramp is **LIN** (the default): a constant angular speed, the
+  time being what a half turn (180°) takes, so a quarter turn takes half of
+  it;
+- the curve that rises fast and then levels off is **EXP**: a fixed fraction
+  of the remaining angle per unit of time, the time being the time constant,
+  so after it 63% of the way is covered.
+
+The **SLEW** CV adds two decades per 5 V to the knob, so a ±5 V CV sweeps the
+whole range from the default position. There is no attenuverter — attenuate
+upstream if you need less.
+
+The analysis time is the floor of the reaction time: with **SLEW** at its
+minimum the outputs follow the analysis directly, which is as fast as it gets.
+
+**FREEZE** holds the direction the outputs are on. The analysis carries on
+underneath — **D/T** and the dim arrow keep reporting the field, and the
+bright arrow stands still while the dim one wanders off — so unfreezing sets
+out from where the outputs are and glides to wherever the sound has got to,
+over the slew time. It outranks everything else: a frozen direction stays put
+even if the **AMB** cable is pulled.
+
+The button latches: a click freezes, another unfreezes, and the lit cap shows
+which, saved with the patch. Its CV input does the same as a click, so a
+trigger toggles the freeze. The panel has no room for the **MOM**/**LATCH**
+switch [Power Map](#sp4t-power-map) carries, so that choice moved to the
+right-click menu: in **Momentary** the direction is held only while the button
+or the gate is held, which is the one to pick for grabbing a direction in
+passing.
+
+The right-click menu holds the rest:
+
+- **Analysis order**: **AUTO** by default, i.e. the order of the input, which
+  separates sources best. Setting 1st gives the mean direction of the whole
+  field as above; above the order of the input there is nothing to analyse, so
+  it is clamped.
+- **Analysis time**: how long the sector energies and intensities are averaged
+  over, 10, 20 (the default), 50 or 100 ms. The estimate needs little averaging
+  for a single source — the intensity of a plane wave points the right way at
+  every sample — so the default is short; several sources or a diffuse field
+  are where a longer time steadies both the direction and which sector wins.
+- **Freeze button and CV**: **Latching** (the default) or **Momentary**, as
+  above.
+- **Analysis band**, two sliders. The analysis is broadband, so whatever is
+  loudest over the whole spectrum wins; these restrict it to a band. The
+  high-pass keeps rumble and boomy low end (which carries little directional
+  information anyway) from pulling the direction, the low-pass ignores hiss
+  and air, and the two together aim the follower at one kind of sound — a
+  voice, or a hi-hat in a mix. Each has its **Off** at an end stop, so both
+  start out of the way; from there the high-pass sweeps 20 Hz to 2 kHz and the
+  low-pass 1 to 20 kHz, both logarithmically. They are 2nd-order Butterworth
+  filters applied equally to every channel, so they never distort the field,
+  and they are not an audio path: there is nothing but CV coming out of this
+  module.
+
+Worth knowing when following a direction:
+
+- **D/T** is the direct-to-total energy ratio of the field, i.e. how much of
+  the energy comes from the one direction: 10 V for a single plane wave,
+  towards 0 V for a diffuse field or for sources that balance each other out.
+  It is what says how much to trust the direction, and it is 1 minus the
+  diffuseness of a DirAC-style analysis. It measures the field, not the slew:
+  one source gliding around reads full scale however far behind the outputs
+  are. It behaves like the output of an envelope follower at the quiet end —
+  faded out over the last 10 dB above the silence floor rather than gated at
+  it, so a source dying away takes it down with it — and it never moves faster
+  than its full scale in 5 ms, so it can drive a VCA without stepping. Above
+  1st order it is read within the winning sector, which is itself directional,
+  so a diffuse field still reads fairly high there (measured:
+  about 0.13 at 1st order, 0.55 at 2nd and 0.82 at 3rd for 64 uncorrelated
+  sources); **Analysis order** 1st is the setting that measures how diffuse
+  the whole field is.
+- **AZ** jumps from +5 V to −5 V as the direction crosses the rear, where
+  ±180° meet; **X**, **Y** and **Z** stay continuous, so use them for smooth
+  modulation across it. Straight up or down the azimuth is undefined and the
+  last one is held.
+- **AZ** into Rotate's **YAW** CV with the attenuverter at −100% turns the
+  followed source to the front. Adding **ELEV** into **PITCH** at +100% brings
+  it down to the horizon only while the azimuth is near 0: Rotate applies pitch
+  before yaw, so the two do not compose into "look at the source" in general.
+- The analysis is broadband, so sources playing the same signal (a sound and
+  its reflections, or one mono source panned to two places) are seen as one,
+  which can pull the direction between them. The **Analysis band** sliders of
+  the menu are the way to pick one instrument out of a mix by its band.
+- With nothing patched into **AMB** the analysis stops and **D/T** falls to 0.
+  The direction goes back to the front, which is where a module just placed in
+  a patch starts: the outputs travel there over the slew time rather than
+  jumping, so **X** ends at 5 V and the others at 0 V, and the bright arrow
+  can be watched going home. The dim one is gone, there being nothing under
+  analysis.
+- A cable carrying nothing is a different matter. A field below about −80 dB
+  re 5 V counts as silent, and the direction is then **held** where it last
+  was rather than going home: gaps between notes, a drum tail, a gated source,
+  all of them would otherwise swing the direction back to the front and out
+  again on every note. **D/T** is what reports the silence, falling to 0 as
+  the sound goes, and the dim arrow hides; the bright one stays where it last
+  pointed, ready for the sound to come back.
+
+- **Width**: 8 HP
+- **In**: AMB, SLEW CV, FREEZE CV — **Out**: X, Y, Z, AZ, ELEV, D/T (CV)
+- **Knob**: SLEW (1 ms to 10 s logarithmic, default 100 ms, with a CV input
+  and a LIN/EXP switch, LIN by default)
+- **Button**: FREEZE, with a CV input, latching or momentary from the menu
+- **Menu sliders**: the high-pass and low-pass of the analysis band, both Off
+  by default
 
 ### SP4T Mix3
 

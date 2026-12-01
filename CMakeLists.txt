@@ -53,14 +53,17 @@ target_sources(${RACK_PLUGIN_LIB} PRIVATE
     src/VelvetDecorrelator.cpp
     src/AmbisonicDisplay.cpp
     src/RotationDisplay.cpp
+    src/AxesView.cpp
     src/MicPatternDisplay.cpp
     src/ChannelLayout.cpp
     src/MixMeterDisplay.cpp
     src/PolarPattern.cpp
     src/AmbiBeamformer.cpp
     src/AmbiPowerMap.cpp
+    src/AmbiDirectionTracker.cpp
     src/BeamPatternInset.cpp
     src/PowerMapDisplay.cpp
+    src/FollowDisplay.cpp
     src/SP4TStereoIn.cpp
     src/SP4TStereoOut.cpp
     src/SP4TEarsOut.cpp
@@ -80,7 +83,8 @@ target_sources(${RACK_PLUGIN_LIB} PRIVATE
     src/SP4TChannelsIn.cpp
     src/SP4TBeamsOut.cpp
     src/SP4TMix3.cpp
-    src/SP4TPowerMap.cpp)
+    src/SP4TPowerMap.cpp
+    src/SP4TFollow.cpp)
 
 target_link_libraries(${RACK_PLUGIN_LIB} PRIVATE saf)
 
