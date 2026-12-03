@@ -28,4 +28,5 @@ void init(Plugin* p) {
 	p->addModel(modelNun4takSP4TBeamsOut);
 	p->addModel(modelNun4takSP4TPowerMap);
 	p->addModel(modelNun4takSP4TFollow);
+	p->addModel(modelNun4takSP4TProbe);
 }

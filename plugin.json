@@ -166,6 +166,16 @@
         "Utility",
         "Polyphonic"
       ]
+    },
+    {
+      "slug": "SP4T-Probe",
+      "name": "SP4T Probe",
+      "description": "Ambisonic Directional Probe",
+      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-probe",
+      "tags": [
+        "Utility",
+        "Polyphonic"
+      ]
     }
   ]
 }

@@ -1,6 +1,7 @@
 #include "plugin.hpp"
 #include "components.hpp"
 #include "AmbiDirectionTracker.hpp"
+#include "AnalysisBand.hpp"
 #include "FollowDisplay.hpp"
 #include "ParamChoice.hpp"
 #include "SphericalCoordinates.hpp"
@@ -39,70 +40,6 @@ const float SLEW_CV_SCALE = 0.1f;
  * bites where D/T would otherwise step -- the input jack going, which stops
  * the analysis where it stands, and a change of winning sector. */
 const float DT_SLEW_RATE = 10.f / 0.005f;
-
-/** Ends of the two filter sweeps, in Hz. Each knob has its "Off" at an end stop
- * -- the low-pass at full right, the high-pass at full left -- so that both
- * start out of the way, and the frequency it reaches next to that stop is one
- * the ear hardly misses either. */
-const float LOWPASS_MIN_HZ = 1000.f;
-const float LOWPASS_RANGE = 20.f;
-const float HIGHPASS_MIN_HZ = 20.f;
-const float HIGHPASS_RANGE = 100.f;
-
-/** Cutoff of a filter knob, in Hz, or 0 at its "Off" end stop. */
-float filterCutoff(bool highpass, float position) {
-	if (highpass)
-		return position <= 0.f ? 0.f : HIGHPASS_MIN_HZ * std::pow(HIGHPASS_RANGE, position);
-	return position >= 1.f ? 0.f : LOWPASS_MIN_HZ * std::pow(LOWPASS_RANGE, position);
-}
-
-/** Where a cutoff in Hz sits on a filter knob, 0 meaning "Off". */
-float filterPosition(bool highpass, float hz) {
-	if (hz <= 0.f)
-		return highpass ? 0.f : 1.f;
-	float position = highpass ? std::log(hz / HIGHPASS_MIN_HZ) / std::log(HIGHPASS_RANGE)
-	                          : std::log(hz / LOWPASS_MIN_HZ) / std::log(LOWPASS_RANGE);
-	return math::clamp(position, 0.f, 1.f);
-}
-
-/** Filter knob: the cutoff in Hz, and "Off" at the end stop where there is no
- * filter at all. */
-struct FilterQuantity : ParamQuantity {
-	bool highpass = false;
-
-	float cutoff() { return filterCutoff(highpass, getValue()); }
-
-	float getDisplayValue() override { return cutoff(); }
-
-	void setDisplayValue(float displayValue) override { setImmediateValue(filterPosition(highpass, displayValue)); }
-
-	std::string getDisplayValueString() override {
-		float hz = cutoff();
-		if (hz <= 0.f)
-			return "Off";
-		return hz >= 1000.f ? string::f("%.2f kHz", hz / 1000.f) : string::f("%.0f Hz", hz);
-	}
-
-	void setDisplayValueString(std::string s) override {
-		if (string::lowercase(string::trim(s)) == "off") {
-			setImmediateValue(filterPosition(highpass, 0.f));
-			return;
-		}
-		ParamQuantity::setDisplayValueString(s);
-	}
-
-	/** The unit is part of the string above, which also has none for "Off". */
-	std::string getUnit() override { return ""; }
-};
-
-/** A parameter as a slider in the right-click menu: the two filters have no
- * room left on the panel, which the freeze button and its CV input took. */
-struct ParamSlider : ui::Slider {
-	explicit ParamSlider(ParamQuantity* pq) {
-		quantity = pq; // not owned
-		box.size.x = 200.f;
-	}
-};
 
 } // namespace
 
@@ -174,8 +111,8 @@ struct SP4TFollow : Module {
 		configSwitch(SLEW_MODE_PARAM, 0.f, 1.f, 0.f, "Slew response", {"Linear", "Exponential"});
 		// Both filters default to their "Off" end stop, i.e. the analysis is
 		// broadband until one of them is dialed in.
-		configParam<FilterQuantity>(LOWPASS_PARAM, 0.f, 1.f, 1.f, "Analysis low-pass");
-		configParam<FilterQuantity>(HIGHPASS_PARAM, 0.f, 1.f, 0.f, "Analysis high-pass")->highpass = true;
+		configParam<sp4t::FilterQuantity>(LOWPASS_PARAM, 0.f, 1.f, 1.f, "Analysis low-pass");
+		configParam<sp4t::FilterQuantity>(HIGHPASS_PARAM, 0.f, 1.f, 0.f, "Analysis high-pass")->highpass = true;
 		configSwitch(ORDER_PARAM, 0.f, (float) (ORDER_NAMES.size() - 1), 0.f, "Analysis order", ORDER_NAMES);
 		configSwitch(ANALYSIS_TIME_PARAM,
 		             0.f,
@@ -247,8 +184,8 @@ struct SP4TFollow : Module {
 
 		tracker.setOrder((int) params[ORDER_PARAM].getValue());
 		tracker.setAnalysisTime(ANALYSIS_TIME_S[(int) params[ANALYSIS_TIME_PARAM].getValue()]);
-		tracker.setBand(filterCutoff(true, params[HIGHPASS_PARAM].getValue()),
-		                filterCutoff(false, params[LOWPASS_PARAM].getValue()));
+		tracker.setBand(sp4t::filterCutoff(true, params[HIGHPASS_PARAM].getValue()),
+		                sp4t::filterCutoff(false, params[LOWPASS_PARAM].getValue()));
 
 		// The knob plus the CV, in the normalized travel of the knob: the CV
 		// has no attenuverter, so attenuate it upstream if needed.
@@ -411,8 +348,8 @@ struct SP4TFollowWidget : ModuleWidget {
 		// the freeze controls took their place on the panel.
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createMenuLabel("Analysis band"));
-		menu->addChild(new ParamSlider(module->paramQuantities[SP4TFollow::HIGHPASS_PARAM]));
-		menu->addChild(new ParamSlider(module->paramQuantities[SP4TFollow::LOWPASS_PARAM]));
+		menu->addChild(new sp4t::ParamSlider(module->paramQuantities[SP4TFollow::HIGHPASS_PARAM]));
+		menu->addChild(new sp4t::ParamSlider(module->paramQuantities[SP4TFollow::LOWPASS_PARAM]));
 	}
 };
 

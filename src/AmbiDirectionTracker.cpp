@@ -1,5 +1,7 @@
 #include "AmbiDirectionTracker.hpp"
 
+#include "AmbiAnalysis.hpp"
+
 #include <algorithm>
 #include <cmath>
 
@@ -14,63 +16,10 @@ static_assert(AmbiDirectionTracker::MAX_NUM_SH == ChannelBiquad::LANE * ChannelB
 
 namespace {
 
-/** Total sector energy below which the field counts as silent, in V^2: about
- * -80 dB re 5 V RMS. Below that the direction is held and the intensity is 0. */
-const float SILENCE_ENERGY = 2.5e-7f;
-
-/** The intensity is faded out over the last decade of energy above that floor
- * (10 dB) rather than gated at it: a source dying away then fades the
- * intensity out with it and a returning one brings it back up, as the output
- * of an envelope follower does, instead of stepping at the threshold. The
- * direction itself is held at the floor, not faded -- there is nothing to fade
- * a direction to. */
-const float SILENCE_FADE_DECADES = 1.f;
-
 /** How much louder than the sector in force another one has to be to take it
  * over, as a power ratio (1.5 dB): without it two sources of about the same
  * level would make the estimate flicker between them. */
 const float SECTOR_HYSTERESIS = 1.4125f;
-
-/** Scale of each ACN channel from SN3D to N3D, i.e. sqrt(2n+1). */
-const float N3D_SCALE[AmbiDirectionTracker::MAX_NUM_SH] = {
-	1.f,
-	1.7320508f,
-	1.7320508f,
-	1.7320508f,
-	2.2360680f,
-	2.2360680f,
-	2.2360680f,
-	2.2360680f,
-	2.2360680f,
-	2.6457513f,
-	2.6457513f,
-	2.6457513f,
-	2.6457513f,
-	2.6457513f,
-	2.6457513f,
-	2.6457513f,
-};
-
-/** Takes the three first-order channels of an N3D input back to SN3D, i.e. to
- * the plain x, y, z of the direction, which makes the intensity of a plane wave
- * exactly equal to its energy. Folded into the first-order sector matrix below
- * rather than applied per sample.
- *
- * The sector matrices of the higher orders need nothing of the kind: the
- * velocity rows `computeSectorCoeffsEP()` returns already evaluate to the
- * sector pattern times the plain x, y or z (measured, exactly 1.0 at every
- * sector direction at orders 2 and 3). The 1/sqrt(3) that `sldoa` applies
- * belongs to its own sector coefficients, which are a pseudo-inverse fit
- * against N3D dipoles rather than these. */
-const float SN3D_DIPOLE = 0.5773503f; // 1 / sqrt(3)
-
-/** Dot product of the first `n` values of two rows. */
-float dot(const float* a, const float* b, int n) {
-	float s = 0.f;
-	for (int i = 0; i < n; i++)
-		s += a[i] * b[i];
-	return s;
-}
 
 } // namespace
 
@@ -222,10 +171,10 @@ void AmbiDirectionTracker::process(const float* in) {
 	const float* coeffs = sectorCoeffs[analysisOrder - 1].data();
 	for (int k = 0; k < numSectors; k++) {
 		const float* row = coeffs + (size_t) 4 * k * numSH;
-		float s0 = dot(row, channel, numSH);
-		float sx = dot(row + numSH, channel, numSH);
-		float sy = dot(row + 2 * numSH, channel, numSH);
-		float sz = dot(row + 3 * numSH, channel, numSH);
+		float s0 = dotRow(row, channel, numSH);
+		float sx = dotRow(row + numSH, channel, numSH);
+		float sy = dotRow(row + 2 * numSH, channel, numSH);
+		float sz = dotRow(row + 3 * numSH, channel, numSH);
 
 		energy[k] += alpha * (0.5f * (s0 * s0 + sx * sx + sy * sy + sz * sz) - energy[k]);
 		Vector3& i = intensityVector[k];
@@ -252,12 +201,12 @@ void AmbiDirectionTracker::updateEstimate() {
 
 	// Nothing to go on: the direction stays where it was, which is what the
 	// outputs hold, and the intensity says so.
-	if (total < SILENCE_ENERGY) {
+	float fade = silenceFade(total);
+	if (fade <= 0.f) {
 		intensity = 0.f;
 		tracking = false;
 		return;
 	}
-	float fade = std::min(std::log10(total / SILENCE_ENERGY) / SILENCE_FADE_DECADES, 1.f);
 
 	// The loudest region of the field, which another one takes over only once
 	// it is clearly louder.

@@ -61,9 +61,11 @@ target_sources(${RACK_PLUGIN_LIB} PRIVATE
     src/AmbiBeamformer.cpp
     src/AmbiPowerMap.cpp
     src/AmbiDirectionTracker.cpp
+    src/AmbiDirectionProbe.cpp
     src/BeamPatternInset.cpp
     src/PowerMapDisplay.cpp
     src/FollowDisplay.cpp
+    src/ProbeDisplay.cpp
     src/SP4TStereoIn.cpp
     src/SP4TStereoOut.cpp
     src/SP4TEarsOut.cpp
@@ -84,7 +86,8 @@ target_sources(${RACK_PLUGIN_LIB} PRIVATE
     src/SP4TBeamsOut.cpp
     src/SP4TMix3.cpp
     src/SP4TPowerMap.cpp
-    src/SP4TFollow.cpp)
+    src/SP4TFollow.cpp
+    src/SP4TProbe.cpp)
 
 target_link_libraries(${RACK_PLUGIN_LIB} PRIVATE saf)
 

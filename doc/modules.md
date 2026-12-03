@@ -38,6 +38,7 @@ to do with the pitch of the sound.
 | a spectrum analyser | energy by direction instead of by frequency | sound field | screen | [Power Map](#sp4t-power-map) |
 | an envelope follower | how directional the field is, i.e. **D/T** | sound field | CV | [Follow](#sp4t-follow) |
 | a pitch tracker | where the sound comes from, held through silence while **D/T** says whether to trust it | sound field | CV | [Follow](#sp4t-follow) |
+| a side-chain detector | how much sound arrives from one chosen direction, as a gate or an envelope | sound field | CV | [Probe](#sp4t-probe) |
 
 Where the analogies break down:
 
@@ -73,12 +74,13 @@ detail on the way through:
 | [Channels Out](#sp4t-channels-out) | as much of the signal as the layout can carry: a horizontal ring takes 2N+1 channels for order N, a full-sphere layout (N+1)². A 3rd-order signal on a quad is decoded at 1st order and the other channels go unused |
 | [Channels In](#sp4t-channels-in), [Source4 In](#sp4t-source4-in), [Stereo In](#sp4t-stereo-in) | the encoding order is the switch on the panel, 1st to 3rd, not the highest available: a layout or a source encoded at 1st order throws its detail away before anything downstream sees it |
 
-Two more depend on the order in use rather than on the module:
+Three more depend on the order in use rather than on the module:
 
-- [Power Map](#sp4t-power-map) and [Follow](#sp4t-follow) analyse at the order
-  of the input by default, and the menu can take them lower: at 1st order a
-  map is blurry and the follower reports the average direction of the whole
-  field rather than the loudest part of it.
+- [Power Map](#sp4t-power-map), [Follow](#sp4t-follow) and
+  [Probe](#sp4t-probe) analyse at the order of the input by default, and the
+  menu can take them lower: at 1st order a map is blurry, the follower reports
+  the average direction of the whole field rather than the loudest part of it,
+  and the probe analysis is done equally on the whole field.
 - [Blur Sharp](#sp4t-blur-sharp) has nothing to work with on a 1st-order
   input beyond W against the three directional channels, so its **SLOPE**
   control does nothing there.
@@ -1074,6 +1076,90 @@ Worth knowing when following a direction:
 - **Button**: FREEZE, with a CV input, latching or momentary from the menu
 - **Menu sliders**: the high-pass and low-pass of the analysis band, both Off
   by default
+
+### SP4T Probe
+
+```{image} images/modules/SP4TProbe.svg
+:alt: SP4T Probe
+:class: module-panel
+```
+
+*Analyses how much energy of the sound field is concentrated around a given
+direction.*
+
+This module analyses the directivity of the input sound field **AMB** with
+respect to a target direction given by **AZ** (azimuth) and **ELEV**
+(elevation).
+
+The analysis is similar to the one done in [Follow](#sp4t-follow), here taking
+the target direction as a given constraint (input) rather than a free variable
+(output).
+
+It computes two CV output values:
+
+- **D/T** (Direct-to-Total energy ratio) represents how much energy of the sound
+field is coming from one (any) direction rather than arriving from all around at
+once (note: for analysis order > 1 both parts of the ratio are biased towards
+the target direction, on purpose like a probe steered towards that direction).
+- **ON AXIS** is proportional to the part of that energy which is coming from
+the target direction.
+
+When the sound field is dominated by a single coherent source, **D/T** has a
+high value (10 V). If that source matches the target direction, **ON AXIS**
+reaches a peak 10 V value as well, otherwise **ON AXIS** value decreases
+gradually as the source moves away: 5 V at 60° off target, and 0 V at 90° and
+beyond. Dialing up **Q** makes that fall-off steeper: 5 V - 60° fully
+anticlockwise becomes 5 V - 33° at twelve o'clock and 5 V - 17° fully clockwise.
+
+**ON AXIS** may be patched directly to a VCA, for example to expand or duck
+an audio signal as the source gets closer to the target direction (TODO: patch
+it to FOCUS's LEVEL CV input). Coupled with a comparator module, the **ON AXIS**
+CV output may be converted as a gate that stays open as long as the sound source
+stays close to the target direction.
+
+The module screen shows two dynamic arrows:
+
+- grey-ish arrow: the directivity analysis results (arrow size is proportional
+to **D/T**)
+- purple arrow: the target direction (the size of the cap drawn around it
+decreases as **Q** increases, and the cap is highlighted according to the **ON
+AXIS** output value).
+
+```{note}
+PROBE works best with input sound fields that have a single coherent source,
+e.g., a mono point source encoded with [Stereo In](#sp4t-stereo-in), or a
+single voice that is clearly distinct from the diffuse ambience it has been
+recorded in.
+
+When the sound field has two or more similar sources at distinct directions,
+the module may have surprising and unexpected behaviour. Those multiple sources
+are analysed here as one single source with a "virtual" direction (their
+energy-weighted average direction). Depending on how the sources are distributed,
+it also results in lower **D/T** values. The worst case is two equally loud
+sources in opposite directions, which at 1st order analysis cancel each other,
+lowering **D/T** down to 0.
+```
+
+The context menu of the module provides a few options to fine tune the analysis:
+
+- **Analysis order**: at order 1, the analysis is done equally in all
+  directions. At orders 2 and 3, the analysis is guided towards the target
+  direction using max-rE weighting. By default, the order is set to **AUTO**
+  (i.e., the order of the input ambisonic signal).
+- **Analysis time**: the interval used to compute the time-averaged sound
+  field energy and intensity vector (default: 20 ms). It sets the floor of
+  the reaction time of the two CV outputs.
+- **Analysis band**: can be used to filter out frequencies of the input sound
+  field before performing the directivity analysis. This may be useful for
+  isolating the dominant sound source to analyse.
+
+- **Width**: 8 HP
+- **In**: AMB, AZ CV, ELEV CV, Q CV — **Out**: D/T, ON AXIS (CV)
+- **Knobs**: AZ (±180°, default 0°) and ELEV (±90°, default 0°), each with an
+  attenuverter and a CV input, plus a direction switch on AZ; Q (60° to 17°,
+  default 60°) with a CV input
+- **Menu**: analysis order, analysis time, and the high-pass and low-pass of
+  the analysis band, both Off by default
 
 ### SP4T Mix3
 
