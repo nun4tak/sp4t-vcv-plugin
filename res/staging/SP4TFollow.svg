@@ -27,10 +27,13 @@
     <g id="slew-arc" transform="matrix(0.9,0,0,0.9,-15.8897,9.9157)">
       <path d="m 36.9655,59.95 a 6.417,6.417 0 1 1 6.535,0" id="path-slew-arc" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
     </g>
-    <!-- slew mode icons, right of the switch, one level with each position:
-         top LIN (straight ramp), bottom EXP (1 - e^-t, the actual response) -->
-    <path id="lin-icon" style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,58.1927 3,-1.726" />
-    <path id="exp-icon" style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,61.4927 c 0.485,-1.226 1.324,-1.681 3,-1.726" />
+    <!-- slew mode icons, right of the switch, one level with each position.
+         Both plot the angle left to travel against time, i.e. falling to zero:
+         top LIN (a straight fall, constant angular speed), bottom EXP (e^-t,
+         the angle that decays exponentially). Drawn the other way up, as the
+         distance covered, the EXP curve reads as a logarithm. -->
+    <path id="lin-icon" style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,56.4667 3,1.726" />
+    <path id="exp-icon" style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,59.7667 c 0.485,1.226 1.324,1.681 3,1.726" />
     <text x="8.756" y="71.344" id="amb-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-amb" x="8.856" y="71.344">AMB</tspan></text>
     <!-- output labels -->
     <text x="8.756" y="90.3" id="x-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-x" x="8.856" y="90.3">X</tspan></text>

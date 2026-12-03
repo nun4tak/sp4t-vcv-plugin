@@ -176,11 +176,14 @@ in four rows:
 
 Instead of LIN/EXP labels, two small line icons to the right of the switch
 (at the gap FLIP leaves between its switch and crossfade icons), one level with
-each position, drawn in the label colour:
+each position, drawn in the label colour. Both plot the angle left to travel
+against time, i.e. falling to zero (2026-12-04, against the rising curves this
+document first specified, which plotted the distance covered: drawn that way up
+the EXP curve reads as a logarithm, and the switch looks mislabelled):
 
-- top, LIN: a straight ramp
-- bottom, EXP: the actual response of the exponential mode, 1 - e^(-t):
-  steep at first, flattening out towards the target.
+- top, LIN: a straight fall, constant angular speed
+- bottom, EXP: e^(-t), the angle that decays exponentially -- steep at first,
+  flattening out as the target is reached.
 
 The EXP icon is deliberately not the convex "exponential" curve found on many
 panels: that one describes shaping a value (out = e^t), whereas the
