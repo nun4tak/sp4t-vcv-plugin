@@ -24,13 +24,6 @@ enum {
 	NUM_PAGES = Layout::NUM_PAGES,
 };
 
-/** The beam order, as the ORDER display shows it and as the menus name it. */
-const std::vector<std::string> ORDER_TEXT = {"AUTO", "1", "2", "3"};
-const std::vector<std::string> ORDER_NAMES = {"Auto (the order of the input)", "1st", "2nd", "3rd"};
-
-/** The beam pattern, named in full on the PATTERN display and in the menus. */
-const std::vector<std::string> PATTERN_NAMES = {"Cardioid", "Hypercardioid", "Max-rE"};
-
 } // namespace
 
 
@@ -90,8 +83,14 @@ struct SP4TBeamsOut : Module {
 		configButton(NEXT_LAYOUT_PARAM, "Next layout");
 		configButton(PREV_PAGE_PARAM, "Previous page");
 		configButton(NEXT_PAGE_PARAM, "Next page");
-		configSwitch(ORDER_PARAM, 0.f, (float) (ORDER_NAMES.size() - 1), 0.f, "Beam order", ORDER_NAMES);
-		configSwitch(PATTERN_PARAM, 0.f, (float) (PATTERN_NAMES.size() - 1), 0.f, "Beam pattern", PATTERN_NAMES);
+		configSwitch(
+			ORDER_PARAM, 0.f, (float) (sp4t::BEAM_ORDER_NAMES.size() - 1), 0.f, "Beam order", sp4t::BEAM_ORDER_NAMES);
+		configSwitch(PATTERN_PARAM,
+		             0.f,
+		             (float) (sp4t::BEAM_PATTERN_NAMES.size() - 1),
+		             0.f,
+		             "Beam pattern",
+		             sp4t::BEAM_PATTERN_NAMES);
 		// The beams are typed in and the two settings picked from a list, so
 		// "Randomize" leaves all of them alone; it would also press the
 		// buttons, which turns the page or loads a layout.
@@ -278,8 +277,8 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		order->module = module;
 		order->paramId = SP4TBeamsOut::ORDER_PARAM;
 		order->title = "Beam order";
-		order->texts = &ORDER_TEXT;
-		order->names = &ORDER_NAMES;
+		order->texts = &sp4t::BEAM_ORDER_TEXT;
+		order->names = &sp4t::BEAM_ORDER_NAMES;
 		order->box.pos = mm2px(Vec(1.728, 63.0));
 		order->box.size = mm2px(Vec(14.056, 6.0));
 		addChild(order);
@@ -288,7 +287,7 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		pattern->module = module;
 		pattern->paramId = SP4TBeamsOut::PATTERN_PARAM;
 		pattern->title = "Beam pattern";
-		pattern->texts = &PATTERN_NAMES;
+		pattern->texts = &sp4t::BEAM_PATTERN_NAMES;
 		pattern->box.pos = mm2px(Vec(17.928, 63.0));
 		pattern->box.size = mm2px(Vec(29.4, 6.0));
 		addChild(pattern);
@@ -361,10 +360,10 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createSubmenuItem("Layout", "", [=](Menu* sub) { sp4t::appendLayoutMenu(sub, layout); }));
 		menu->addChild(createSubmenuItem("Beam order", "", [=](Menu* sub) {
-			sp4t::appendParamMenu(sub, module, SP4TBeamsOut::ORDER_PARAM, "Beam order", ORDER_NAMES);
+			sp4t::appendParamMenu(sub, module, SP4TBeamsOut::ORDER_PARAM, "Beam order", sp4t::BEAM_ORDER_NAMES);
 		}));
 		menu->addChild(createSubmenuItem("Beam pattern", "", [=](Menu* sub) {
-			sp4t::appendParamMenu(sub, module, SP4TBeamsOut::PATTERN_PARAM, "Beam pattern", PATTERN_NAMES);
+			sp4t::appendParamMenu(sub, module, SP4TBeamsOut::PATTERN_PARAM, "Beam pattern", sp4t::BEAM_PATTERN_NAMES);
 		}));
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));

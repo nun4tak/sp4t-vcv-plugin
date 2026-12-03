@@ -30,3 +30,4 @@ extern Model* modelNun4takSP4TBeamsOut;
 extern Model* modelNun4takSP4TPowerMap;
 extern Model* modelNun4takSP4TFollow;
 extern Model* modelNun4takSP4TProbe;
+extern Model* modelNun4takSP4TFocus;

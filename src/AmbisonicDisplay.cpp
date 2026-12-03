@@ -31,6 +31,10 @@ const float LABEL_SIZE = 12.6f;
 const float LABEL_HALF_HEIGHT = 0.35f * LABEL_SIZE;
 const float LABEL_SLOT = 0.6f * LABEL_SIZE;
 
+/** Radius of the circle drawn around a ringed label: enough to clear the
+ * glyph box of one character with a little air. */
+const float LABEL_RING_RADIUS = 0.58f * LABEL_SIZE;
+
 } // namespace
 
 
@@ -521,13 +525,15 @@ template <typename Project> void AmbisonicDisplay::drawSources(NVGcontext* vg, c
 
 
 void AmbisonicDisplay::drawSourceLabel(NVGcontext* vg, ProjectedSource p, const Source& source) {
-	drawText(vg,
-	         SOURCE_FONT,
-	         LABEL_SIZE,
-	         nvgTransRGBAf(source.color, p.alpha),
-	         NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE,
-	         p.pos,
-	         source.label.c_str());
+	NVGcolor color = nvgTransRGBAf(source.color, p.alpha);
+	if (source.ring) {
+		nvgBeginPath(vg);
+		nvgCircle(vg, p.pos.x, p.pos.y, LABEL_RING_RADIUS);
+		nvgStrokeColor(vg, color);
+		nvgStrokeWidth(vg, 0.8f);
+		nvgStroke(vg);
+	}
+	drawText(vg, SOURCE_FONT, LABEL_SIZE, color, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE, p.pos, source.label.c_str());
 }
 
 

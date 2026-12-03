@@ -141,13 +141,13 @@ which contain information across more than one axis (figure 1).
 - **SP4T Rotate** — Rotates the whole sound field.
 - **SP4T Flip** — Mirrors the sound field across one or more axes.
 - **SP4T Blur Sharp** — Blurs or sharpens the sound field.
+- **SP4T Focus** — Filters the sound field around one given direction.
 
 ### Utilities
 
-- **SP4T Power Map** — Maps, on screen, how much sound arrives from each
-  direction of the sphere.
-- **SP4T Follow** — Tracks the direction the strongest sound arrives from and
-  puts it out as CV.
+- **SP4T Power Map** — Ambisonic sound field visualizer.
+- **SP4T Follow** — Tracks the Direction-of-Arrival (DoA) of a source in the sound field.
+- **SP4T Probe** — Performs directivity analysis of the sound field at a given direction.
 - **SP4T Mix3** — Mixes up to three ambisonic signals into one.
 - **SP4T Gain** — A gain per ambisonic channel.
 - **SP4T Mute** — A mute per ambisonic channel.

@@ -38,6 +38,17 @@ struct AmbisonicDisplay : TransparentWidget {
 		Direction direction;
 		std::string label;
 		NVGcolor color;
+		/** Draws a thin circle around the label, e.g. for a direction being
+		 * taken out of the field rather than kept (Focus in Cut). */
+		bool ring;
+
+		// A constructor rather than a default member initialiser, which under
+		// C++11 would stop Source being brace-initialisable from its fields.
+		Source(Direction direction, const std::string& label, NVGcolor color, bool ring = false)
+			: direction(direction),
+			  label(label),
+			  color(color),
+			  ring(ring) {}
 	};
 
 	/** 45.8 x 27.3 mm, in px. */

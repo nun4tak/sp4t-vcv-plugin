@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T Focus panel, dark theme. 10 HP. Units: mm.
+     Components layer holds VCV Rack placeholders (see
+     https://vcvrack.com/manual/Panel#Adding-components); it is
+     removed when the production panel is exported. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="50.8mm" height="128.5mm" viewBox="0 0 50.8 128.5" id="svg49">
+  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true">
+    <inkscape:grid id="grid59" units="mm" originx="0" originy="0" spacingx="0.26458333" spacingy="0.26458334" empcolor="#0099e5" empopacity="0.30196078" color="#0099e5" opacity="0.14901961" empspacing="5" enabled="true" visible="false" />
+  </sodipodi:namedview>
+  <defs id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TRoundLargeKnob_bg.svg + SP4TRoundLargeKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TRoundSmallKnob_bg.svg + SP4TRoundSmallKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TSwitchThree_2.svg (top position, i.e., value 0) -->
+    <!-- SP4TSwitchTwo_0.svg (top position, i.e. value 0) -->
+  </defs>
+  <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
+    <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#2a2e35" />
+    <!-- Block behind the two outputs, BEAM and AMB: Stereo In's left edge, and the right edge as
+       far from the AMB output as the left one is from BEAM, so both sit centred in it. -->
+    <rect style="fill:#4a5059;stroke:none" id="output-block" width="20.772" height="19.948" x="26.224" y="101.335" rx="0.809" ry="1.552" />
+    <text id="title" x="25.4" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#e6e1cf">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T · FOCUS</text>
+    <!-- Screen as Stereo In's; its content is drawn by the module widget. -->
+    <rect id="screen" x="1.728" y="11.5" width="47.344" height="34.039" rx="1.072" fill="#0d1017" />
+    <!-- ORDER and PATTERN choices as on Beams Out (height 6, ORDER 14.056 wide and centred on
+       the AZ column), PATTERN running to the right edge of the screen. Drawn by the module. -->
+    <text x="8.756" y="49.5" id="order-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">ORDER</text>
+    <rect id="order-screen" x="1.728" y="50.5" width="14.056" height="6" rx="0.8" fill="#0d1017" />
+    <text x="33.5" y="49.5" id="pattern-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">PATTERN</text>
+    <rect id="pattern-screen" x="17.928" y="50.5" width="31.144" height="6" rx="0.8" fill="#0d1017" />
+    <text id="brand" x="25.4" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
+    <text x="8.756" y="60.6" id="azimuth-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AZ</text>
+    <text x="25.4" y="60.6" id="elevation-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">ELEV</text>
+    <text x="42.044" y="64.687" id="dry-wet-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">DRY/WET</text>
+    <path id="azimuth-arc" d="M 5.8163,73.1708 A 5.775,5.775 0 1 1 11.6957,73.1708" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="elevation-arc" d="M 22.4603,73.1708 A 5.775,5.775 0 1 1 28.3397,73.1708" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="dry-wet-arc" d="M 39.1043,76.9708 A 5.775,5.775 0 1 1 44.9837,76.9708" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="azimuth-cv-arc" d="M 6.8135,89.4846 A 3.816,3.816 0 1 1 10.6985,89.4846" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="elevation-cv-arc" d="M 17.9095,89.4846 A 3.816,3.816 0 1 1 21.7945,89.4846" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="dry-wet-cv-arc" d="M 40.1015,89.4846 A 3.816,3.816 0 1 1 43.9865,89.4846" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="M 8.756,74.6408 V 81.194" id="azimuth-line" />
+    <path style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="M 19.852,81.194 V 79.5174 C 19.852,78.5174 25.4,77.3174 25.4,76.3174 V 74.6408" id="elevation-line" />
+    <path style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="M 42.044,78.4408 V 81.194" id="dry-wet-line" />
+    <text x="30.948" y="81.71" id="keep-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">KEEP</text>
+    <text x="30.948" y="93.001" id="cut-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">CUT</text>
+    <text x="8.756" y="107.4" id="ambi-in-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
+    <text x="19.852" y="107.4" id="level-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">LEVEL</text>
+    <text x="31.19" y="107.4" id="beam-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">BEAM</text>
+    <text x="42.03" y="107.4" id="ambi-out-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
+  </g>
+  <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
+    <circle id="azimuth-param" inkscape:label="azimuth-param" cx="8.756" cy="68.2" r="5.054" fill="#ff0000" />
+    <circle id="elevation-param" inkscape:label="elevation-param" cx="25.4" cy="68.2" r="5.054" fill="#ff0000" />
+    <circle id="dry-wet-param" inkscape:label="dry-wet-param" cx="42.044" cy="72" r="5.054" fill="#ff0000" />
+    <circle id="azimuth-cv-param" inkscape:label="azimuth-cv-param" cx="8.756" cy="86.2" r="3.084" fill="#ff0000" />
+    <circle id="elevation-cv-param" inkscape:label="elevation-cv-param" cx="19.852" cy="86.2" r="3.084" fill="#ff0000" />
+    <circle id="dry-wet-cv-param" inkscape:label="dry-wet-cv-param" cx="42.044" cy="86.2" r="3.084" fill="#ff0000" />
+    <circle id="azimuth-cv-input" inkscape:label="azimuth-cv-input" cx="8.756" cy="94.903" r="4.013" fill="#00ff00" />
+    <circle id="elevation-cv-input" inkscape:label="elevation-cv-input" cx="19.852" cy="94.903" r="4.013" fill="#00ff00" />
+    <circle id="dry-wet-cv-input" inkscape:label="dry-wet-cv-input" cx="42.044" cy="94.903" r="4.013" fill="#00ff00" />
+    <circle id="ambi-input" inkscape:label="ambi-input" cx="8.756" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="cut-param" inkscape:label="cut-param" cx="30.948" cy="86.2" r="2.279" fill="#ff0000" />
+    <circle id="level-input" inkscape:label="level-input" cx="19.852" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="beam-output" inkscape:label="beam-output" cx="31.19" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="ambi-output" inkscape:label="ambi-output" cx="42.03" cy="114" r="4.013" fill="#0000ff" />
+  </g>
+</svg>

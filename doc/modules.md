@@ -33,7 +33,8 @@ to do with the pitch of the sound.
 | balance, or rotating a stereo image | yaw; pitch and roll have no stereo equivalent | sound field | sound field | [Rotate](#sp4t-rotate) |
 | swapping two channels | mirroring the field across an axis | sound field | sound field | [Flip](#sp4t-flip) |
 | chorus, or a diffuser | decorrelating the channels | sound field | sound field | [Smear](#sp4t-smear) |
-| a band-pass filter | keeping the sound that arrives from one direction and attenuating the rest | sound field | sound field | *planned* |
+| a band-pass filter | keeping the sound that arrives from one direction and attenuating the rest | sound field | sound field | [Focus](#sp4t-focus) |
+| a band-reject filter, or a notch | removing the sound that arrives from one direction and keeping the rest | sound field | sound field | [Focus](#sp4t-focus) |
 | a crossover, or a filter bank | a bank of beams, one output per direction | sound field | audio | [Beams Out](#sp4t-beams-out) |
 | a spectrum analyser | energy by direction instead of by frequency | sound field | screen | [Power Map](#sp4t-power-map) |
 | an envelope follower | how directional the field is, i.e. **D/T** | sound field | CV | [Follow](#sp4t-follow) |
@@ -84,6 +85,9 @@ Three more depend on the order in use rather than on the module:
 - [Blur Sharp](#sp4t-blur-sharp) has nothing to work with on a 1st-order
   input beyond W against the three directional channels, so its **SLOPE**
   control does nothing there.
+- [Focus](#sp4t-focus) points one beam at a direction, and its **ORDER**
+  cannot make that beam sharper than the input allows: a 1st-order input gives
+  a wide beam and, in **CUT**, a wide hole.
 
 ## Encoders
 
@@ -736,6 +740,110 @@ also has no effect on a 1st-order ambisonic signal.
   and an attenuverter; SLOPE (0.25 to the order of the input, default 1), with
   a unipolar CV input
 
+### SP4T Focus
+
+```{image} images/modules/SP4TFocus.svg
+:alt: SP4T Focus
+:class: module-panel
+```
+
+*Keeps or removes the sound that arrives from one direction.*
+
+A spatial filter. One beam — a virtual microphone, as on
+[Beams Out](#sp4t-beams-out) — is pointed at the direction set by **AZ** and
+**ELEV**, and the switch says what to do with what it picks up:
+
+- **KEEP**: only the sound from that direction comes out. A spatial
+  band-pass.
+- **CUT**: that sound is taken out and everything else stays. A spatial
+  band-reject.
+
+**ORDER** and **PATTERN** set how wide the beam is, which is the **Q** of this
+filter: the same two settings as on [Beams Out](#sp4t-beams-out), with the
+same displays and the same card drawn over the screen. The beam also leaves on
+the **BEAM** jack as plain audio, and the filtered field on **AMB**.
+
+What the module computes, with `b` the beam, `u` the target direction and `w`
+the **DRY/WET** setting:
+
+    BEAM = b x LEVEL / 10 V
+    F    = BEAM re-encoded at u
+    AMB  = (1 - w) x in + w x F   (KEEP)
+    AMB  = in - w x F             (CUT)
+
+In **KEEP** the output is the beam put back where it came from, so off-target
+sound is gone and what is kept collapses to a point: a spotlight rather than a
+scene. **DRY/WET** mixes it back with the original field.
+
+In **CUT** the beam is subtracted instead. A plane wave from the target then
+cancels exactly — at any order, with any pattern, broadband, with no delay and
+no comb filtering — because a beam has unity gain in the direction it looks
+in, so what is subtracted is exactly what came in. **DRY/WET** becomes the
+depth of the cut: fully wet removes the source, halfway brings it down by
+about 6 dB.
+
+Two things follow from the beam being the filter:
+
+- **The hole in CUT is as wide as the beam.** A source 30° off target has a
+  scaled copy of itself subtracted at the target direction, so it loses level
+  and its image pulls towards the target. A spatial notch is a beam the way a
+  frequency notch is an allpass minus a band-pass. **CUT** therefore wants the
+  highest order the input carries; at 1st order it removes most of the scene.
+- **Hypercardioid and max-rE beams have side and rear lobes of inverted
+  polarity.** In **KEEP**, a sound sitting in one of those comes out inverted
+  at the target direction; in **CUT** it is *added* at the target rather than
+  removed. Cardioid has no inverted lobe.
+
+**ORDER** cannot make the beam sharper than the input allows: set above the
+order of the input it is capped there. This is the one difference from
+[Beams Out](#sp4t-beams-out), which lets a beam above the input order come out
+quieter — here that would leave the target only partly cancelled in **CUT**.
+The display keeps showing what was asked for, and the card over the screen
+draws the beam actually applied.
+
+**LEVEL** is a VCA on the beam, 0 V to 10 V for a gain of 0 to 1, normalled to
+10 V so that the beam passes untouched with nothing patched. It is the way to
+gate the filter: [Probe](#sp4t-probe)'s **ON AXIS** output patched in opens it
+only while something is actually sounding at the target direction, which in
+**CUT** means the neighbouring sound is damaged only in the moments the cut
+buys something. There is no smoothing of its own — Probe's outputs are already
+slew-limited, and a stepped CV steps the beam, as it would through any VCA.
+
+**AZ** and **ELEV** work as on [Stereo In](#sp4t-stereo-in) and
+[Probe](#sp4t-probe): the knob plus the CV through its attenuverter, 5 V
+spanning 180° of azimuth or 90° of elevation. That is the scale of
+[Follow](#sp4t-follow)'s **AZ** and **ELEV** outputs, so Follow patches
+straight in with the attenuverters at 100% — the filter then tracks whatever
+Follow is hearing. The attenuverters start at zero, so a CV does nothing until
+they are turned up. The right-click menu has the azimuth direction
+(positive to the left by default, the ambisonic convention Follow outputs).
+
+In **CUT** the **BEAM** output carries what was taken out while **AMB** carries
+everything else, which makes the module a spatial splitter: pull a source out
+of a field, process it on its own, and encode it back somewhere else.
+
+The screen shows the target direction, marked **B** in the green of the beam,
+circled while the switch is on **CUT** to say that this is the direction being
+taken out. It follows the knobs and the CVs, so a modulated target can be
+watched moving. The view modes of the right-click
+menu are the same as on the encoders.
+
+Throwing the **KEEP** / **CUT** switch crossfades between the two over 5 ms
+rather than jumping, so it does not click: fully wet, with a source on target,
+the two modes are a whole signal apart.
+
+Levels follow the usual convention: a source at 5 V in the target direction
+comes out at 5 V on **BEAM**.
+
+- **Width**: 10 HP
+- **In**: AMB, AZ CV, ELEV CV, DRY/WET CV, LEVEL — **Out**: BEAM (audio), AMB
+- **Knobs**: AZ (±180°, default 0°), ELEV (±90°, default 0°) and DRY/WET (0 to
+  100%, default 100%), each with an attenuverter and a CV input
+- **Switch**: KEEP / CUT
+- **Displays**: ORDER (AUTO, 1, 2, 3), PATTERN (cardioid, hypercardioid,
+  max-rE), each opening its list when clicked
+- **Menu**: azimuth direction, beam order, beam pattern, 3D view mode
+
 ## Utilities
 
 Utility modules to look at a sound field, to mix whole sound fields, and to
@@ -1112,8 +1220,10 @@ beyond. Dialing up **Q** makes that fall-off steeper: 5 V - 60° fully
 anticlockwise becomes 5 V - 33° at twelve o'clock and 5 V - 17° fully clockwise.
 
 **ON AXIS** may be patched directly to a VCA, for example to expand or duck
-an audio signal as the source gets closer to the target direction (TODO: patch
-it to FOCUS's LEVEL CV input). Coupled with a comparator module, the **ON AXIS**
+an audio signal as the source gets closer to the target direction. Patched
+into [Focus](#sp4t-focus)'s **LEVEL** input it does the same to that module's
+beam, i.e. it opens the filter only while something is sounding at the target
+direction. Coupled with a comparator module, the **ON AXIS**
 CV output may be converted as a gate that stays open as long as the sound source
 stays close to the target direction.
 

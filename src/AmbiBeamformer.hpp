@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <vector>
 
 
@@ -117,6 +118,16 @@ private:
 	int samplesUntilUpdate = 0;
 	bool jumpToTarget = true;
 };
+
+
+/** The beam order, as the ORDER display of a module shows it and as its menus
+ * name it: the values of setOrder(), 0 (AUTO) being the order of the input. */
+extern const std::vector<std::string> BEAM_ORDER_TEXT;
+extern const std::vector<std::string> BEAM_ORDER_NAMES;
+
+/** The beam patterns, in Pattern order, named in full on the PATTERN display
+ * and in the menus. */
+extern const std::vector<std::string> BEAM_PATTERN_NAMES;
 
 
 /** Weights g_n (n = 0..order) of one Ambisonic order each, of a beam of that

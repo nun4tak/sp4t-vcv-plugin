@@ -36,6 +36,12 @@ const float MAX_RE_J0 = 2.4068f;
 } // namespace
 
 
+const std::vector<std::string> BEAM_ORDER_TEXT = {"AUTO", "1", "2", "3"};
+const std::vector<std::string> BEAM_ORDER_NAMES = {"Auto (the order of the input)", "1st", "2nd", "3rd"};
+
+const std::vector<std::string> BEAM_PATTERN_NAMES = {"Cardioid", "Hypercardioid", "Max-rE"};
+
+
 void beamWeights(int order, int pattern, float* weights) {
 	int n_max = std::min(std::max(order, 1), (int) AmbiBeamformer::MAX_ORDER);
 
