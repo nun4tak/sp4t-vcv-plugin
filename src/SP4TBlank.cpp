@@ -168,6 +168,15 @@ struct SP4TBlankWidget : ModuleWidget {
 		blankPanel->box.size = Vec(SP4TBlank::DEFAULT_WIDTH * RACK_GRID_WIDTH, RACK_GRID_HEIGHT);
 		setPanel(blankPanel);
 
+		// A module loaded from a patch has its width already, and it has to be
+		// taken here rather than in step(): the widget is placed as soon as it
+		// is added to the rack, with RackWidget::setModulePosForce(), which
+		// shoves aside whatever the box overlaps on the way in. Left until the
+		// first step(), that box is still the default width, and the modules to
+		// the right of a narrower blank end up moved by the difference.
+		if (module)
+			box.size.x = module->width * RACK_GRID_WIDTH;
+
 		for (int i = 0; i < 2; i++) {
 			handles[i] = new SP4TBlankResizeHandle;
 			handles[i]->module = module;

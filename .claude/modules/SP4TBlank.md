@@ -58,7 +58,15 @@ that two of them would leave nothing in the middle to drag the module by: it is
 then a third of the panel. This is what lets the panel go down to 1 HP, which
 Core's does not (its minimum is 3 HP).
 
-`SP4TBlankWidget::step()` is where the panel, the handles and the screws are
-given the width the module holds. The brand text sits in a `FramebufferWidget`
+The widget constructor takes the width from the module when there is one, as
+VCV Core's blank panel does, and not only `step()`. `RackWidget::fromJson()`
+creates the engine module, loads its data, creates the widget and then places
+it with `setModulePosForce()`, which shoves aside whatever the box overlaps. A
+width applied in the first `step()` comes too late: the box is still the
+default width while the rack is being filled, so reloading a patch moved every
+module to the right of a narrower blank.
+
+`SP4TBlankWidget::step()` is then where the panel, the handles and the screws
+are given the width the module holds. The brand text sits in a `FramebufferWidget`
 of its own, which is what moves when the panel is resized, so the text itself
 is rasterised once.
