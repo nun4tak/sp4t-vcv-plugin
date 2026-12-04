@@ -142,7 +142,13 @@ void AmbiBinauralDecoder::build(const Options& options) {
 		                          options.maxRE ? 1 : 0,
 		                          decMtx.data());
 
-		if (options.truncationEQ && options.method == METHOD_LS)
+		// Diffuse-field covariance matching already equalises the truncation
+		// roll-off, and measurably so: with both on, the diffuse field comes out
+		// about 13 dB hot above 4 kHz at 1st order and 10 dB at 3rd, the same
+		// correction applied twice. SAF's ambi_bin does not guard against the
+		// pair (its own condition only excludes phase-preprocessed HRIRs, which
+		// are not used here), so the exclusion is made here.
+		if (options.truncationEQ && options.method == METHOD_LS && !options.diffuseMatching)
 			applyTruncationEQ(n, nSH, options.maxRE, freqVector.data(), nBins, decMtx.data());
 
 		// Inverse FFT of the decoding matrices, into one filter per ear and
@@ -174,7 +180,23 @@ void AmbiBinauralDecoder::build(const Options& options) {
 			}
 			window += energy[(p + filterLen) % fftSize] - energy[p];
 		}
-		set.latency[n - 1] = start > fftSize / 2 ? fftSize - start : 0;
+		// How far behind the input the strongest part of the response comes
+		// out: the peak of the energy within the window that is kept. The
+		// non-causal part on its own (the taps falling before the natural zero)
+		// leaves out the propagation delay the HRIR set carries -- its own
+		// impulse peaks around tap 62 of 256 at 48 kHz -- which is most of the
+		// delay of the decoders that keep the measured phase, and none of the
+		// delay of the ones that rebuild it.
+		int peak = 0;
+		double peakEnergy = -1.0;
+		for (int k = 0; k < filterLen; k++) {
+			double e = energy[(start + k) % fftSize];
+			if (e > peakEnergy) {
+				peakEnergy = e;
+				peak = k;
+			}
+		}
+		set.latency[n - 1] = peak;
 
 		std::vector<float>& taps = set.taps[n - 1];
 		taps.assign((size_t) NUM_EARS * nSH * filterLen, 0.f);

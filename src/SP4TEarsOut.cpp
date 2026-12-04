@@ -279,15 +279,25 @@ struct SP4TEarsOutWidget : ModuleWidget {
 				module->setOptions(options);
 			}));
 
-		menu->addChild(createBoolMenuItem(
-			"Truncation EQ (least-squares only)",
-			"",
-			[=]() { return module->options.truncationEQ; },
+		// The EQ only applies to the least-squares decoder, the others carrying
+		// a correction of their own, and not on top of diffuse-field matching,
+		// which equalises the same roll-off (see AmbiBinauralDecoder::build).
+		// Where it is not in force the item reads as off and says where the
+		// correction comes from instead, while the setting itself is kept:
+		// coming back to least-squares, or turning matching off, brings it back.
+		bool otherDecoder = module->options.method != SP4TEarsOut::Decoder::METHOD_LS;
+		bool inForce = !otherDecoder && !module->options.diffuseMatching;
+		MenuItem* truncation = createBoolMenuItem(
+			"Truncation EQ",
+			inForce ? "" : (otherDecoder ? "in the decoder" : "in diffuse matching"),
+			[=]() { return module->options.truncationEQ && inForce; },
 			[=](bool enabled) {
 				SP4TEarsOut::Decoder::Options options = module->options;
 				options.truncationEQ = enabled;
 				module->setOptions(options);
-			}));
+			});
+		truncation->disabled = !inForce;
+		menu->addChild(truncation);
 
 		menu->addChild(new MenuSeparator);
 		if (module->decoder.isReady()) {

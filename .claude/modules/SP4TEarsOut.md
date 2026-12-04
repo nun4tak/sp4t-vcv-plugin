@@ -23,7 +23,18 @@ this one.
     spatial resampling, time-alignment, magnitude least-squares
   - max-rE weighting (default: on)
   - diffuse-field covariance matching (default: off)
-  - truncation EQ, used by the least-squares method only (default: on)
+  - truncation EQ, used by the least-squares method only (default: on), and
+    only while diffuse-field covariance matching is off (2026-12-04): the two
+    equalise the same order-truncation roll-off, so together they correct it
+    twice -- measured, the diffuse field comes out about 13 dB hot above 4 kHz
+    at 1st order and 10 dB at 3rd. With matching on, the menu item reads as off
+    and says "in diffuse matching"; the setting itself is kept, so turning
+    matching off brings the EQ back. SAF's `ambi_bin` does not guard against
+    the pair: its own condition only excludes phase-preprocessed HRIRs, which
+    are not used here. The item reads as off and greyed in the same way under
+    the four other decoding methods, which carry a correction of their own
+    ("in the decoder"), so the label no longer needs its "(least-squares
+    only)" suffix.
   - read-only: the latency of the decoding filters
 
 ## Panel design
@@ -54,7 +65,29 @@ it, capped at 1024 taps (the HRIRs get truncated above 192 kHz).
 
 The inverse FFT gives circular filters: only the taps holding the most energy
 are kept, and the ones before the first of them are the non-causal part of the
-filters, i.e. the latency of the module.
+filters.
+
+What the menu reports is not that part but the tap the response peaks on, i.e.
+how far behind the input the signal actually comes out (changed 2026-12-04).
+The non-causal part alone leaves out the propagation delay the HRIR set carries
+-- its own impulse peaks at tap 62 of 256 at 48 kHz, 64.6 on average over the
+836 directions -- which is most of the delay of the decoders that keep the
+measured phase and none of the delay of the ones that rebuild it. Measured at
+48 kHz, order 1, as non-causal part / peak:
+
+| Method | reported before | reported now |
+|---|---|---|
+| LS, no EQ | 55 | 107 |
+| LS + truncation EQ (the default) | 7 | 59 |
+| LS + diffuse matching | 72 | 124 |
+| LS + diffuse-field EQ | 14 | 66 |
+| Spatial resampling | 42 | 98 |
+| Time-alignment | 123 | 122 |
+| Magnitude least-squares | 125 | 124 |
+
+The two agree for the last two methods, which is the tell: they rebuild the
+phase, so they carry no propagation delay and the whole of their delay was
+already being counted.
 
 Computing the filters takes about a second, so it is left to a worker thread
 that the module starts once and wakes up whenever the sample rate or a menu
@@ -91,8 +124,8 @@ decoders are linear to -120 dB, i.e. they put no energy at all at non-harmonic
 frequencies, and recomputing the filters with an 8192-point FFT and 4096 taps
 changes the result by less than 1 dB.
 
-Least-squares is the default: it has the lowest latency of the five (7 samples
-at 48 kHz, against about 125 for magnitude least-squares), it leaves a waveform
+Least-squares is the default: it has the lowest latency of the five (59 samples
+at 48 kHz, against about 124 for magnitude least-squares), it leaves a waveform
 intact, and it is the steadiest of the phase-preserving methods. Its trade-off
 is a direction-dependent high-frequency coloration: measured against the default
 HRIR set, a source at +/-90 degrees comes out 1 to 8 dB hot between 4 and

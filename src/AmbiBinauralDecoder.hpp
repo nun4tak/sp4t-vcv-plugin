@@ -27,9 +27,10 @@ namespace sp4t {
  *
  * The filters come out of the inverse FFT circular, and only the MAX_FILTER_LEN
  * taps holding the most energy are kept. The decoders that preserve the phase
- * of the HRTFs (LS, LSDIFFEQ, SPR) are causal and add no latency; the ones that
- * rework it (TA, MAGLS) are centred on tap 0 and their non-causal part becomes
- * the latency of the decoder, which getLatency() reports.
+ * of the HRTFs (LS, LSDIFFEQ, SPR) carry the propagation delay of the HRIR set
+ * itself; the ones that rework it (TA, MAGLS) are centred on tap 0, their
+ * filters reaching back before it. Either way getLatency() reports where the
+ * response peaks, i.e. how far behind the input it comes out.
  */
 struct AmbiBinauralDecoder {
 	enum {
@@ -59,7 +60,9 @@ struct AmbiBinauralDecoder {
 		bool maxRE = true;
 		bool diffuseMatching = false;
 		/** Compensates the high-frequency roll-off of the order truncation.
-		 * Only used by METHOD_LS, the other decoders handle it themselves. */
+		 * Only used by METHOD_LS, the other decoders handle it themselves, and
+		 * only while `diffuseMatching` is off, which equalises the same
+		 * roll-off (the two together correct it twice). */
 		bool truncationEQ = true;
 
 		bool operator==(const Options& other) const {
@@ -86,7 +89,9 @@ struct AmbiBinauralDecoder {
 	/** Number of input channels, i.e., (order + 1)^2. */
 	int getNumSH() const { return numSH; }
 
-	/** Latency of the decoding filters of the current order, in samples. */
+	/** Delay of the decoding filters of the current order, in samples: where
+	 * their response peaks, which is what a listener hears as the delay of the
+	 * module. */
 	int getLatency() const;
 
 	/** Decodes one sample.
@@ -101,6 +106,7 @@ private:
 	struct FilterSet {
 		uint32_t generation = 0;
 		int filterLen = 0;
+		/** Where the response of each order peaks, in taps. */
 		int latency[MAX_ORDER] = {0, 0, 0};
 		/** Filters of order n + 1, FLAT: NUM_CHANNELS x numSH x filterLen */
 		std::vector<float> taps[MAX_ORDER];
