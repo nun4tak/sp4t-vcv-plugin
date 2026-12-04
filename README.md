@@ -6,7 +6,7 @@ A [VCV Rack](https://vcvrack.com/) plugin providing
 Ambisonic input/output signals use the ACN channel ordering and SN3D normalization
 conventions (ambiX), unless otherwise specified.
 
-<img src="doc/images/sp4t-modules-20261204-1024res.png" width="100%">
+<img src="doc/images/sp4t-modules-20261204-fullres-indexed.png" width="100%">
 
 ## Documentation
 
