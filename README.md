@@ -164,6 +164,10 @@ GNU GPLv2 licence) that is also used by the
 [SPARTA](https://github.com/leomccormack/SPARTA) audio plugins. Many thanks to
 the developers of those tools for making them available publicly!
 
+The UHJ Out module is implemented thanks to the
+[HIIR](http://ldesoras.free.fr/prod.html) library (WTFPL, vendored in this
+repository).
+
 The documentation has been written and edited mostly by me.
 
 I'm an experienced software developer who is pretty familiar with concepts and
