@@ -117,7 +117,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#d8dbdf" />
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="19.948" x="37.042" y="101.335" rx="0.809" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="18.093" x="37.042" y="102.892" rx="0.809" ry="1.552" />
     <rect style="opacity:0.5;fill:url(#cell-g3);stroke:none" id="rect129" width="10.048" height="19.948" x="3.732" y="57.923" rx="0.809" ry="1.552" />
     <rect style="opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect126" width="10.048" height="19.948" x="37.019" y="57.923" rx="0.809" ry="1.552" />
     <rect style="opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect130" width="10.048" height="19.948" x="37.019" y="36.371" rx="0.809" ry="1.552" />
@@ -247,8 +247,8 @@
       <path d="m 67.22,89.7 -6.43,-0.25 -4.62,-1.03 -4.63,-1.8 -5.65,-3.6 -4.76,-4.75 -4.36,-6.68 0.25,-0.52 -1.28,-2.82 -1.29,-6.43 v -5.65 l 1.03,-5.66 3.08,-7.19 3.09,-4.37 3.47,-3.47 5.65,-3.85 4.88,-2.06 7.2,-1.54 5.65,0.25 6.17,1.29 4.88,2.06 5.66,3.85 3.21,3.21 3.34,4.63 3.08,7.19 1.03,5.66 v 5.65 l -1.28,6.43 -2.32,5.39 -3.08,4.63 -4.75,4.75 -5.66,3.6 -6.42,2.31 z" id="path2-1" style="fill:#16181d;stroke:#23272e" />
     </g>
     <path d="m 8.9522,25.3004 h -0.205 l -0.2243,-0.0429 -0.2001,-0.0809 -0.2003,-0.1335 -0.1503,-0.1503 -0.1335,-0.2003 -0.0812,-0.2003 -0.0429,-0.224 v -0.205 l 0.0429,-0.2243 0.0812,-0.2001 0.1335,-0.2003 0.1503,-0.1503 0.2003,-0.1335 0.2001,-0.0812 0.2243,-0.0429 h 0.205 l 0.224,0.0429 0.2003,0.0812 0.2003,0.1335 0.1503,0.1503 0.1335,0.2003 0.0809,0.2001 0.0429,0.2243 v 0.205 l -0.0429,0.224 -0.0809,0.2003 -0.1335,0.2003 -0.1503,0.1503 -0.2003,0.1335 -0.2003,0.0809 z" id="path1-2" style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.0543;stroke-linejoin:round" />
-    <text x="11.687" y="71.358" id="text118" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049" transform="translate(11.24,41.951)"><tspan sodipodi:role="line" id="tspan5">MOM</tspan></text>
-    <text x="11.687" y="74.501" id="text119" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049" transform="translate(11.24,41.951)"><tspan sodipodi:role="line" id="tspan4">LATCH</tspan></text>
+    <text x="11.687" y="71.513" id="text118" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049" transform="translate(11.24,41.951)"><tspan sodipodi:role="line" id="tspan5">MOM</tspan></text>
+    <text x="11.687" y="74.656" id="text119" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049" transform="translate(11.24,41.951)"><tspan sodipodi:role="line" id="tspan4">LATCH</tspan></text>
   </g>
   <g id="components" inkscape:groupmode="layer" inkscape:label="Components">
     <use id="ambi-output" xlink:href="#SP4TAmbiPort" x="37.287" y="109.987" width="8.026" height="8.026" transform="translate(0.743)" />

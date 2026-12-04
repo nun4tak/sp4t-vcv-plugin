@@ -38,7 +38,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="30.48" height="128.5" fill="#2a2e35" />
-    <rect style="fill:#4a5059;stroke:none;stroke-width:0.9146" id="rect138-0" width="19.112" height="19.948" x="9.98" y="101.335" rx="0.677" ry="1.552" />
+    <rect style="fill:#4a5059;stroke:none;stroke-width:0.9146" id="rect138-0" width="19.112" height="18.093" x="9.98" y="102.892" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <!-- between the bottom screws -->
     <text id="brand" x="19.76" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>

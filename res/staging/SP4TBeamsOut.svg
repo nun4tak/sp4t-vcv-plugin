@@ -37,7 +37,7 @@
     <text x="32.6" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">PAGE</text>
     <path id="page-prev-arrow" d="M 21.5,114 L 22.7,113.4 L 22.7,114.6 Z" style="fill:#737a83;stroke:none" />
     <path id="page-next-arrow" d="M 43.7,114 L 42.5,113.4 L 42.5,114.6 Z" style="fill:#737a83;stroke:none" />
-    <rect id="outputs-block" x="49.25" y="11.5" width="20.37" height="109.5" rx="1.374" ry="1.552" style="fill:#bbbec3;stroke:none" />
+    <rect id="outputs-block" x="49.25" y="11.5" width="20.37" height="109.485" rx="0.809" ry="1.552" style="fill:#bbbfc3;stroke:none" />
     <text x="54.35" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">1</text>
     <text x="64.6" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">2</text>
     <text x="54.35" y="25.8" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">3</text>

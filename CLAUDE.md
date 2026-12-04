@@ -88,6 +88,18 @@ follow the following general guidelines.
 - For the control and jack labels, use a common, compact (condensed) but readable
   font family, with a clear and readable font size (not too small) and slightly
   increased letter spacing. Use capital letters.
+- The rounded rectangle a panel draws behind a group of jacks (usually the
+  outputs) is `fill:#bbbfc3`, `rx="0.809"`, `ry="1.552"` whatever its size.
+  The corner radius does not grow with the rectangle: panels that used to
+  scale it, and a second grey that used to go with it, were normalised on
+  2026-12-04. Leave the same margin on either side of the group, as the blocks
+  of Stereo In and Source4 In do.
+- That rectangle holds one row of jacks at `y="102.892"` with
+  `height="18.093"`, i.e. ending at 120.985, which is where every one of them
+  ends whatever it holds. A taller one (Probe's two-line ON AXIS label,
+  Follow's several rows of CV outputs, the full-height blocks of Beams Out and
+  Channels Out) keeps its own height and grows upward from that same bottom
+  edge.
 - For the panel components, reuse (for now) Rack's Component Library graphics
   found in https://github.com/VCVRack/Rack/tree/v2/res/ComponentLibrary (CC
   BY-NC 4.0). Use the "Round*" knobs (not the Befaco, Rogan or Davies ones). You

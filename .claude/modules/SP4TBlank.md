@@ -53,6 +53,14 @@ when the left handle is the one being dragged, and keeps the new box only if
 `RackWidget::requestModulePos()` accepts it. A resize is not pushed onto the
 undo history, as on Core's blank panel.
 
+Each handle draws one arrow halfway up itself, pointing out of the panel,
+where Core's blank draws a pair of vertical grooves (2026-12-04: Benoit found
+the lines unattractive). It is the triangle the other panels draw beside a
+normalled jack -- 1.5 mm on a side, as in Source4 In -- in the grey of the
+panel line art, #737a83 light and #61676f dark, read from
+`settings::preferDarkPanels` at draw time since the handle is not cached in a
+framebuffer.
+
 A handle is one HP wide, as on Core's blank, unless the panel is narrow enough
 that two of them would leave nothing in the middle to drag the module by: it is
 then a third of the panel. This is what lets the panel go down to 1 HP, which

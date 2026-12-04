@@ -33,7 +33,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#d8dbdf" />
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="19.948" x="37.042" y="101.335" rx="0.809" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="18.093" x="37.042" y="102.892" rx="0.809" ry="1.552" />
     <rect style="opacity:0.5;fill:url(#cell-g3);stroke:none" id="rect129" width="10.048" height="19.948" x="3.732" y="57.923" rx="0.809" ry="1.552" />
     <rect style="opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect126" width="10.048" height="19.948" x="37.019" y="57.923" rx="0.809" ry="1.552" />
     <rect style="opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect130" width="10.048" height="19.948" x="37.019" y="36.371" rx="0.809" ry="1.552" />

@@ -533,14 +533,17 @@
        width="50.8"
        height="128.5"
        fill="#d8dbdf" />
+    <!-- Block behind the order switch and the Ambisonic output. Its fill and its
+       corner radius are those of the other panels (2026-12-04): #bbbec3 and 1.374
+       until then, which showed next to the block of Stereo In, the same size. -->
     <rect
-       style="fill:#bbbec3;stroke:none"
+       style="fill:#bbbfc3;stroke:none"
        id="rect85"
        width="21.266"
        height="18.093"
        x="26.925"
        y="102.892"
-       rx="1.374"
+       rx="0.809"
        ry="1.552" />
     <!-- just under the top screws -->
     <text

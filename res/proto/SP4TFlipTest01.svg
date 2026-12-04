@@ -114,18 +114,16 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="30.48" height="128.5" fill="#d8dbdf" />
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="19.948" x="19.044" y="101.335" rx="0.809" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="18.093" x="19.044" y="102.892" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <text id="title" x="15.24" y="9" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan sodipodi:role="line" id="tspan38" x="15.24" y="9">SP<tspan fill="#22a4e6" id="title-accent">4</tspan>T · FLIP</tspan></text>
     <!-- between the bottom screws -->
     <text id="brand" x="19.76" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#3a4049">\nu.na.tak\</text>
-    <g style="fill:none;stroke:#5c6370;stroke-width:7.128;stroke-linecap:round;stroke-linejoin:round" id="g142" transform="matrix(0.07083916,0,0,0.04712771,18.53588,69.55258)">
-      <path d="M 8,8 32,40 56,8" id="path1-3" style="stroke:#5c6370;stroke-width:7.128" />
-      <path d="M 32,40 56,8" id="path143" style="stroke:#5c6370;stroke-width:7.128" sodipodi:nodetypes="cc" />
-    </g>
+    <path id="curve-through-zero-a" style="fill:none;stroke:#5c6370;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 19.103,69.930 L 20.803,71.438" />
+    <path id="curve-through-zero-b" style="fill:none;stroke:#0b0d11;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 20.803,71.438 L 22.502,69.930" />
     <g id="g121" transform="translate(6.053,7.687)">
-      <text x="16.781" y="71.485" id="text118" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan139" x="16.781" y="71.485">MOM</tspan></text>
-      <text x="16.781" y="74.628" id="text119" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan140" x="16.781" y="74.628">LATCH</tspan></text>
+      <text x="16.781" y="71.64" id="text118" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan139" x="16.781" y="71.64">MOM</tspan></text>
+      <text x="16.781" y="74.783" id="text119" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan140" x="16.781" y="74.783">LATCH</tspan></text>
     </g>
     <text x="15.144" y="49.844" id="text106" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan146" x="15.244" y="49.844">DRY/WET</tspan></text>
     <text x="6.411" y="90.065" id="text108" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan108" x="6.511" y="90.065">X</tspan></text>
@@ -134,14 +132,8 @@
     <text x="20.383" y="20.69" id="text127" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan127" x="20.483" y="20.69">X</tspan></text>
     <text x="20.383" y="30.565" id="text128" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan130" x="20.483" y="30.565">Y</tspan></text>
     <text x="20.383" y="40.44" id="text129" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan131" x="20.483" y="40.44">Z</tspan></text>
-    <g style="fill:none;stroke:#3a4049;stroke-width:7.128;stroke-linecap:round" id="g143" transform="matrix(0.07946381,0,0,0.03553847,18.24067,66.89327)">
-      <path d="m 8,8 c 12,3.6 18,7 24,14 6,7 12,15.6 24,34" id="path1-8" style="stroke:#5c6370;stroke-width:7.128" />
-      <path d="M 10.4,53.6 C 21.2,37.04 26.6,29.3 32,23 37.4,16.7 42.8,13.64 53.6,10.4" id="path2-1" style="stroke:#0b0d11;stroke-width:7.128" />
-    </g>
-    <g style="fill:none;stroke:#5c6370;stroke-width:7.128;stroke-linecap:round;stroke-linejoin:round" id="g145" transform="matrix(0.07083916,0,0,0.04712771,18.53588,69.55258)">
-      <path d="M 32,40 56,8" id="path145" style="stroke:#5c6370;stroke-width:7.128" sodipodi:nodetypes="cc" />
-      <path d="M 32,40 56,8" id="path144" style="stroke:#0b0d11;stroke-width:7.128" sodipodi:nodetypes="cc" />
-    </g>
+    <path id="curve-equal-power-a" style="fill:none;stroke:#5c6370;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 18.876,67.178 C 21.241,67.383 22.233,68.065 22.691,68.883" />
+    <path id="curve-equal-power-b" style="fill:none;stroke:#0b0d11;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 18.876,68.883 C 19.334,68.065 20.326,67.383 22.691,67.178" />
     <g id="g58-4" transform="matrix(0.9,0,0,0.9,-20.9697,8.1721)">
       <path d="m 36.9655,59.95 a 6.417,6.417 0 1 1 6.535,0" id="path58" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
     </g>

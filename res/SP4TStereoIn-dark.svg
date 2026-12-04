@@ -30,15 +30,16 @@
        width="50.8"
        height="128.5"
        fill="#2a2e35" />
-    <!-- Block behind the order switch and the ambisonic output, flush with the right margin
-       of the screen. -->
+    <!-- Block behind the order switch and the ambisonic output, the same size and in the
+       same place as the one of Source4 In, which holds the same two things. It is no longer
+       flush with the right margin of the screen, which it was until 2026-12-04. -->
     <rect
        style="fill:#4a5059;stroke:none"
        id="rect138"
-       width="22.848"
-       height="19.948"
-       x="26.224"
-       y="101.335"
+       width="21.266"
+       height="18.093"
+       x="26.925"
+       y="102.892"
        rx="0.809"
        ry="1.552" />
     <!-- just under the top screws -->

@@ -18,7 +18,7 @@
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#2a2e35" />
     <rect style="fill:#cfd3d9;stroke:none" id="rect52" width="43.33" height="31.504" x="3.735" y="14.314" rx="1.658" ry="2.452" />
-    <rect style="fill:#4a5059;stroke:none" id="rect85" width="10.093" height="18.093" x="36.972" y="102.892" rx="0.652" ry="1.552" />
+    <rect style="fill:#4a5059;stroke:none" id="rect85" width="10.093" height="18.093" x="36.972" y="102.892" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <text id="title" x="25.4" y="9" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="tspan1" x="25.4" y="9">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T · SPLIT-INSERT</tspan></text>
     <!-- Screen area, vertically centered between the title and the angle controls area;

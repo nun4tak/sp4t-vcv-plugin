@@ -19,8 +19,8 @@
     <!-- between the bottom screws -->
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" />
-    <rect id="output-bg" x="28.078" y="102.6" width="10.048" height="18.7" rx="0.809" ry="1.552" fill="#4a5059" />
-    <text id="out-label" x="33.102" y="108.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
+    <rect id="output-bg" x="28.078" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#4a5059" />
+    <text id="out-label" x="33.102" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
     <text id="slot-label-1" x="7.647" y="51.575" style="font-weight:600;font-size:4.0005px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.162;text-anchor:middle;fill:#bfbdb6">1</text>
     <g id="level-arc-1" transform="matrix(0.9,0,0,0.9,-28.5629,9.9164)">
       <path d="m 36.9655,59.95 a 6.417,6.417 0 1 1 6.535,0" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" />
@@ -65,6 +65,6 @@
     <circle id="level-3-cv-param" inkscape:label="level-3-cv-param" cx="33.102" cy="71.416" r="3.084" fill="#ff0000" />
     <circle id="level-3-cv-input" inkscape:label="level-3-cv-input" cx="33.102" cy="81.894" r="4.013" fill="#00ff00" />
     <circle id="ambi-3-input" inkscape:label="ambi-3-input" cx="33.102" cy="96.6" r="4.013" fill="#00ff00" />
-    <circle id="ambi-output" inkscape:label="ambi-output" cx="33.102" cy="114.6" r="4.013" fill="#0000ff" />
+    <circle id="ambi-output" inkscape:label="ambi-output" cx="33.102" cy="114" r="4.013" fill="#0000ff" />
   </g>
 </svg>

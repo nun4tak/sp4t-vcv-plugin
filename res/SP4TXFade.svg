@@ -34,10 +34,10 @@
        id="output-bg"
        style="fill:#bbbfc3;stroke:none"
        width="8.9"
-       height="19.948"
+       height="18.093"
        x="10.16"
-       y="101.335"
-       rx="0.716"
+       y="102.892"
+       rx="0.809"
        ry="1.552" />
     <!-- next to the top screw -->
     <g
@@ -110,32 +110,26 @@
        d="M 14.574,43.6 L 17.719,46.745 V 78.855 L 14.574,82"
        style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:round;stroke-linejoin:round" />
     <!-- curve switch: equal power (top), linear (bottom). Grey = A, dark = B, as Flip's dry / wet -->
-    <g
-       id="curve-equal-power"
-       style="fill:none;stroke-width:7.128;stroke-linecap:round"
-       transform="matrix(0.0795,0,0,0.0355,5.004,70.466)">
-      <path
-         id="curve-equal-power-a"
-         d="m 8,8 c 12,3.6 18,7 24,14 6,7 12,15.6 24,34"
-         style="stroke:#5c6370;stroke-width:7.128" />
-      <path
-         id="curve-equal-power-b"
-         d="M 10.4,53.6 C 21.2,37.04 26.6,29.3 32,23 37.4,16.7 42.8,13.64 53.6,10.4"
-         style="stroke:#0b0d11;stroke-width:7.128" />
-    </g>
-    <g
-       id="curve-linear"
-       style="fill:none;stroke-width:7.128;stroke-linecap:round"
-       transform="matrix(0.0795,0,0,0.0355,5.004,73.266)">
-      <path
-         id="curve-linear-a"
-         d="M 8,8 56,56"
-         style="stroke:#5c6370;stroke-width:7.128" />
-      <path
-         id="curve-linear-b"
-         d="M 8,56 56,8"
-         style="stroke:#0b0d11;stroke-width:7.128" />
-    </g>
+    <!-- Crossfade curve icons, left of the switch, one level with each position:
+       equal power on top (the two curves are bowed harder than cos/sin really
+       are, so the pair reads as curved next to the straight one), linear below.
+       Grey is A and dark is B, as the dry and wet of Flip. -->
+    <path
+       id="curve-equal-power-a"
+       style="fill:none;stroke:#5c6370;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round"
+       d="M 5.64,70.75 C 8.006,70.954 8.998,71.636 9.456,72.454" />
+    <path
+       id="curve-equal-power-b"
+       style="fill:none;stroke:#0b0d11;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round"
+       d="M 5.64,72.454 C 6.098,71.636 7.09,70.954 9.456,70.75" />
+    <path
+       id="curve-linear-a"
+       style="fill:none;stroke:#5c6370;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round"
+       d="M 5.64,73.55 L 9.456,75.254" />
+    <path
+       id="curve-linear-b"
+       style="fill:none;stroke:#0b0d11;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round"
+       d="M 5.64,75.254 L 9.456,73.55" />
     <!-- A / B inputs, then output -->
     <path
        d="m 4.2580009,86.400002 q -0.0396,0 -0.0429,-0.0363 l -0.0627,-0.3465 q 0,-0.0165 -0.0198,-0.0165 h -0.4818 q -0.0198,0 -0.0198,0.0165 l -0.0627,0.3465 q -0.0033,0.0363 -0.0429,0.0363 h -0.3003 q -0.0462,0 -0.0363,-0.0429 l 0.4884,-2.2308 q 0.0066,-0.0363 0.0429,-0.0363 h 0.3498 q 0.0363,0 0.0429,0.0363 l 0.4884,2.2308 v 0.0132 q 0,0.0297 -0.0363,0.0297 z m -0.5676,-0.7161 q -0.0033,0.0165 0.0165,0.0165 h 0.3663 q 0.0198,0 0.0165,-0.0165 l -0.1914,-1.0428 q -0.0033,-0.0099 -0.0099,-0.0099 -0.0066,0 -0.0099,0.0099 z m 2.371398,-1.5675 q 0.0165,-0.0264 0.0495,-0.0264 h 0.3036 q 0.0165,0 0.0264,0.0132 0.0132,0.0099 0.0132,0.0264 v 2.2308 q 0,0.0165 -0.0132,0.0297 -0.0099,0.0099 -0.0264,0.0099 h -0.3036 q -0.0165,0 -0.0297,-0.0099 -0.0099,-0.0132 -0.0099,-0.0297 v -1.5576 q 0,-0.0132 -0.0066,-0.0132 -0.0066,0 -0.0132,0.0099 l -0.2871,0.5214 q -0.0165,0.0264 -0.0297,0.0264 -0.0132,0 -0.0297,-0.0264 l -0.2871,-0.5214 q -0.0066,-0.0099 -0.0132,-0.0099 -0.0066,0 -0.0066,0.0132 v 1.5576 q 0,0.0165 -0.0132,0.0297 -0.0099,0.0099 -0.0264,0.0099 h -0.3036 q -0.0165,0 -0.0297,-0.0099 -0.0099,-0.0132 -0.0099,-0.0297 v -2.2308 q 0,-0.0165 0.0099,-0.0264 0.0132,-0.0132 0.0297,-0.0132 h 0.3036 q 0.033,0 0.0495,0.0264 l 0.3201,0.5643 q 0.0099,0.0132 0.0198,0 z m 2.1965002,1.65 q 0,0.3036 -0.1782,0.4686 -0.1749,0.165 -0.4587,0.165 h -0.5808 q -0.0165,0 -0.0297,-0.0099 -0.0099,-0.0132 -0.0099,-0.0297 v -2.2308 q 0,-0.0165 0.0099,-0.0264 0.0132,-0.0132 0.0297,-0.0132 h 0.5214 q 0.3135,0 0.4917,0.1584 0.1782,0.1584 0.1782,0.462 0,0.3399 -0.2409,0.4851 -0.0165,0.0099 -0.0066,0.0198 0.1287,0.0825 0.2013,0.2211 0.0726,0.1386 0.0726,0.33 z m -0.858,-1.3464 q -0.0165,0 -0.0165,0.0165 v 0.6138 q 0,0.0165 0.0165,0.0165 h 0.1683 q 0.1353,0 0.2112,-0.0825 0.0759,-0.0825 0.0759,-0.2343 0,-0.1584 -0.0759,-0.2442 -0.0759,-0.0858 -0.2112,-0.0858 z m 0.1914,1.6467 q 0.132,0 0.2079,-0.0924 0.0759,-0.0924 0.0759,-0.2607 0,-0.1716 -0.0759,-0.2673 -0.0759,-0.099 -0.2079,-0.099 h -0.1914 q -0.0165,0 -0.0165,0.0165 v 0.6864 q 0,0.0165 0.0165,0.0165 z"

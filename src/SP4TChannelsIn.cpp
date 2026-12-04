@@ -305,7 +305,7 @@ struct SP4TChannelsInWidget : ModuleWidget {
 			addChild(light);
 		}
 
-		addParam(createParamCentered<SP4TSwitchThree>(mm2px(Vec(54.1, 114.0)), module, SP4TChannelsIn::ORDER_PARAM));
+		addParam(createParamCentered<SP4TSwitchThree>(mm2px(Vec(51.7855, 114.0)), module, SP4TChannelsIn::ORDER_PARAM));
 		addOutput(createOutputCentered<SP4TAmbiPort>(mm2px(Vec(64.1, 114.0)), module, SP4TChannelsIn::AMBI_OUTPUT));
 
 		// The channel inputs, two per row, numbered row by row.

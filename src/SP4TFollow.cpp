@@ -297,7 +297,7 @@ struct SP4TFollowWidget : ModuleWidget {
 
 		addParam(createParamCentered<SP4TRoundLargeKnob>(mm2px(Vec(20.32, 58.9)), module, SP4TFollow::SLEW_PARAM));
 		addInput(createInputCentered<ThemedPJ301MPort>(mm2px(Vec(8.756, 58.9)), module, SP4TFollow::SLEW_CV_INPUT));
-		addParam(createParamCentered<SP4TSwitchTwo>(mm2px(Vec(31.884, 58.9)), module, SP4TFollow::SLEW_MODE_PARAM));
+		addParam(createParamCentered<SP4TSwitchTwo>(mm2px(Vec(30.1495, 58.9)), module, SP4TFollow::SLEW_MODE_PARAM));
 
 		addInput(createInputCentered<SP4TAmbiPort>(mm2px(Vec(8.756, 77.944)), module, SP4TFollow::AMBI_INPUT));
 		addInput(createInputCentered<ThemedPJ301MPort>(mm2px(Vec(20.32, 77.944)), module, SP4TFollow::FREEZE_CV_INPUT));

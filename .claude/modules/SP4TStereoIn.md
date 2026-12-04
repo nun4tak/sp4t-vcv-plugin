@@ -122,7 +122,9 @@ the Ambisonic output. Add a label just above each jack ("L/MONO", "R" and "AMB"
 for the Ambisonic output). The order switch positions are labeled "1", "2" and
 "3" from top to bottom, on the right of the switch. The order switch and the
 Ambisonic output stand on a rounded rectangle area slightly darker or lighter
-than the panel background.
+than the panel background: the same size and in the same place as the one of
+Source4 In, which holds the same two things (2026-12-04; it used to be taller
+and flush with the right margin of the screen, which no other panel is).
 
 ## Implementation
 

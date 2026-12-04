@@ -107,8 +107,8 @@
     <!-- between the bottom screws -->
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#3a4049">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" />
-    <rect id="output-bg" x="28.078" y="102.6" width="10.048" height="18.7" rx="0.809" ry="1.552" fill="#bbbfc3" />
-    <text id="out-label" x="33.102" y="108.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AMB</text>
+    <rect id="output-bg" x="28.078" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#bbbfc3" />
+    <text id="out-label" x="33.102" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AMB</text>
     <text id="slot-label-1" x="7.647" y="51.575" style="font-weight:600;font-size:4.0005px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.162;text-anchor:middle;fill:#3a4049">1</text>
     <g id="level-arc-1" transform="matrix(0.9,0,0,0.9,-28.5629,9.9164)"><path d="m 36.9655,59.95 a 6.417,6.417 0 1 1 6.535,0" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" /></g>
     <g id="trim-arc-1" transform="matrix(0.91074573,0,0,0.91074573,-13.1599,4.7776)"><path d="m 20.712,76.773 a 4.19,4.19 0 1 1 4.268,0" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" /></g>
@@ -146,6 +146,6 @@
     <use id="level-3-cv-param" xlink:href="#SP4TRoundSmallKnob" x="30.017" y="68.331" width="6.169" height="6.169" />
     <use id="level-3-cv-input" xlink:href="#PJ301M" x="29.089" y="77.881" width="8.026" height="8.026" />
     <use id="ambi-3-input" xlink:href="#SP4TAmbiPort" x="29.089" y="92.587" width="8.026" height="8.026" />
-    <use id="ambi-output" xlink:href="#SP4TAmbiPort" x="29.089" y="110.587" width="8.026" height="8.026" />
+    <use id="ambi-output" xlink:href="#SP4TAmbiPort" x="29.089" y="109.987" width="8.026" height="8.026" />
   </g>
 </svg>

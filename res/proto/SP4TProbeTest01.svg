@@ -117,7 +117,7 @@
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#3a4049">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" style="stroke-width:1.026" />
     <!-- output block: D/T and ON AXIS -->
-    <rect style="fill:#bbbfc3;stroke:none" id="output-block" width="21.612" height="21.043" x="15.296" y="100.240" rx="0.809" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="output-block" width="21.612" height="21.043" x="15.296" y="99.942" rx="0.809" ry="1.552" />
     <text x="8.823" y="107.4" id="text43" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan2" x="8.923" y="107.4">AMB</tspan></text>
     <text x="20.32" y="107.4" id="dt-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-dt" x="20.42" y="107.4">D/T</tspan></text>
     <text x="31.884" y="104.2" id="on-axis-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-on-axis" x="31.984" y="104.2">ON</tspan><tspan sodipodi:role="line" id="tspan-on-axis-2" x="31.984" y="107.4">AXIS</tspan></text>

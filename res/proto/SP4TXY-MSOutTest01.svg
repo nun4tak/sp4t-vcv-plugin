@@ -136,8 +136,8 @@
         <circle id="ms-side-dot" cx="18.5" cy="49.65" r="0.666" style="fill:#5c6370;stroke:none" />
       </g>
     </g>
-    <text x="31.705" y="51.139" id="text118" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan6" x="31.705" y="51.139">X/Y</tspan></text>
-    <text x="31.705" y="54.282" id="text119" style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan7" x="31.705" y="54.282">M/S</tspan></text>
+    <text x="31.705" y="51.294" id="text118" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan6" x="31.705" y="51.294">X/Y</tspan></text>
+    <text x="31.705" y="54.437" id="text119" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;text-align:end;letter-spacing:0.2;text-anchor:end;fill:#3a4049"><tspan sodipodi:role="line" id="tspan7" x="31.705" y="54.437">M/S</tspan></text>
     <text x="11.42" y="62.759" id="text105" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan1" x="11.52" y="62.759">PATTERN</tspan></text>
     <text x="29.22" y="62.759" id="text73" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan3" x="29.32" y="62.759">SPREAD</tspan></text>
     <path d="m 8.4793,75.0545 a 5.7753,5.7753 0 1 1 5.8815,0" id="path38" style="fill:none;stroke:#737a83;stroke-width:0.27;stroke-linecap:round" />
@@ -149,7 +149,7 @@
     <path style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="m 11.42,88.169 v 1.6128" id="path146" sodipodi:nodetypes="cc" />
     <path style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="m 29.22,88.169 v 1.6128" id="path1" sodipodi:nodetypes="cc" />
     <text x="7.486" y="107.4" id="text43" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan2" x="7.586" y="107.4">AMB</tspan></text>
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="17.8" height="19.948" x="20.02" y="101.335" rx="1.433" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="17.8" height="18.093" x="20.02" y="102.892" rx="0.809" ry="1.552" />
     <text x="24.443" y="107.4" id="text43-8" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan157" x="24.543" y="107.4">L</tspan></text>
     <text x="33.272" y="107.4" id="text158" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan158" x="33.372" y="107.4">R</tspan></text>
   </g>

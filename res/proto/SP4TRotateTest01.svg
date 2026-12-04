@@ -114,7 +114,7 @@
     <!-- between the bottom screws -->
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#3a4049">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" style="stroke-width:1.026" />
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="19.948" x="26.86" y="101.335" rx="0.809" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="10.048" height="18.093" x="26.86" y="102.892" rx="0.809" ry="1.552" />
     <text x="8.823" y="107.4" id="text43" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan2" x="8.923" y="107.4">AMB</tspan></text>
     <text x="31.951" y="107.4" id="text46" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan85" x="32.051" y="107.4">AMB</tspan></text>
     <g id="g51" transform="matrix(0.91074573,0,0,0.91074573,-12.0507,17.8556)">

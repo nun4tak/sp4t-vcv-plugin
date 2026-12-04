@@ -577,9 +577,9 @@
        id="output-block"
        style="fill:#bbbfc3;stroke:none"
        x="3.7320001"
-       y="84.590393"
+       y="85.792"
        width="33.175999"
-       height="36.692608"
+       height="35.193"
        rx="0.80900002" />
     <!-- SLEW row (knob and label level with the angle knobs of Rotate): CV input, knob, mode switch; below it: AMB input, FREEZE CV input and button -->
     <text
@@ -606,12 +606,12 @@
          distance covered, the EXP curve reads as a logarithm. -->
     <path
        id="lin-icon"
-       style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round"
-       d="m 35.1323,56.4667 3,1.726" />
+       style="fill:none;stroke:#3a4049;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round"
+       d="m 33.3978,56.4667 3,1.726" />
     <path
        id="exp-icon"
-       style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round"
-       d="m 35.1323,59.7667 c 0.485,1.226 1.324,1.681 3,1.726" />
+       style="fill:none;stroke:#3a4049;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round"
+       d="m 33.3978,59.7667 c 0.300,1.519 1.140,1.726 3,1.726" />
     <text
        x="8.756"
        y="71.344"
@@ -749,7 +749,7 @@
     <use
        id="slew-mode-param"
        xlink:href="#SP4TSwitchTwo"
-       x="29.6055"
+       x="27.8710"
        y="55.4095"
        width="4.5570002"
        height="6.9809999" />

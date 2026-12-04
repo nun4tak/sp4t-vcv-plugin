@@ -21,7 +21,7 @@
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#3a4049">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" style="stroke-width:1.026" />
     <!-- output block: cartesian row (X, Y, Z) over spherical row (AZ, ELEV, D/T) -->
-    <rect id="output-block" style="fill:#bbbfc3;stroke:none" x="3.732" y="84.59" width="33.176" height="36.693" rx="0.809" />
+    <rect id="output-block" style="fill:#bbbfc3;stroke:none" x="3.732" y="85.792" width="33.176" height="35.193" rx="0.809" />
     <!-- SLEW row (knob and label level with the angle knobs of Rotate): CV input, knob, mode switch; below it: AMB input, FREEZE CV input and button -->
     <text x="20.32" y="51.575" id="slew-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-slew" x="20.42" y="51.575">SLEW</tspan></text>
     <g id="slew-arc" transform="matrix(0.9,0,0,0.9,-15.8897,9.9157)">
@@ -32,8 +32,8 @@
          top LIN (a straight fall, constant angular speed), bottom EXP (e^-t,
          the angle that decays exponentially). Drawn the other way up, as the
          distance covered, the EXP curve reads as a logarithm. -->
-    <path id="lin-icon" style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,56.4667 3,1.726" />
-    <path id="exp-icon" style="fill:none;stroke:#3a4049;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round" d="m 35.1323,59.7667 c 0.485,1.226 1.324,1.681 3,1.726" />
+    <path id="lin-icon" style="fill:none;stroke:#3a4049;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="m 33.3978,56.4667 3,1.726" />
+    <path id="exp-icon" style="fill:none;stroke:#3a4049;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="m 33.3978,59.7667 c 0.3,1.519 1.14,1.726 3,1.726" />
     <text x="8.756" y="71.344" id="amb-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-amb" x="8.856" y="71.344">AMB</tspan></text>
     <!-- output labels -->
     <text x="8.756" y="90.3" id="x-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="tspan-x" x="8.856" y="90.3">X</tspan></text>
@@ -51,7 +51,7 @@
     <circle id="slew-param" inkscape:label="slew-param" cx="20.32" cy="58.9" r="5.054" fill="#ff0000" />
     <circle id="freeze-cv-input" inkscape:label="freeze-cv-input" cx="20.32" cy="77.944" r="4.013" fill="#00ff00" />
     <circle id="slew-cv-input" inkscape:label="slew-cv-input" cx="8.756" cy="58.9" r="4.013" fill="#00ff00" />
-    <circle id="slew-mode-param" inkscape:label="slew-mode-param" cx="31.884" cy="58.9" r="2.279" fill="#ff0000" />
+    <circle id="slew-mode-param" inkscape:label="slew-mode-param" cx="30.15" cy="58.9" r="2.279" fill="#ff0000" />
     <circle id="ambi-input" inkscape:label="ambi-input" cx="8.756" cy="77.944" r="4.013" fill="#00ff00" />
     <circle id="x-output" inkscape:label="x-output" cx="8.756" cy="96.9" r="4.013" fill="#0000ff" />
     <circle id="y-output" inkscape:label="y-output" cx="20.32" cy="96.9" r="4.013" fill="#0000ff" />

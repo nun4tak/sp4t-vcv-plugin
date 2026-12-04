@@ -107,9 +107,10 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#d8dbdf" />
-    <!-- Block behind the order switch and the ambisonic output, flush with the right margin
-       of the screen. -->
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="22.848" height="19.948" x="26.224" y="101.335" rx="0.809" ry="1.552" />
+    <!-- Block behind the order switch and the ambisonic output, the same size and in the
+       same place as the one of Source4 In, which holds the same two things. It is no longer
+       flush with the right margin of the screen, which it was until 2026-12-04. -->
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="21.266" height="18.093" x="26.925" y="102.892" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <text id="title" x="25.4" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#2b3038">SP<tspan fill="#22a4e6" id="tspan32">4</tspan>T · STEREO IN</text>
     <!-- Screen area, spanning the panel width minus a 1.728 mm margin on each side;

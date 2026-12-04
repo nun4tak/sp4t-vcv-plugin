@@ -671,13 +671,13 @@
        rx="1.658"
        ry="2.452" />
     <rect
-       style="fill:#bbbec3;stroke:none"
+       style="fill:#bbbfc3;stroke:none"
        id="panel_rect85"
        width="10.093"
        height="18.093"
        x="36.972"
        y="102.892"
-       rx="0.652"
+       rx="0.809"
        ry="1.552" />
     <!-- just under the top screws -->
     <g

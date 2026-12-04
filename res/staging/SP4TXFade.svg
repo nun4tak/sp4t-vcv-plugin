@@ -15,7 +15,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="20.32" height="128.5" fill="#d8dbdf" />
-    <rect id="output-bg" style="fill:#bbbfc3;stroke:none" width="8.9" height="19.948" x="10.16" y="101.335" rx="0.716" ry="1.552" />
+    <rect id="output-bg" style="fill:#bbbfc3;stroke:none" width="8.9" height="18.093" x="10.16" y="102.892" rx="0.809" ry="1.552" />
     <!-- next to the top screw -->
     <text id="title-prefix" x="14.848" y="3.728" style="font-weight:bold;font-size:3.321px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan sodipodi:role="line" id="title-prefix-tspan" x="14.848" y="3.728">SP<tspan fill="#22a4e6" id="title-accent">4</tspan>T</tspan></text>
     <!-- just under the top screws -->
@@ -35,14 +35,14 @@
     <path id="a-rail" d="M 5.745,43.6 L 2.6,46.745 V 78.855 L 5.745,82" style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:round;stroke-linejoin:round" />
     <path id="b-rail" d="M 14.574,43.6 L 17.719,46.745 V 78.855 L 14.574,82" style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:round;stroke-linejoin:round" />
     <!-- curve switch: equal power (top), linear (bottom). Grey = A, dark = B, as Flip's dry / wet -->
-    <g id="curve-equal-power" style="fill:none;stroke-width:7.128;stroke-linecap:round" transform="matrix(0.0795,0,0,0.0355,5.004,70.466)">
-      <path id="curve-equal-power-a" d="m 8,8 c 12,3.6 18,7 24,14 6,7 12,15.6 24,34" style="stroke:#5c6370;stroke-width:7.128" />
-      <path id="curve-equal-power-b" d="M 10.4,53.6 C 21.2,37.04 26.6,29.3 32,23 37.4,16.7 42.8,13.64 53.6,10.4" style="stroke:#0b0d11;stroke-width:7.128" />
-    </g>
-    <g id="curve-linear" style="fill:none;stroke-width:7.128;stroke-linecap:round" transform="matrix(0.0795,0,0,0.0355,5.004,73.266)">
-      <path id="curve-linear-a" d="M 8,8 56,56" style="stroke:#5c6370;stroke-width:7.128" />
-      <path id="curve-linear-b" d="M 8,56 56,8" style="stroke:#0b0d11;stroke-width:7.128" />
-    </g>
+    <!-- Crossfade curve icons, left of the switch, one level with each position:
+       equal power on top (the two curves are bowed harder than cos/sin really
+       are, so the pair reads as curved next to the straight one), linear below.
+       Grey is A and dark is B, as the dry and wet of Flip. -->
+    <path id="curve-equal-power-a" style="fill:none;stroke:#5c6370;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 5.64,70.75 C 8.006,70.954 8.998,71.636 9.456,72.454" />
+    <path id="curve-equal-power-b" style="fill:none;stroke:#0b0d11;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 5.64,72.454 C 6.098,71.636 7.09,70.954 9.456,70.75" />
+    <path id="curve-linear-a" style="fill:none;stroke:#5c6370;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 5.64,73.55 L 9.456,75.254" />
+    <path id="curve-linear-b" style="fill:none;stroke:#0b0d11;stroke-width:0.38;stroke-linecap:round;stroke-linejoin:round" d="M 5.64,75.254 L 9.456,73.55" />
     <!-- A / B inputs, then output -->
     <text id="a-input-label" x="5.745" y="86.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="a-input-label-tspan" x="5.745" y="86.4">AMB</tspan></text>
     <text id="b-input-label" x="14.574" y="86.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="b-input-label-tspan" x="14.574" y="86.4">AMB</tspan></text>

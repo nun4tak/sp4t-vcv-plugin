@@ -528,13 +528,13 @@
        style="fill:none;stroke:#737a83;stroke-width:0.264583px" />
     <text
        x="76.485046"
-       y="103.67042"
-       style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049"
+       y="103.82542"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049"
        id="text12">MOM</text>
     <text
        x="76.485046"
-       y="106.82042"
-       style="font-weight:600;font-size:2.46944px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049"
+       y="106.97542"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049"
        id="text13">LATCH</text>
     <text
        x="10.065326"
@@ -544,9 +544,9 @@
     <rect
        id="output-bg"
        x="17.041327"
-       y="102.6"
+       y="102.892"
        width="10.048"
-       height="18.700001"
+       height="18.093"
        rx="0.80900002"
        ry="1.552"
        fill="#bbbfc3" />

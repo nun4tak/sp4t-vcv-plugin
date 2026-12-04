@@ -257,7 +257,7 @@ struct SP4TMix3Widget : ModuleWidget {
 			addInput(createInputCentered<SP4TAmbiPort>(mm2px(Vec(x[s], 96.6)), module, SP4TMix3::AMBI_1_INPUT + s));
 		}
 
-		addOutput(createOutputCentered<SP4TAmbiPort>(mm2px(Vec(33.102, 114.6)), module, SP4TMix3::AMBI_OUTPUT));
+		addOutput(createOutputCentered<SP4TAmbiPort>(mm2px(Vec(33.102, 114.0)), module, SP4TMix3::AMBI_OUTPUT));
 	}
 
 	void step() override {

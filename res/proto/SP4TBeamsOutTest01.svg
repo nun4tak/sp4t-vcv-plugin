@@ -364,7 +364,7 @@
     <text x="32.600" y="107.400" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">PAGE</text>
     <path id="page-prev-arrow" d="M 21.500,114.000 L 22.700,113.400 L 22.700,114.600 Z" style="fill:#737a83;stroke:none" />
     <path id="page-next-arrow" d="M 43.700,114.000 L 42.500,113.400 L 42.500,114.600 Z" style="fill:#737a83;stroke:none" />
-    <rect id="outputs-block" x="49.25" y="11.5" width="20.370" height="109.500" rx="1.374" ry="1.552" style="fill:#bbbec3;stroke:none" />
+    <rect id="outputs-block" x="49.25" y="11.500" width="20.370" height="109.485" rx="0.809" ry="1.552" style="fill:#bbbfc3;stroke:none" />
     <text x="54.350" y="14.550" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">1</text>
     <text x="64.600" y="14.550" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">2</text>
     <text x="54.350" y="25.800" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">3</text>

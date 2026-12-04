@@ -36,11 +36,11 @@
     <path id="page-prev-arrow" d="M 24.3,114 L 25.5,113.4 L 25.5,114.6 Z" style="fill:#737a83;stroke:none" />
     <path id="page-next-arrow" d="M 45.9,114 L 44.7,113.4 L 44.7,114.6 Z" style="fill:#737a83;stroke:none" />
     <!-- the ambisonic output and the order switch of the encoded signal -->
-    <rect id="output-bg" x="48" y="102.6" width="21.62" height="18.7" rx="0.809" ry="1.552" fill="#bbbfc3" />
+    <rect id="output-bg" x="48" y="102.892" width="21.62" height="18.093" rx="0.809" ry="1.552" fill="#bbbfc3" />
     <text id="out-label" x="64.1" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">AMB</text>
-    <text id="order-label-1" x="51.025" y="112.151" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049">1</text>
-    <text id="order-label-2" x="51.025" y="115.041" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049">2</text>
-    <text id="order-label-3" x="51.025" y="117.911" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049">3</text>
+    <text id="order-label-1" x="54.861" y="112.151" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049">1</text>
+    <text id="order-label-2" x="54.861" y="115.041" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049">2</text>
+    <text id="order-label-3" x="54.861" y="117.911" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049">3</text>
     <text x="6.6" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">1</text>
     <text x="16.85" y="14.55" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">2</text>
     <text x="6.6" y="25.8" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">3</text>
@@ -64,8 +64,8 @@
     <circle id="next-layout-param" inkscape:label="next-layout-param" cx="64.592" cy="55.8" r="2.646" fill="#ff0000" />
     <circle id="prev-page-param" inkscape:label="prev-page-param" cx="28.7" cy="114" r="2.646" fill="#ff0000" />
     <circle id="next-page-param" inkscape:label="next-page-param" cx="41.5" cy="114" r="2.646" fill="#ff0000" />
-    <circle id="order-param" inkscape:label="order-param" cx="54.1" cy="114" r="2.279" fill="#ff0000" />
-    <circle id="ambi-output" inkscape:label="ambi-output" cx="64.1" cy="114.6" r="4.013" fill="#0000ff" />
+    <circle id="order-param" inkscape:label="order-param" cx="51.785" cy="114" r="2.279" fill="#ff0000" />
+    <circle id="ambi-output" inkscape:label="ambi-output" cx="64.1" cy="114" r="4.013" fill="#0000ff" />
     <circle id="ch1-input" inkscape:label="ch1-input" cx="6.6" cy="19.4" r="4.013" fill="#00ff00" />
     <circle id="ch2-input" inkscape:label="ch2-input" cx="16.85" cy="19.4" r="4.013" fill="#00ff00" />
     <circle id="ch3-input" inkscape:label="ch3-input" cx="6.6" cy="30.65" r="4.013" fill="#00ff00" />

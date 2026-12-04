@@ -13,7 +13,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="20.32" height="128.5" fill="#d8dbdf" style="stroke-width:0.8165" />
-    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="8.9" height="19.948" x="10.16" y="101.335" rx="0.716" ry="1.552" />
+    <rect style="fill:#bbbfc3;stroke:none" id="rect138" width="8.9" height="18.093" x="10.16" y="102.892" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <text id="title" x="10.016" y="9" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan sodipodi:role="line" id="tspan165" x="10.016" y="9">SMEAR</tspan></text>
     <!-- between the bottom screws -->

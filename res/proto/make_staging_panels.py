@@ -86,6 +86,10 @@ HEX = re.compile(r'#[0-9a-fA-F]{6}')
 PAINT_ATTRS = ('fill', 'stroke', 'stop-color')
 MM_PER_HP = 5.08
 
+# Module names the CamelCase rule would split wrongly: "XFade" is one word,
+# not "X Fade".
+ONE_WORD = {'XFade': 'XFade'}
+
 # --------------------------------------------------------------- geometry ----
 NUM_RE = re.compile(r'[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?')
 CMD_RE = re.compile(r'([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)')
@@ -231,10 +235,25 @@ def parse_style(s):
     return out
 
 
+def scale_of(m):
+    """Overall scale of a transform matrix: the square root of the absolute
+    determinant, so a rotation counts as 1. Reading the `a` entry instead took
+    rotate(-90) for a 6e-17 scale -- see dec_for()."""
+    det = abs(m[0] * m[3] - m[1] * m[2])
+    return math.sqrt(det) if det > 0 else 1.0
+
+
 def dec_for(scale):
+    """Decimals to keep, enough for ~0.001 mm after the scale is applied.
+
+    Capped at 12: Rack draws panels through nanosvg, whose number parser reads
+    the fractional part with strtoll and overflows past 18 digits, returning
+    LLONG_MAX / 10^n instead. A 20-decimal rx="0.83250000000000001776" came
+    out as 0.0922, which drew the foot of the Side microphone of XY-MS Out
+    with square corners (2026-12-04)."""
     if scale <= 0:
         return 3
-    return max(3, int(math.ceil(3 - math.log10(scale))))
+    return min(12, max(3, int(math.ceil(3 - math.log10(scale)))))
 
 
 def round_numbers(el, scale):
@@ -284,7 +303,7 @@ def round_tree(root):
             if not isinstance(ch.tag, str) or ch.tag == SVG + 'defs':
                 continue            # vendored component artwork: leave alone
             own = mul(m, parse_tf(ch.get('transform')))
-            round_numbers(ch, abs(own[0]) or 1.0)
+            round_numbers(ch, scale_of(own))
             walk(ch, own)
     walk(root, (1, 0, 0, 1, 0, 0))
 
@@ -505,9 +524,10 @@ def process(src, outdir, log):
     module = stem[:-6] if stem.endswith('Test01') else stem
     width = float(root.get('viewBox').split()[2])
     # CamelCase to words, leaving a run of capitals together ("XY-MSOut" ->
-    # "XY-MS Out").
-    pretty = re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])'
-                    r'|(?<=[A-Z])(?=[A-Z][a-z])', ' ', module[4:])
+    # "XY-MS Out"). A name the rule cannot know about is listed instead.
+    pretty = ONE_WORD.get(module[4:]) or re.sub(
+        r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])'
+        r'|(?<=[A-Z])(?=[A-Z][a-z])', ' ', module[4:])
 
     items = collect(root)
     rebuild_components(root, items, log)

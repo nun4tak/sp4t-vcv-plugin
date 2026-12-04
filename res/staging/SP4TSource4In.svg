@@ -28,7 +28,10 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#d8dbdf" />
-    <rect style="fill:#bbbec3;stroke:none" id="rect85" width="21.266" height="18.093" x="26.925" y="102.892" rx="1.374" ry="1.552" />
+    <!-- Block behind the order switch and the Ambisonic output. Its fill and its
+       corner radius are those of the other panels (2026-12-04): #bbbec3 and 1.374
+       until then, which showed next to the block of Stereo In, the same size. -->
+    <rect style="fill:#bbbfc3;stroke:none" id="rect85" width="21.266" height="18.093" x="26.925" y="102.892" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <text id="title" x="25.4" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#2b3038">SP<tspan fill="#22a4e6" id="title-accent">4</tspan>T · SOURCE4 IN</text>
     <!-- Screen area, vertically centered between the title and the angle controls area;

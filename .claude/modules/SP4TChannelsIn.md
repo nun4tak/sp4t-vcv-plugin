@@ -42,8 +42,12 @@ mirror of Channels Out:
   the width of the jack block.
 - The bottom row of the screen column reads POLY, then the page controls, then
   a grouping block holding the order switch and the AMB output. The order
-  switch wears its 1 / 2 / 3 labels on its left rather than its right, which
-  is what makes it clear the jack next to it.
+  switch wears its 1 / 2 / 3 labels on its right, as the other encoders do
+  (2026-12-04, they were on its left until then), 0.797 mm from the far edge
+  of the switch. The switch moved left with them, to 49.507, so that the
+  switch and its labels stand as far from the left edge of the block as the
+  jack does from the right (1.507 mm either side), with the gap between the
+  two in the middle.
 
 Both panels show the four page LEDs on a 2 x 2 block, and both put the layout
 arrows outside their buttons, as the page ones are.
