@@ -1,13 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="71.12mm" height="128.5mm" viewBox="0 0 71.12 128.5">
 <defs>
 <symbol id="c0" viewBox="0 0 20 20">
-  <circle id="c0_body" cx="10" cy="10" r="9.6" fill="#15181D"/>
+  <defs>
+    <!-- The ring around the cap, shaded from top to bottom so the edge reads as
+         rounded: a lit top against a shadow that goes to black. The ring
+         averages a little lighter than the #15181D it used to be, which is
+         what gives the top enough room to read on a light panel. -->
+    <linearGradient id="c0_body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.4" x2="0" y2="19.6">
+      <stop offset="0" stop-color="#3E434C"/>
+      <stop offset="1" stop-color="#000103"/>
+    </linearGradient>
+  </defs>
+  <circle id="c0_body" cx="10" cy="10" r="9.6" fill="url(#c0_body-shade)"/>
   <circle id="c0_cap" cx="10" cy="10" r="6.4" fill="#6C7380"/>
 </symbol>
 <symbol id="c1" viewBox="0 0 13.457 28.34766">
-  <rect id="c1_body" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" fill="#15181D"/>
+  <defs>
+    <!-- The bezel around the slot, shaded from top to bottom so its edge reads
+         as rounded, as on the buttons: the same two ends, over the same #15181D. -->
+    <linearGradient id="c1_body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="28.34766">
+      <stop offset="0" stop-color="#3E434C"/>
+      <stop offset="1" stop-color="#000103"/>
+    </linearGradient>
+    <!-- The handle, shaded the same way. It spans the handle itself rather
+         than the switch, so it looks the same in every position. -->
+    <linearGradient id="c1_handle-shade" gradientUnits="userSpaceOnUse" x1="0" y1="18.23161" x2="0" y2="27.07812">
+      <stop offset="0" stop-color="#828996"/>
+      <stop offset="1" stop-color="#565D6A"/>
+    </linearGradient>
+  </defs>
+  <rect id="c1_body" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" fill="url(#c1_body-shade)"/>
   <rect id="c1_slot" x="1.25778" y="1.21638" width="10.94143" height="25.86174" rx="0.6" fill="#0B0D11"/>
-  <rect id="c1_handle" x="1.25778" y="18.23161" width="10.94143" height="8.84651" rx="0.6" fill="#6C7380"/>
+  <rect id="c1_handle" x="1.25778" y="18.23161" width="10.94143" height="8.84651" rx="0.6" fill="url(#c1_handle-shade)"/>
   <rect id="c1_grip" x="2.6" y="22.21548" width="8.257" height="0.87738" fill="#D9D7CE"/>
 </symbol>
 <symbol id="c2" viewBox="0 0 23.7 23.7"><defs

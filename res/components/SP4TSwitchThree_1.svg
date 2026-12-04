@@ -1,8 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Flat variant of VCV Rack's CKSSThree_1.svg (Component Library, CC BY-NC 4.0). Middle position. -->
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="4.557437mm" height="9.600408mm" viewBox="0 0 13.457 28.34766">
-  <rect id="body" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" fill="#15181D"/>
+  <defs>
+    <!-- The bezel around the slot, shaded from top to bottom so its edge reads
+         as rounded, as on the buttons: the same two ends, over the same #15181D. -->
+    <linearGradient id="body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="28.34766">
+      <stop offset="0" stop-color="#3E434C"/>
+      <stop offset="1" stop-color="#000103"/>
+    </linearGradient>
+    <!-- The handle, shaded the same way. It spans the handle itself rather
+         than the switch, so it looks the same in every position. -->
+    <linearGradient id="handle-shade" gradientUnits="userSpaceOnUse" x1="0" y1="9.75058" x2="0" y2="18.59709">
+      <stop offset="0" stop-color="#828996"/>
+      <stop offset="1" stop-color="#565D6A"/>
+    </linearGradient>
+  </defs>
+  <rect id="body" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" fill="url(#body-shade)"/>
   <rect id="slot" x="1.25778" y="1.21638" width="10.94143" height="25.86174" rx="0.6" fill="#0B0D11"/>
-  <rect id="handle" x="1.25778" y="9.75058" width="10.94143" height="8.84651" rx="0.6" fill="#6C7380"/>
+  <rect id="handle" x="1.25778" y="9.75058" width="10.94143" height="8.84651" rx="0.6" fill="url(#handle-shade)"/>
   <rect id="grip" x="2.6" y="13.73514" width="8.257" height="0.87738" fill="#D9D7CE"/>
 </svg>

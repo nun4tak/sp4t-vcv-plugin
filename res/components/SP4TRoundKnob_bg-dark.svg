@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Flat variant of VCV Rack's RoundBlackKnob_bg.svg (Component Library, CC BY-NC 4.0). Static part, dark panels. -->
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="9.600384mm" height="9.600414mm" viewBox="0 0 28.34759 28.34768">
-  <circle id="body" cx="14.17379" cy="14.17387" r="13.72" fill="#1B1E24" stroke="#5C6370" stroke-width="0.9"/>
+  <defs>
+    <!-- The border is three filled rings rather than a stroke: a near-black outline
+         that holds the silhouette whatever the panel colour, a band shaded from top
+         to bottom so the edge reads as rounded, and the face. The band is wider than
+         the 1 px stroke it replaces, which left it too thin to see. -->
+    <linearGradient id="rim-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.3039" x2="0" y2="28.0439">
+      <stop offset="0" stop-color="#808794"/>
+      <stop offset="1" stop-color="#383F4C"/>
+    </linearGradient>
+  </defs>
+  <circle id="outline" cx="14.17379" cy="14.17387" r="14.17" fill="#15181D"/>
+  <circle id="rim" cx="14.17379" cy="14.17387" r="13.87" fill="url(#rim-shade)"/>
+  <circle id="body" cx="14.17379" cy="14.17387" r="12.631" fill="#1B1E24"/>
 </svg>
