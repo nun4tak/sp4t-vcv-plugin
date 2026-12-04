@@ -187,6 +187,17 @@
         "Polyphonic",
         "Filter"
       ]
+    },
+    {
+      "slug": "SP4T-XFade",
+      "name": "SP4T XFade",
+      "description": "Ambisonic Crossfader",
+      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-xfade",
+      "tags": [
+        "Utility",
+        "Polyphonic",
+        "Mixer"
+      ]
     }
   ]
 }

@@ -88,7 +88,8 @@ target_sources(${RACK_PLUGIN_LIB} PRIVATE
     src/SP4TPowerMap.cpp
     src/SP4TFollow.cpp
     src/SP4TProbe.cpp
-    src/SP4TFocus.cpp)
+    src/SP4TFocus.cpp
+    src/SP4TXFade.cpp)
 
 target_link_libraries(${RACK_PLUGIN_LIB} PRIVATE saf)
 

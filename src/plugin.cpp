@@ -30,4 +30,5 @@ void init(Plugin* p) {
 	p->addModel(modelNun4takSP4TFollow);
 	p->addModel(modelNun4takSP4TProbe);
 	p->addModel(modelNun4takSP4TFocus);
+	p->addModel(modelNun4takSP4TXFade);
 }

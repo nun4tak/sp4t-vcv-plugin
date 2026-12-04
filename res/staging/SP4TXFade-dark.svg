@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T XFade panel, dark theme. 4 HP. Units: mm.
+     Components layer holds VCV Rack placeholders (see
+     https://vcvrack.com/manual/Panel#Adding-components); it is
+     removed when the production panel is exported. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="20.32mm" height="128.5mm" viewBox="0 0 20.32 128.5" id="svg8">
+  <sodipodi:namedview id="namedview8" inkscape:document-units="mm" inkscape:current-layer="panel" />
+  <defs id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TAmbiPort.svg (PJ301M with the Ayu-blue outer ring) -->
+    <!-- SP4TRoundLargeKnob_bg.svg + SP4TRoundLargeKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TRoundSmallKnob_bg.svg + SP4TRoundSmallKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TSwitchTwo_0.svg (top position, i.e. value 0) -->
+  </defs>
+  <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
+    <rect id="background" x="0" y="0" width="20.32" height="128.5" fill="#2a2e35" />
+    <rect id="output-bg" style="fill:#4a5059;stroke:none" width="8.9" height="19.948" x="10.16" y="101.335" rx="0.716" ry="1.552" />
+    <!-- next to the top screw -->
+    <text id="title-prefix" x="14.848" y="3.728" style="font-weight:bold;font-size:3.321px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="title-prefix-tspan" x="14.848" y="3.728">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T</tspan></text>
+    <!-- just under the top screws -->
+    <text id="title" x="10.16" y="10.2" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="title-tspan" x="10.16" y="10.2">XFADE</tspan></text>
+    <!-- next to the bottom screw -->
+    <text id="brand" x="14.862" y="125.958" style="font-weight:bold;font-size:4px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="brand-tspan" x="14.862" y="125.958">\n.tk\</tspan></text>
+    <!-- MIX: large knob, trim, CV input (same positions as Blur Sharp's AMOUNT) -->
+    <text id="mix-label" x="10.16" y="23.956" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="mix-label-tspan" x="10.16" y="23.956">MIX</tspan></text>
+    <path id="mix-arc" d="M 7.2193,36.9601 A 5.7753,5.7753 0 1 1 13.1008,36.9601" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="mix-to-trim" d="M 10.16,38.579 V 45.168" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" />
+    <path id="trim-arc" d="m 8.2165,53.707 a 3.816,3.816 0 1 1 3.8871,0" style="fill:none;stroke:#61676f;stroke-width:0.2732;stroke-linecap:round" />
+    <path id="trim-to-cv" d="m 10.16,54.6 v 1.6128" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" />
+    <!-- A / B ends of the knob travel, where Blur Sharp has its blur and sharp dots -->
+    <text id="a-label" x="5.745" y="41.7" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="a-label-tspan" x="5.745" y="41.7">A</tspan></text>
+    <text id="b-label" x="14.574" y="41.7" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="b-label-tspan" x="14.574" y="41.7">B</tspan></text>
+    <!-- rails from the A / B labels down to the A / B input jacks -->
+    <path id="a-rail" d="M 5.745,43.6 L 2.6,46.745 V 78.855 L 5.745,82" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:round;stroke-linejoin:round" />
+    <path id="b-rail" d="M 14.574,43.6 L 17.719,46.745 V 78.855 L 14.574,82" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:round;stroke-linejoin:round" />
+    <!-- curve switch: equal power (top), linear (bottom). Grey = A, dark = B, as Flip's dry / wet -->
+    <g id="curve-equal-power" style="fill:none;stroke-width:7.128;stroke-linecap:round" transform="matrix(0.0795,0,0,0.0355,5.004,70.466)">
+      <path id="curve-equal-power-a" d="m 8,8 c 12,3.6 18,7 24,14 6,7 12,15.6 24,34" style="stroke:#9da5ae;stroke-width:7.128" />
+      <path id="curve-equal-power-b" d="M 10.4,53.6 C 21.2,37.04 26.6,29.3 32,23 37.4,16.7 42.8,13.64 53.6,10.4" style="stroke:#e6e1cf;stroke-width:7.128" />
+    </g>
+    <g id="curve-linear" style="fill:none;stroke-width:7.128;stroke-linecap:round" transform="matrix(0.0795,0,0,0.0355,5.004,73.266)">
+      <path id="curve-linear-a" d="M 8,8 56,56" style="stroke:#9da5ae;stroke-width:7.128" />
+      <path id="curve-linear-b" d="M 8,56 56,8" style="stroke:#e6e1cf;stroke-width:7.128" />
+    </g>
+    <!-- A / B inputs, then output -->
+    <text id="a-input-label" x="5.745" y="86.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="a-input-label-tspan" x="5.745" y="86.4">AMB</tspan></text>
+    <text id="b-input-label" x="14.574" y="86.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="b-input-label-tspan" x="14.574" y="86.4">AMB</tspan></text>
+    <text id="output-label" x="14.574" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="output-label-tspan" x="14.574" y="107.4">AMB</tspan></text>
+  </g>
+  <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
+    <circle id="mix-param" inkscape:label="mix-param" cx="10.16" cy="31.99" r="5.054" fill="#ff0000" />
+    <circle id="mix-cv-param" inkscape:label="mix-cv-param" cx="10.16" cy="50.422" r="3.084" fill="#ff0000" />
+    <circle id="mix-cv-input" inkscape:label="mix-cv-input" cx="10.16" cy="60.901" r="4.013" fill="#00ff00" />
+    <circle id="curve-switch-param" inkscape:label="curve-switch-param" cx="12.34" cy="73" r="2.279" fill="#ff0000" />
+    <circle id="ambi-a-input" inkscape:label="ambi-a-input" cx="5.745" cy="93" r="4.013" fill="#00ff00" />
+    <circle id="ambi-b-input" inkscape:label="ambi-b-input" cx="14.574" cy="93" r="4.013" fill="#00ff00" />
+    <circle id="ambi-output" inkscape:label="ambi-output" cx="14.574" cy="114" r="4.013" fill="#0000ff" />
+  </g>
+</svg>
