@@ -70,7 +70,7 @@ detail on the way through:
 
 | Module | What it uses |
 |---|---|
-| [Stereo Out](#sp4t-stereo-out) | every channel, but both virtual speakers lie in the horizontal plane in front of the listener: a source above or below is heard, its height is not. In **crude mode** it reads W and Y alone (mid/side) and ignores the rest |
+| [Stereo Out](#sp4t-stereo-out) | 1st order by default, as a pair of speakers carries no more, or the W and Y channels alone (Mid/Side). Its **decoding order** menu also offers **Auto**, which decodes at the order of the input and which no other decoder here does with two outputs. Both virtual speakers lie in the horizontal plane in front of the listener, so a source above or below is heard but its height is not |
 | [XY-MS Out](#sp4t-xy-ms-out) | the 1st-order horizontal channels only (W, X, Y). That is exact rather than a shortcut: a 1st-order microphone picks up no more than the 1st-order part of a field |
 | [UHJ Out](#sp4t-uhj-out) | the 1st-order horizontal channels only; height and everything above 1st order are dropped, since the UHJ format has no room for them |
 | [Channels Out](#sp4t-channels-out) | as much of the signal as the layout can carry: a horizontal ring takes 2N+1 channels for order N, a full-sphere layout (N+1)². A 3rd-order signal on a quad is decoded at 1st order and the other channels go unused |
@@ -220,6 +220,23 @@ Modules that turn an sound field back into something we can listen to (input: an
 ambisonic signal --- output: one or more regular audio channels suitable for
 playback).
 
+**Levels and the ambisonic order.** Encoding a patch at a higher order should
+not change how loud it is. [Stereo Out](#sp4t-stereo-out),
+[Ears Out](#sp4t-ears-out) and [Channels Out](#sp4t-channels-out) therefore
+come out at the same overall level whatever the order of their input, give or
+take a decibel. What moves instead is a single source aimed straight at a
+speaker: it gets *louder* as the order rises and the decoding sharpens around
+it. That is the trade, and it is the same one every decoder here makes.
+
+[Beams Out](#sp4t-beams-out) deliberately does the opposite. Its outputs are
+virtual microphones rather than speaker feeds, and a sharper microphone really
+does pick up less of a diffuse field, so what stays put there is the level of a
+source on the beam. [XY-MS Out](#sp4t-xy-ms-out) and [UHJ Out](#sp4t-uhj-out)
+read 1st order only, so the question does not arise for them — the
+**Diffuse-field level compensation** in XY-MS Out's menu is about its pattern
+and spread, not about the order. Stereo Out has a switch of the same name,
+which does concern the order and is on by default.
+
 ### SP4T Stereo Out
 
 ```{image} images/modules/SP4TStereoOut.svg
@@ -236,15 +253,57 @@ left/right.
 
 This is a basic decoder that is very cheap on CPU. Although it captures the
 whole 3D sound field poorly, it may still be interesting for some sound design
-experiments. For even cheaper computation and less accuracy, the "crude mode"
-(available via the right-click menu) uses only the first two W,Y ambisonic
-channels (i.e., mid/side decoding) and completely ignores the rest. For
-headphones, you may want to use the [Ears Out](#sp4t-ears-out) module instead
-(binaural decoding, more CPU-hungry).
+experiments. For headphones, you may want to use the
+[Ears Out](#sp4t-ears-out) module instead (binaural decoding, more
+CPU-hungry).
+
+**Decoding order**, in the right-click menu, says how much of the input the two
+virtual speakers are fed from:
+
+- **Auto**: the order of the input, whatever it carries. See below — it is
+  the striking one, not the sensible one.
+- **1st** (the default): what a pair of speakers can really carry, which is
+  how [Channels Out](#sp4t-channels-out) treats a two-speaker layout.
+- **1st (Mid/Side)**: cheaper still and less accurate, reading the W and Y
+  channels alone and ignoring the rest. This is what earlier versions called
+  "crude mode". The two options below do not apply to it.
+
+On **Auto**, and unlike every other decoder here, the module decodes a
+higher-order input at its own order instead of clamping it to what a pair of
+speakers can carry. Each virtual speaker is then fed from a narrower slice of
+the field as the order rises, and the panning sharpens with it: at **SPREAD** 30°, a source 30° off centre
+comes out 3 dB louder on one side than the other with a 1st-order input, and
+19 dB with a 3rd-order one. That is well beyond what two speakers can really
+render — a hard, vivid panning effect the other stereo decoders cannot give
+you, and an odd one: past the speaker direction the panning comes *back*. At
+3rd order and **SPREAD** 30° the separation peaks around 45° off centre and
+falls again towards the sides, where the narrow pattern feeding each speaker
+has side lobes, so a source swinging past the side seems to pull back towards
+the middle.
+Worth reaching for deliberately, which is why it is not the default.
+
+**Max-rE weighting**, in the menu and on by default, tapers the higher orders
+of the decoding; it is the same option as on
+[Channels Out](#sp4t-channels-out) and [Ears Out](#sp4t-ears-out). Turning it
+off narrows what each virtual speaker is fed from — 22.6 dB of separation at 30° off centre
+instead of 19.1 at 3rd order — but the side and rear lobes grow with it, and a
+source behind and to the left then comes out louder on the *right*. That is
+what the weighting is there to tame.
+
+**Diffuse-field level compensation**, also in the menu and on by default, keeps
+the overall level of the output the same whatever the order of the input. Left
+off, a 3rd-order field comes out about 5.5 dB quieter than the same field at
+1st order, because the narrower patterns gather less of it. With it on,
+it is instead a source sitting at a speaker direction that gets louder as the
+order rises — the same trade the other decoders of the plugin make. A
+1st-order input sounds the same either way, and so does switching the max-rE
+weighting: with compensation on, only the image changes, not the level.
 
 - **Width**: 4 HP
 - **In**: AMB, SPREAD CV — **Out**: L, R
 - **Knob**: SPREAD (0–90°, default 45°), with a CV input and a trim
+- **Menu**: decoding order (auto, 1st — the default, 1st Mid/Side), max-rE
+  weighting (on), diffuse-field level compensation (on)
 
 ### SP4T Ears Out
 

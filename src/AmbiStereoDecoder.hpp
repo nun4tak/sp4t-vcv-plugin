@@ -13,13 +13,21 @@ namespace sp4t {
  * hemisphere, at +/- `spread` degrees from the front (+x) axis.
  *
  * The decoding matrix is a sampling Ambisonic decoder (SAD) with max-rE
- * weighting, i.e., one hyper-cardioid beam (virtual microphone) per speaker,
+ * weighting, i.e., one hyper-cardioid beam per virtual speaker,
  * as SAF's getLoudspeakerDecoderMtx() computes it for
  * #LOUDSPEAKER_DECODER_SAD. Only its scaling differs: the matrix is normalized
  * so that a source at a speaker direction decodes at unity gain into that
  * speaker, which keeps the output level bounded whatever the order. The beams
  * getting sharper with the order, a source between the two speakers is then
  * quieter at higher orders.
+ *
+ * Level compensation puts that back: the gains are scaled so that the decoder
+ * has the diffuse-field sensitivity it has at first order, whatever the order
+ * of the input, which is the convention of the other decoders of the plugin
+ * (Channels Out normalises the same quantity, numerically over a t-design).
+ * A source at a speaker direction then comes out louder as the order rises
+ * (+3.2 dB at 2nd, +5.6 dB at 3rd) rather than the rest of the field coming
+ * out quieter. First order is the anchor, so it is left exactly as it was.
  *
  * In crude mode, only the W and Y input channels are used (mid-side decoding).
  *
@@ -54,6 +62,19 @@ struct AmbiStereoDecoder {
 	void setCrudeMode(bool enabled);
 	bool getCrudeMode() const { return crudeMode; }
 
+	/** Keeps the diffuse-field level of the outputs the one of a first-order
+	 * max-rE input, whatever the order and the weighting (default: enabled).
+	 * Crude mode decodes from the first two channels whatever the order, so it
+	 * is never compensated. */
+	void setLevelCompensation(bool enabled);
+	bool getLevelCompensation() const { return levelCompensation; }
+
+	/** Tapers the orders of the beams with the max-rE weights (default:
+	 * enabled). Without them the beams are sharper and their side and rear
+	 * lobes louder, which is the plain sampling decoder. */
+	void setMaxRE(bool enabled);
+	bool getMaxRE() const { return maxRE; }
+
 	/** Decodes one sample.
 	 *
 	 * @param in  getNumSH() input samples
@@ -69,6 +90,12 @@ private:
 	int numSH = 4;
 	float spread = 45.f;
 	bool crudeMode = false;
+	bool levelCompensation = true;
+	bool maxRE = true;
+
+	/** Diffuse-field gain of one beam at first order, i.e. what the
+	 * compensation brings every order back to. */
+	float referenceDiffuseGain = 1.f;
 
 	/** max_rE weights of every order, FLAT: MAX_ORDER x MAX_NUM_SH */
 	std::vector<float> maxREWeights;

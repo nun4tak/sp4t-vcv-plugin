@@ -32,8 +32,29 @@ decoder, more CPU-expensive).
   - L (left)
   - R (right)
 - 2 LEDs in the speaker drawings
-- 1 right-click menu option:
-  - boolean option to enable/disable the "crude" mode (default: disabled).
+- 3 right-click menu options:
+  - decoding order: auto (the order of the input), 1st (the default: what a
+    pair of speakers carries, as Channels Out clamps a two-speaker layout),
+    1st (Mid/Side), which reads W and Y alone. The default moved to 1st on
+    2026-12-04: auto at 3rd order is a striking effect but a surprising first
+    impression of the plugin, so it is asked for rather than given. The labels
+    follow the ORDER names of Beams Out. A parameter rather than a pair of flags
+    (2026-12-04): the two it replaces could be set together, where crude mode
+    simply won, and a list of three is the idiom of the ORDER parameters of
+    Beams Out and Focus. Randomization disabled on it. Mid/Side is the "crude
+    mode" of earlier versions, whose JSON flag is read on load and mapped onto
+    this parameter: present and false it means auto, i.e. the behaviour that
+    patch had, which is also how a patch predating the new default keeps it.
+    An old patch carries no value for the parameter, so the two cannot
+    disagree whichever Rack restores first.
+  - max-rE weighting (default: enabled, 2026-12-04, the weighting having been
+    wired in before that), as on Channels Out and Ears Out
+  - diffuse-field level compensation (default: enabled, 2026-12-04)
+
+  The last two are not in force in Mid/Side, whose matrix is fixed and has no
+  order to depend on: both items then read as off and say "not in Mid/Side",
+  keeping their setting for the other two decoding orders, as the truncation
+  EQ item of Ears Out does.
 
 ## Panel design
 
@@ -80,6 +101,57 @@ zipper noise when the spread is modulated.
 
 The Ambisonic order of the input signal is given by the number of channels of
 the polyphonic cable (4, 9 or 16).
+
+### Order and level (2026-12-04)
+
+The matrix is normalised to unity in a speaker's own direction, which pins the
+level of a source sitting there and lets everything else fall as the beams
+sharpen: measured, a 3rd-order field came out 5.6 dB quieter than the same
+field at 1st. Every other decoder of the plugin normalises the average over the
+sphere instead (Channels Out does it numerically over a t-design, as ambi_dec
+does), so the diffuse level holds and a source at a speaker rises with the
+order.
+
+Level compensation brings this module onto that convention: the gains are
+scaled by the ratio of the first-order diffuse-field gain to the one in force,
+computed from the gains themselves by
+
+    diffuse gain = sqrt(sum_j g_j^2 / (2 n_j + 1))
+
+which is the closed form of the average `ambi_dec` fires plane waves to get
+(checked against simulation to 0.05 dB). First order is the anchor, so it is
+exactly unchanged and 2nd and 3rd come up by 3.2 and 5.6 dB; a source at a
+speaker direction then exceeds unity by as much. Benoit chose that anchoring
+over the alternatives (anchor at 3rd order, which would drop every existing
+1st-order patch by 5.6 dB, or split the difference): a hot signal is easier to
+tame than a weak one in a modular rack, and panned point sources encoded at 3rd
+order decoded to stereo is the most common use of the plugin. Crude mode is
+never compensated, decoding from W and Y whatever the order.
+
+The decoding order is the input's, which no other decoder of the plugin does
+with two outputs -- `AmbiSpeakerDecoder` clamps a two-speaker layout to 1st
+order, that being what a pair carries. Keeping it is deliberate: the sharp
+panning is a sound-design tool and part of why this module exists next to
+Channels Out with a Stereo layout (that, and a CV-controllable spread). At
+spread 30 degrees, the L/R balance of a source 30 degrees off centre is 3.3 dB
+at 1st order and 19.1 dB at 3rd. It peaks at 28.8 dB around 45 degrees and
+falls back to 11.6 dB at 90, the side lobes of the sharp pattern letting the
+far channel back in, so the pan law is not monotonic above 1st order.
+
+The compensation is anchored on the first-order max-rE beam whatever the
+weighting in force, so it holds the diffuse level across the max-rE toggle as
+well as across the order: measured, -5.7 dB in all eight combinations of order,
+weighting and compensation... with the compensation on, against -5.7 to
+-12.1 dB without it. Switching the weighting then changes the image alone.
+Without max-rE the main lobe is sharper (22.6 dB of separation at 30 degrees at
+3rd order, against 19.1) and the rear lobes much louder: a source at 135
+degrees to the left comes out 18.6 dB louder on the right at 1st order, which
+is what the weighting exists to tame.
+
+The menu option clamps the decoder to 1st order for the realistic rendering.
+Feeding it the first four channels of a higher-order signal is exactly the
+first-order signal (ACN/SN3D), so it measures identical to a 1st-order input:
+same pan law, same level.
 
 The two LEDs should emit blue light (same color than for AMB jack ports and SP4T
 titles, from the ayu theme) for the audio-rate L,R output signals. Like VCV Viz

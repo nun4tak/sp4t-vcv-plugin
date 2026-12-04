@@ -10,6 +10,23 @@
 namespace sp4t {
 
 
+namespace {
+
+/** Diffuse-field gain of a decoder row: with SN3D input, an isotropic field of
+ * unit power leaves sum_j g_j^2 / (2 n_j + 1) of power on the output, the
+ * channels of degree n carrying 1 / (2n + 1) of the power of the field each. */
+float diffuseGain(const float* gains, int numSH) {
+	double power = 0.0;
+	for (int j = 0; j < numSH; j++) {
+		int n = (int) std::floor(std::sqrt((float) j));
+		power += (double) gains[j] * gains[j] / (2 * n + 1);
+	}
+	return (float) std::sqrt(power);
+}
+
+} // namespace
+
+
 AmbiStereoDecoder::AmbiStereoDecoder(int blockSize)
 	: blockSize(std::max(blockSize, 1)),
 	  maxREWeights(MAX_ORDER * MAX_NUM_SH, 0.f),
@@ -25,6 +42,21 @@ AmbiStereoDecoder::AmbiStereoDecoder(int blockSize)
 		int n = (int) std::floor(std::sqrt((float) j));
 		sn3dScale[j] = std::sqrt(2.f * n + 1.f);
 	}
+
+	// The anchor of the level compensation: the diffuse-field gain of a beam at
+	// first order. Which way the beam looks does not come into it -- the squared
+	// harmonics of one degree sum to the same value whichever way it is turned
+	// -- so the front serves for any spread.
+	float sh[MAX_NUM_SH];
+	float direction[2] = {0.f, 0.f};
+	getRSH_recur(1, direction, 1, sh);
+	float beamGain = 0.f;
+	for (int j = 0; j < 4; j++)
+		beamGain += sh[j] * sh[j] * maxREWeights[j];
+	float firstOrderGains[MAX_NUM_SH] = {};
+	for (int j = 0; j < 4; j++)
+		firstOrderGains[j] = sh[j] * maxREWeights[j] * sn3dScale[j] / beamGain;
+	referenceDiffuseGain = diffuseGain(firstOrderGains, 4);
 }
 
 
@@ -54,6 +86,22 @@ void AmbiStereoDecoder::setSpread(float newSpread) {
 }
 
 
+void AmbiStereoDecoder::setLevelCompensation(bool enabled) {
+	if (enabled == levelCompensation)
+		return;
+	levelCompensation = enabled;
+	dirty = true;
+}
+
+
+void AmbiStereoDecoder::setMaxRE(bool enabled) {
+	if (enabled == maxRE)
+		return;
+	maxRE = enabled;
+	dirty = true;
+}
+
+
 void AmbiStereoDecoder::setCrudeMode(bool enabled) {
 	if (enabled == crudeMode)
 		return;
@@ -78,7 +126,11 @@ void AmbiStereoDecoder::updateGains() {
 			targetGains[MAX_NUM_SH + 1] = -0.5f * sinSpread;
 		}
 		else {
-			const float* a_n = &maxREWeights[(order - 1) * MAX_NUM_SH];
+			// Without max-rE every order is weighted equally, which is the plain
+			// sampling decoder: a sharper beam with louder side and rear lobes.
+			const float unit[MAX_NUM_SH] = {
+				1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f};
+			const float* a_n = maxRE ? &maxREWeights[(order - 1) * MAX_NUM_SH] : unit;
 			for (int i = 0; i < NUM_CHANNELS; i++) {
 				float direction[2] = {i == 0 ? spread : -spread, 0.f};
 				// ACN/N3D spherical harmonics of the speaker direction.
@@ -93,6 +145,20 @@ void AmbiStereoDecoder::updateGains() {
 
 				for (int j = 0; j < numSH; j++)
 					targetGains[i * MAX_NUM_SH + j] = sh[j] * a_n[j] * sn3dScale[j] / beamGain;
+			}
+
+			// Level compensation: back to the diffuse-field sensitivity of a
+			// first-order input (see the class comment). The two rows are the
+			// same beam turned the other way, so one factor serves both, and at
+			// first order it is exactly 1.
+			if (levelCompensation) {
+				float gain = diffuseGain(&targetGains[0], numSH);
+				if (gain > 1e-12f) {
+					float factor = referenceDiffuseGain / gain;
+					for (int i = 0; i < NUM_CHANNELS; i++)
+						for (int j = 0; j < numSH; j++)
+							targetGains[i * MAX_NUM_SH + j] *= factor;
+				}
 			}
 		}
 
