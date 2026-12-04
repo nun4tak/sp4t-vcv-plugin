@@ -1047,17 +1047,17 @@ switch selects how the angle left to travel decreases over time, as drawn by the
 two icons beside it:
 
 - linear: constant angular speed
-- exponential: fast at first, then levelling off)
+- exponential: fast at first, then levelling off
 
 The **SLEW** knob has a logarithmic interval between 1 ms and 10 seconds (default:
 100 ms, at twelve o'clock). The CV input is bipolar: a ±5 V CV signal sweeps the
 whole range from the default value.
 
 The unipolar CV output **D/T** (Direct-to-Total energy ratio) represents how
-"focused" the field is. 10 V corresponds to a single, coherent source and 0 V
-corresponds to a diffuse field (well... that's true for a single plane wave
-dominated sound field analysed at order 1 but not necessarily true for a complex
-sound field analysed at higher orders, see below).
+"focused" the field is. An output of +10 V corresponds to a single, coherent
+source while 0 V corresponds to a diffuse field (well... that's true for a single
+plane wave dominated sound field analysed at order 1, but not necessarily true
+for a complex sound field analysed at higher orders, see below).
 
 In the absence of an input ambisonic signal (no cable connected to **AMB**,
 nothing to analyse), the analysis direction is reset to the front (both **AZ**
