@@ -306,7 +306,7 @@
        corner radius are those of the other panels (2026-12-04): #bbbec3 and 1.374
        until then, which showed next to the block of Stereo In, the same size. -->
     <rect
-       style="fill:#4a5059;stroke:none"
+       style="fill:#1A1E25;stroke:none"
        id="panel_rect85"
        width="21.266"
        height="18.093"

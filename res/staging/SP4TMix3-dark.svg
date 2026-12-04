@@ -19,7 +19,7 @@
     <!-- between the bottom screws -->
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" />
-    <rect id="output-bg" x="28.078" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#4a5059" />
+    <rect id="output-bg" x="28.078" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#1A1E25" />
     <text id="out-label" x="33.102" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
     <text id="slot-label-1" x="7.647" y="51.575" style="font-weight:600;font-size:4.0005px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.162;text-anchor:middle;fill:#bfbdb6">1</text>
     <g id="level-arc-1" transform="matrix(0.9,0,0,0.9,-28.5629,9.9164)">

@@ -64,8 +64,16 @@ DARK = {
     '#777a88': '#9da5ae',   # source numbers (Source4 In)
     '#0d1017': '#0d1017',   # screen, unchanged
     '#737a83': '#61676f',   # thin strokes, knob arcs
-    '#bbbfc3': '#4a5059',   # decorative line art, grouping blocks
-    '#bbbec3': '#4a5059',
+    # Grouping blocks: darker than the dark panel, as they are darker than the
+    # light one, rather than lighter as they used to be. Matching the light
+    # theme's step in linear luminance would give #23272D, which reads as too
+    # little contrast here, so the block goes to #1A1E25: halfway between the
+    # #2A2E35 panel and the #0D1017 of the screens, clear of both.
+    # The same two greys also draw line art (the speakers of Stereo Out, the
+    # head of Ears Out), which has to go the other way to stay visible: see
+    # DARK_LINEART.
+    '#bbbfc3': '#1A1E25',   # grouping blocks
+    '#bbbec3': '#1A1E25',
     # a dark ink at opacity 0.15/0.5 disappears on a dark ground, so this one is
     # inverted to a light ink rather than merely darkened
     '#484c51': '#cfd3d9',
@@ -82,6 +90,10 @@ DARK = {
     '#16181d': '#16181d',
     '#23272e': '#4a5059',   # lobe outlines and other line art
 }
+# What the block greys become on an element that strokes with them, i.e. the
+# decorative line art rather than a grouping block: a light ink, as before.
+DARK_LINEART = {'#bbbfc3': '#4a5059', '#bbbec3': '#4a5059'}
+
 HEX = re.compile(r'#[0-9a-fA-F]{6}')
 PAINT_ATTRS = ('fill', 'stroke', 'stop-color')
 MM_PER_HP = 5.08
@@ -478,19 +490,32 @@ def darken(root):
     comp = layer_by_label(root, 'components')
     skip = {id(e) for e in comp.iter()} if comp is not None else set()
 
-    def sub(value):
-        return HEX.sub(lambda m: DARK.get(m.group(0).lower(), m.group(0)), value)
+    def sub(value, table):
+        return HEX.sub(lambda m: table.get(m.group(0).lower(),
+                                           DARK.get(m.group(0).lower(), m.group(0))), value)
+
+    def table_for(el):
+        """An element that strokes with a block grey is line art, not a block,
+        and its colour goes the other way (see DARK_LINEART). Both its fill and
+        its stroke follow, so a dot drawn as a filled, stroked circle stays one
+        colour."""
+        stroke = el.get('stroke') or ''
+        m = re.search(r'stroke:\s*(#[0-9a-fA-F]{6})', el.get('style') or '')
+        if m:
+            stroke = m.group(1)
+        return DARK_LINEART if stroke.lower() in DARK_LINEART else DARK
 
     for el in root.iter():
         if not isinstance(el.tag, str) or id(el) in skip:
             continue
+        table = table_for(el)
         for a in PAINT_ATTRS:
             v = el.get(a)
             if v and HEX.search(v):
-                el.set(a, sub(v))
+                el.set(a, sub(v, table))
         st = el.get('style')
         if st and HEX.search(st):
-            el.set('style', sub(st))
+            el.set('style', sub(st, table))
 
 
 def header(module, width_mm, dark):

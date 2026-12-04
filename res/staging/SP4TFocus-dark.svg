@@ -19,7 +19,7 @@
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#2a2e35" />
     <!-- Block behind the two outputs, BEAM and AMB: Stereo In's left edge, and the right edge as
        far from the AMB output as the left one is from BEAM, so both sit centred in it. -->
-    <rect style="fill:#4a5059;stroke:none" id="output-block" width="20.772" height="18.093" x="26.224" y="102.892" rx="0.809" ry="1.552" />
+    <rect style="fill:#1A1E25;stroke:none" id="output-block" width="20.772" height="18.093" x="26.224" y="102.892" rx="0.809" ry="1.552" />
     <text id="title" x="25.4" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#e6e1cf">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T · FOCUS</text>
     <!-- Screen as Stereo In's; its content is drawn by the module widget. -->
     <rect id="screen" x="1.728" y="11.5" width="47.344" height="34.039" rx="1.072" fill="#0d1017" />

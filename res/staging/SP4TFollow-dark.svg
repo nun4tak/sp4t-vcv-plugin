@@ -21,7 +21,7 @@
     <text id="brand" x="20.32" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
     <rect id="screen" x="1.728" y="11.5" width="37.294" height="34.039" rx="0.844" fill="#0d1017" style="stroke-width:1.026" />
     <!-- output block: cartesian row (X, Y, Z) over spherical row (AZ, ELEV, D/T) -->
-    <rect id="output-block" style="fill:#4a5059;stroke:none" x="3.732" y="85.792" width="33.176" height="35.193" rx="0.809" />
+    <rect id="output-block" style="fill:#1A1E25;stroke:none" x="3.732" y="85.792" width="33.176" height="35.193" rx="0.809" />
     <!-- SLEW row (knob and label level with the angle knobs of Rotate): CV input, knob, mode switch; below it: AMB input, FREEZE CV input and button -->
     <text x="20.32" y="51.575" id="slew-label" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan-slew" x="20.42" y="51.575">SLEW</tspan></text>
     <g id="slew-arc" transform="matrix(0.9,0,0,0.9,-15.8897,9.9157)">

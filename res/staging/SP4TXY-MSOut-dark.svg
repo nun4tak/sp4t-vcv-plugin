@@ -55,7 +55,7 @@
     <path style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="m 11.42,88.169 v 1.6128" id="path146" sodipodi:nodetypes="cc" />
     <path style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter" d="m 29.22,88.169 v 1.6128" id="path1" sodipodi:nodetypes="cc" />
     <text x="7.486" y="107.4" id="text43" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan2" x="7.586" y="107.4">AMB</tspan></text>
-    <rect style="fill:#4a5059;stroke:none" id="rect138" width="17.8" height="18.093" x="20.02" y="102.892" rx="0.809" ry="1.552" />
+    <rect style="fill:#1A1E25;stroke:none" id="rect138" width="17.8" height="18.093" x="20.02" y="102.892" rx="0.809" ry="1.552" />
     <text x="24.443" y="107.4" id="text43-8" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan157" x="24.543" y="107.4">L</tspan></text>
     <text x="33.272" y="107.4" id="text158" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="tspan158" x="33.372" y="107.4">R</tspan></text>
   </g>

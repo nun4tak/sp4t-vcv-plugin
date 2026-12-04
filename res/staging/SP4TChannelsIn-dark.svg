@@ -36,7 +36,7 @@
     <path id="page-prev-arrow" d="M 24.3,114 L 25.5,113.4 L 25.5,114.6 Z" style="fill:#61676f;stroke:none" />
     <path id="page-next-arrow" d="M 45.9,114 L 44.7,113.4 L 44.7,114.6 Z" style="fill:#61676f;stroke:none" />
     <!-- the ambisonic output and the order switch of the encoded signal -->
-    <rect id="output-bg" x="48" y="102.892" width="21.62" height="18.093" rx="0.809" ry="1.552" fill="#4a5059" />
+    <rect id="output-bg" x="48" y="102.892" width="21.62" height="18.093" rx="0.809" ry="1.552" fill="#1A1E25" />
     <text id="out-label" x="64.1" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6">AMB</text>
     <text id="order-label-1" x="54.861" y="112.151" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#bfbdb6">1</text>
     <text id="order-label-2" x="54.861" y="115.041" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#bfbdb6">2</text>

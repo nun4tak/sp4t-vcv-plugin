@@ -64,7 +64,7 @@
     <!-- output block: cartesian row (X, Y, Z) over spherical row (AZ, ELEV, D/T) -->
     <rect
        id="output-block"
-       style="fill:#4a5059;stroke:none"
+       style="fill:#1A1E25;stroke:none"
        x="3.732"
        y="85.792"
        width="33.176"

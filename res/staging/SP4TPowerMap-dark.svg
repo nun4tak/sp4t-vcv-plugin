@@ -35,7 +35,7 @@
     <text x="76.485" y="103.825" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#bfbdb6" id="text12">MOM</text>
     <text x="76.485" y="106.975" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#bfbdb6" id="text13">LATCH</text>
     <text x="10.065" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text14">AMB</text>
-    <rect id="output-bg" x="17.041" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#4a5059" />
+    <rect id="output-bg" x="17.041" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#1A1E25" />
     <text x="22.065" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text15">AMB</text>
   </g>
   <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">

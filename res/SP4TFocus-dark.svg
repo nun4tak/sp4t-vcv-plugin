@@ -33,7 +33,7 @@
     <!-- Block behind the two outputs, BEAM and AMB: Stereo In's left edge, and the right edge as
        far from the AMB output as the left one is from BEAM, so both sit centred in it. -->
     <rect
-       style="fill:#4a5059;stroke:none"
+       style="fill:#1A1E25;stroke:none"
        id="output-block"
        width="20.772"
        height="18.093"

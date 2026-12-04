@@ -15,7 +15,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="20.32" height="128.5" fill="#2a2e35" />
-    <rect id="output-bg" style="fill:#4a5059;stroke:none" width="8.9" height="18.093" x="10.16" y="102.892" rx="0.809" ry="1.552" />
+    <rect id="output-bg" style="fill:#1A1E25;stroke:none" width="8.9" height="18.093" x="10.16" y="102.892" rx="0.809" ry="1.552" />
     <!-- next to the top screw -->
     <text id="title-prefix" x="14.848" y="3.728" style="font-weight:bold;font-size:3.321px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="title-prefix-tspan" x="14.848" y="3.728">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T</tspan></text>
     <!-- just under the top screws -->
