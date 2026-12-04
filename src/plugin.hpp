@@ -32,3 +32,4 @@ extern Model* modelNun4takSP4TFollow;
 extern Model* modelNun4takSP4TProbe;
 extern Model* modelNun4takSP4TFocus;
 extern Model* modelNun4takSP4TXFade;
+extern Model* modelNun4takSP4TBlank;

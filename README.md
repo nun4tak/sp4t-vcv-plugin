@@ -55,6 +55,7 @@ https://sp4t.nun4tak.net. It also contains an introduction to Ambisonics.
 - **SP4T Split** — Splits an ambisonic signal into its separate channels.
 - **SP4T Merge** — Builds an ambisonic signal from separate channels.
 - **SP4T Smear** — Decorrelates the channels of a polyphonic signal.
+- **SP4T Blank** — A resizable blank panel.
 
 ## Requirements
 

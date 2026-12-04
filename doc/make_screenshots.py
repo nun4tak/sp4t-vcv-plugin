@@ -34,6 +34,14 @@ MM_PER_PX = 25.4 / 75  # Rack's unit, for component art sized in pixels
 RACK_GRID_WIDTH = 15 * MM_PER_PX
 RACK_GRID_HEIGHT = 380 * MM_PER_PX
 
+# SP4T Blank has no exported panel: it is resizable, so the module widget fills
+# its own background and the brand text standing on end is its only artwork.
+# The picture is drawn the same way, at the width a new blank gets, with the
+# screws of a panel of 6 HP or less (see src/SP4TBlank.cpp).
+BLANK = "SP4TBlank"
+BLANK_WIDTH_HP = 6
+PANEL_COLOUR = {False: "#d8dbdf", True: "#2a2e35"}
+
 # What the radius of a placeholder in the components layer stands for, to the
 # nearest tenth of a millimetre: they are hand-placed, so not all identical. A
 # knob is two pieces, the body and the part that turns.
@@ -208,13 +216,35 @@ def draw(module, dark):
     for x, y in screws_of(module, width):
         drawing.place(screw, x + screw_w / 2, y + screw_h / 2)
 
+    save(drawing, module, dark, width, height)
+
+
+def draw_blank(dark):
+    """SP4T Blank, which has no panel in res/ to start from."""
+    width = BLANK_WIDTH_HP * RACK_GRID_WIDTH
+    height = RACK_GRID_HEIGHT
+
+    drawing = Drawing()
+    drawing.parts.append(f'<rect width="{width}" height="{height}" '
+                         f'fill="{PANEL_COLOUR[dark]}" />')
+    drawing.place(art("SP4TBrandVertical", dark), width / 2, height / 2)
+
+    screw = art("ScrewBlack" if dark else "ScrewSilver", False)
+    _, (screw_w, screw_h) = drawing.symbol(screw)
+    for y in (0, RACK_GRID_HEIGHT - RACK_GRID_WIDTH):
+        drawing.place(screw, RACK_GRID_WIDTH + screw_w / 2, y + screw_h / 2)
+
+    save(drawing, BLANK, dark, width, height)
+
+
+def save(drawing, module, dark, width, height):
     picture = drawing.svg(width, height)
     # A browser drops an SVG that does not parse, so check here rather than
     # find out by looking at the rendered manual.
     ElementTree.fromstring(picture)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{module}{suffix}.svg").write_text(picture)
+    (OUT / f"{module}{'-dark' if dark else ''}.svg").write_text(picture)
 
 
 def main():
@@ -223,7 +253,7 @@ def main():
     for module in modules:
         print(f"  {module}")
         for dark in (False, True):
-            draw(module, dark)
+            draw_blank(dark) if module == BLANK else draw(module, dark)
     print(f"{len(modules)} modules -> {OUT.relative_to(ROOT)}")
 
 
