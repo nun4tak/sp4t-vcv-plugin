@@ -647,11 +647,11 @@
       <stop
          offset="0"
          stop-color="#d8dbdf"
-         id="panel_stop1" />
+         id="panel_stop7" />
       <stop
          offset="1"
          stop-color="#484c51"
-         id="panel_stop2" />
+         id="panel_stop18" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g2"
@@ -663,11 +663,11 @@
       <stop
          offset="0"
          stop-color="#d8dbdf"
-         id="panel_stop3" />
+         id="panel_stop19" />
       <stop
          offset="1"
          stop-color="#484c51"
-         id="panel_stop4" />
+         id="panel_stop20" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g3"
@@ -679,11 +679,11 @@
       <stop
          offset="0"
          stop-color="#d8dbdf"
-         id="panel_stop5" />
+         id="panel_stop21" />
       <stop
          offset="1"
          stop-color="#484c51"
-         id="panel_stop6" />
+         id="panel_stop22" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g4"
@@ -695,11 +695,11 @@
       <stop
          offset="0"
          stop-color="#d8dbdf"
-         id="panel_stop7" />
+         id="panel_stop23" />
       <stop
          offset="1"
          stop-color="#484c51"
-         id="panel_stop8" />
+         id="panel_stop24" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g5"
@@ -711,11 +711,11 @@
       <stop
          offset="0"
          stop-color="#d8dbdf"
-         id="panel_stop9" />
+         id="panel_stop25" />
       <stop
          offset="1"
          stop-color="#484c51"
-         id="panel_stop10" />
+         id="panel_stop26" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g6"
@@ -727,11 +727,11 @@
       <stop
          offset="0"
          stop-color="#d8dbdf"
-         id="panel_stop11" />
+         id="panel_stop27" />
       <stop
          offset="1"
          stop-color="#484c51"
-         id="panel_stop12" />
+         id="panel_stop28" />
     </linearGradient>
   </defs>
   <g
@@ -766,17 +766,17 @@
        aria-label="SP4T">
       <path
          d="m 15.940271,2.7051319 q -0.39852,-0.13284 -0.577854,-0.322137 -0.176013,-0.189297 -0.176013,-0.458298 0,-0.302211 0.202581,-0.478224 0.202581,-0.176013 0.567891,-0.176013 0.308853,0 0.538002,0.069741 0.0797,0.023247 0.126198,0.096309 0.04982,0.069741 0.04982,0.156087 v 0.029889 q 0,0.063099 -0.05646,0.09963 -0.05646,0.03321 -0.116235,0.00996 -0.249075,-0.096309 -0.508113,-0.096309 -0.16605,0 -0.252396,0.076383 -0.08635,0.076383 -0.08635,0.212544 0,0.239112 0.312174,0.342063 0.448335,0.142803 0.621027,0.325458 0.176013,0.182655 0.176013,0.471582 0,0.69741 -0.860139,0.69741 -0.269001,0 -0.488187,-0.083025 -0.0797,-0.029889 -0.126198,-0.102951 -0.04317,-0.073062 -0.04317,-0.162729 v -0.039852 q 0,-0.063099 0.05314,-0.089667 0.05314,-0.029889 0.109593,-0.00332 0.219186,0.109593 0.461619,0.109593 0.421767,0 0.421767,-0.318816 0,-0.129519 -0.0797,-0.212544 -0.0797,-0.086346 -0.269001,-0.152766 z m 1.72028,-1.022868 v 0.800361 q 0,0.023247 0.02657,0.029889 0.126198,0.016605 0.245754,0.016605 0.269001,0 0.408483,-0.116235 0.142803,-0.119556 0.142803,-0.338742 0,-0.441693 -0.551286,-0.441693 -0.119556,0 -0.245754,0.016605 -0.02657,0.00664 -0.02657,0.03321 z m -0.272322,2.045736 q -0.07638,0 -0.13284,-0.056457 -0.05314,-0.056457 -0.05314,-0.13284 v -2.029131 q 0,-0.079704 0.05314,-0.142803 0.05314,-0.063099 0.13284,-0.069741 0.282285,-0.026568 0.544644,-0.026568 0.49815,0 0.747225,0.19926 0.249075,0.195939 0.249075,0.571212 0,0.415125 -0.242433,0.627669 -0.239112,0.212544 -0.710694,0.212544 -0.109593,0 -0.288927,-0.013284 -0.02657,0 -0.02657,0.026568 v 0.644274 q 0,0.076383 -0.05646,0.13284 -0.05646,0.056457 -0.13284,0.056457 z"
-         id="panel_path12" />
+         id="panel_path1" />
       <path
          style="fill:#22a4e6"
          d="m 19.503707,2.8545769 q 0,0.00332 -0.0033,0.00332 0,0 0,0.00332 0,0.00332 0.0033,0.00332 h 0.634311 q 0.02657,0 0.02657,-0.029889 v -0.919917 q 0,-0.00332 -0.0033,-0.00332 h -0.0033 z m -0.252396,0.375273 q -0.07306,0 -0.129519,-0.053136 -0.05314,-0.053136 -0.05314,-0.129519 0,-0.185976 0.106272,-0.3321 l 0.883386,-1.258659 q 0.106272,-0.152766 0.295569,-0.152766 h 0.07306 q 0.07638,0 0.13284,0.056457 0.05646,0.056457 0.05646,0.13284 v 1.341684 q 0,0.029889 0.02657,0.029889 h 0.159408 q 0.07638,0 0.129519,0.053136 0.05314,0.053136 0.05314,0.129519 0,0.076383 -0.05314,0.129519 -0.05314,0.053136 -0.129519,0.053136 H 20.64281 q -0.02657,0 -0.02657,0.029889 v 0.278964 q 0,0.076383 -0.05646,0.13284 -0.05646,0.056457 -0.13284,0.056457 h -0.07306 q -0.07638,0 -0.13284,-0.056457 -0.05646,-0.056457 -0.05646,-0.13284 v -0.278964 q 0,-0.029889 -0.02657,-0.029889 z"
-         id="panel_path13" />
+         id="panel_path2" />
       <path
          d="m 21.519552,1.6889059 q -0.07638,0 -0.13284,-0.053136 -0.05646,-0.056457 -0.05646,-0.13284 v -0.00996 q 0,-0.076383 0.05646,-0.13284 0.05646,-0.056457 0.13284,-0.056457 h 1.414746 q 0.07638,0 0.13284,0.056457 0.05646,0.056457 0.05646,0.13284 v 0.00996 q 0,0.076383 -0.05646,0.13284 -0.05646,0.053136 -0.13284,0.053136 h -0.445014 q -0.02657,0 -0.02657,0.029889 v 1.819908 q 0,0.076383 -0.05646,0.13284 -0.05646,0.056457 -0.13284,0.056457 h -0.09299 q -0.07638,0 -0.13284,-0.056457 -0.05646,-0.056457 -0.05646,-0.13284 v -1.819908 q 0,-0.029889 -0.02657,-0.029889 z"
-         id="panel_path14" />
+         id="panel_path3" />
     </g>
     <rect
-       style="opacity:0.8;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect34"
        width="8.5"
        height="12.39"
@@ -785,7 +785,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.8;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect21"
        width="8.5"
        height="12.39"
@@ -794,7 +794,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.8;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect47"
        width="8.5"
        height="12.39"
@@ -848,7 +848,7 @@
          style="fill:#16181d;stroke:#23272e" />
     </g>
     <rect
-       style="fill:url(#panel_cell-g1);stroke:none"
+       style="display:none;fill:url(#panel_cell-g1);stroke:none"
        id="panel_rect137"
        width="8.5"
        height="12.39"
@@ -861,7 +861,7 @@
        id="panel_path1-2"
        style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.0543;stroke-linejoin:round" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect40"
        width="8.5"
        height="12.39"
@@ -870,7 +870,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect41"
        width="8.5"
        height="12.39"
@@ -879,7 +879,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect42"
        width="8.5"
        height="12.39"
@@ -953,7 +953,7 @@
          style="fill:#ffffff;stroke:#ffffff" />
     </g>
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect98"
        width="8.5"
        height="12.39"
@@ -962,7 +962,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect99"
        width="8.5"
        height="12.39"
@@ -971,7 +971,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect100"
        width="8.5"
        height="12.39"
@@ -1057,7 +1057,7 @@
          style="fill:#16181d;stroke:#23272e" />
     </g>
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g5);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g5);stroke:none"
        id="panel_rect158"
        width="8.5"
        height="12.39"
@@ -1066,7 +1066,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g5);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g5);stroke:none"
        id="panel_rect159"
        width="8.5"
        height="12.39"
@@ -1075,7 +1075,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g5);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g5);stroke:none"
        id="panel_rect160"
        width="8.5"
        height="12.39"
@@ -1084,7 +1084,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g6);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g6);stroke:none"
        id="panel_rect224"
        width="8.5"
        height="12.39"
@@ -1093,7 +1093,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g6);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g6);stroke:none"
        id="panel_rect225"
        width="8.5"
        height="12.39"
@@ -1102,7 +1102,7 @@
        rx="0.684"
        ry="0.964" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g6);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g6);stroke:none"
        id="panel_rect226"
        width="8.5"
        height="12.39"
@@ -1305,6 +1305,26 @@
          id="panel_path6-03"
          style="fill:#ffffff;stroke:#ffffff" />
     </g>
+    <path
+       d="m 3.0209998,38.833699 q 0.0203,-0.0087 0.0435,-0.0087 h 0.2784 q 0.0145,0 0.0232,0.0116 0.0116,0.0087 0.0116,0.0232 V 40.8202 q 0,0.0145 -0.0116,0.0261 -0.0087,0.0087 -0.0232,0.0087 h -0.2668 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -1.635601 q 0,-0.0058 -0.0058,-0.0116 -0.0029,-0.0058 -0.0087,-0.0029 l -0.2378,0.0464 h -0.0087 q -0.0319,0 -0.0319,-0.0319 l -0.0087,-0.1943 q 0,-0.029 0.0232,-0.0406 z"
+       id="panel_text9"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       aria-label="1" />
+    <path
+       d="m 21.217499,65.263699 q 0.0261,0.116 0.0261,0.2581 0,0.1421 -0.0203,0.2436 -0.0348,0.1972 -0.1595,0.3045 -0.1218,0.1073 -0.3335,0.1073 -0.2204,0 -0.3596,-0.116 -0.1392,-0.1189 -0.1566,-0.3219 -0.0058,-0.0638 -0.0116,-0.1856 0,-0.0348 0.0348,-0.0348 h 0.2668 q 0.0348,0 0.0348,0.0348 0.0058,0.0986 0.0116,0.1479 0.0145,0.0899 0.0609,0.1392 0.0464,0.0464 0.1189,0.0464 0.0696,0 0.116,-0.0435 0.0464,-0.0464 0.0609,-0.1305 0.0145,-0.087 0.0145,-0.2262 0,-0.1479 -0.0203,-0.2465 -0.0174,-0.0754 -0.0609,-0.116 -0.0435,-0.0406 -0.1102,-0.0406 -0.0435,0 -0.0783,0.0261 -0.0174,0.0116 -0.0261,0.0116 -0.0058,0 -0.0232,-0.0116 l -0.1363,-0.1392 q -0.0116,-0.0116 -0.0116,-0.0261 0,-0.0116 0.0087,-0.0232 l 0.3625,-0.493 q 0.0058,-0.0058 0,-0.0116 -0.0029,-0.0058 -0.0116,-0.0058 h -0.551 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -0.2175 q 0,-0.0145 0.0087,-0.0232 0.0116,-0.0116 0.0261,-0.0116 h 0.9396 q 0.0145,0 0.0232,0.0116 0.0116,0.0087 0.0116,0.0232 v 0.2291 q 0,0.0203 -0.0145,0.0435 l -0.3306,0.4524 q -0.0116,0.0174 0.0058,0.0203 0.1189,0.0145 0.203,0.1131 0.087,0.0986 0.116,0.2465 z"
+       id="panel_text11"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       aria-label="3" />
+    <path
+       d="m 11.898099,28.078901 q -0.2436,0 -0.3915,-0.1537 -0.1479,-0.1566 -0.1479,-0.4089 v -0.9686 q 0,-0.2523 0.1479,-0.406 0.1479,-0.1566 0.3915,-0.1566 0.2465,0 0.3944,0.1566 0.1508,0.1537 0.1508,0.406 v 0.9686 q 0,0.2523 -0.1508,0.4089 -0.1479,0.1537 -0.3944,0.1537 z m 0,-0.2929 q 0.0957,0 0.1508,-0.0667 0.058,-0.0696 0.058,-0.1827 v -1.0092 q 0,-0.1131 -0.058,-0.1798 -0.0551,-0.0696 -0.1508,-0.0696 -0.0928,0 -0.1479,0.0696 -0.0551,0.0667 -0.0551,0.1798 v 1.0092 q 0,0.1131 0.0551,0.1827 0.0551,0.0667 0.1479,0.0667 z"
+       id="panel_text24"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       aria-label="0" />
+    <path
+       d="m 2.9157511,53.1576 q -0.0058,0.0058 -0.0029,0.0116 0.0029,0.0058 0.0116,0.0058 h 0.6351001 q 0.0145,0 0.0232,0.0116 0.0116,0.0087 0.0116,0.0232 v 0.2204 q 0,0.0145 -0.0116,0.0261 -0.0087,0.0087 -0.0232,0.0087 H 2.5474511 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -0.232 q 0,-0.0261 0.0145,-0.0435 l 0.1131,-0.1537 q 0.1131,-0.1508 0.2204,-0.3074 0.1102,-0.1566 0.1856,-0.2813 0.1682,-0.2784 0.1682,-0.4611 0,-0.116 -0.0522,-0.1827 -0.0493,-0.0667 -0.1334,-0.0667 -0.0841,0 -0.1334,0.0667 -0.0493,0.0638 -0.0464,0.1711 v 0.1131 q 0,0.0145 -0.0116,0.0261 -0.0087,0.0087 -0.0232,0.0087 h -0.2726 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 V 51.928 q 0.0116,-0.232 0.1566,-0.3741 0.1479,-0.1421 0.3799,-0.1421 0.2291,0 0.3683001,0.1508 0.1421,0.1479 0.1421,0.3915 0,0.145 -0.0493,0.2871 -0.0493,0.1421 -0.1566,0.3045 -0.0725,0.116 -0.1740001,0.2552 -0.0986,0.1392 -0.1305,0.1827 -0.087,0.116 -0.1276,0.174 z"
+       id="panel_text10"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       aria-label="2" />
   </g>
 </g>
 <use href="#c0" x="2.3978" y="109.9868" width="8.0264" height="8.0264" />

@@ -12,6 +12,11 @@ It is exactly what does VCV Rack's
 that is specific to ambisonic signals. ACN ordered Ambisonic channels are
 arranged on the panel as a grid, from top-left to bottom-right.
 
+The Ambisonic order each channel belongs to is shown by a small number, 0 to
+3, beside the first channel of that order (2026-12-05). The channel cells that
+used to carry it, their opacity encoding the order, are gone: the grid reads
+more cleanly without them.
+
 Select the order 1,2,3 of the ambisonic output signal using the switch. Any
 missing input cable is normalized to 0V. Cables that are plugged in input ports
 beyond the selected order (>4 for order 1, >9 for order 2) are simply ignored.

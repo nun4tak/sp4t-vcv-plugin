@@ -14,6 +14,11 @@ to set the mute state, and also has a LED light that is sensitive to its
 audio-rate output signal. A switch at the bottom is used to set the behavior of
 the buttons and CV inputs (momentary/gate vs. latch/trigger).
 
+The Ambisonic order each channel belongs to is shown by a small number, 0 to
+3, beside the first channel of that order (2026-12-05). The channel cells that
+used to carry it, their opacity encoding the order, are gone: the grid reads
+more cleanly without them.
+
 ## Specifications
 
 - Width: 10 HP

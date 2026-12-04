@@ -25,9 +25,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.72324809"
-     inkscape:cx="206.01506"
-     inkscape:cy="332.52767"
+     inkscape:zoom="2.4775545"
+     inkscape:cx="48.031233"
+     inkscape:cy="169.72381"
      inkscape:window-width="1512"
      inkscape:window-height="916"
      inkscape:window-x="0"
@@ -456,36 +456,137 @@
          id="circle11-6" />
     </symbol>
     <!-- SP4TSwitchThree_2.svg (top position, i.e., value 0) -->
-    <symbol id="SP4TSwitchThree" viewBox="0 0 13.457 28.34766">
-      <rect fill="#15181D" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" id="rect29" />
-      <rect fill="#0B0D11" x="1.25778" y="1.21638" width="10.94143" height="25.86174" rx="0.6" id="rect30" />
-      <rect fill="#6C7380" x="1.25778" y="1.21638" width="10.94143" height="8.84651" rx="0.6" id="rect31" />
-      <rect fill="#D9D7CE" x="2.6" y="5.20094" width="8.257" height="0.87738" id="rect32" />
+    <symbol
+       id="SP4TSwitchThree"
+       viewBox="0 0 13.457 28.34766">
+      <rect
+         fill="#15181D"
+         x="0"
+         y="0"
+         width="13.457"
+         height="28.34766"
+         rx="1.41797"
+         id="rect29" />
+      <rect
+         fill="#0B0D11"
+         x="1.25778"
+         y="1.21638"
+         width="10.94143"
+         height="25.86174"
+         rx="0.6"
+         id="rect30" />
+      <rect
+         fill="#6C7380"
+         x="1.25778"
+         y="1.21638"
+         width="10.94143"
+         height="8.84651"
+         rx="0.6"
+         id="rect31" />
+      <rect
+         fill="#D9D7CE"
+         x="2.6"
+         y="5.20094"
+         width="8.257"
+         height="0.87738"
+         id="rect32" />
     </symbol>
     <!-- Channel cell backgrounds: panel colour at the top of the cell, cell colour at the bottom. -->
-    <linearGradient id="cell-g1" gradientUnits="userSpaceOnUse" x1="0" y1="23.633" x2="0" y2="36.023">
-      <stop offset="0" stop-color="#d8dbdf" />
-      <stop offset="1" stop-color="#484c51" />
+    <linearGradient
+       id="cell-g1"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="23.633"
+       x2="0"
+       y2="36.023">
+      <stop
+         offset="0"
+         stop-color="#d8dbdf"
+         id="stop7" />
+      <stop
+         offset="1"
+         stop-color="#484c51"
+         id="stop18" />
     </linearGradient>
-    <linearGradient id="cell-g2" gradientUnits="userSpaceOnUse" x1="0" y1="36.369" x2="0" y2="48.759">
-      <stop offset="0" stop-color="#d8dbdf" />
-      <stop offset="1" stop-color="#484c51" />
+    <linearGradient
+       id="cell-g2"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="36.369"
+       x2="0"
+       y2="48.759">
+      <stop
+         offset="0"
+         stop-color="#d8dbdf"
+         id="stop19" />
+      <stop
+         offset="1"
+         stop-color="#484c51"
+         id="stop20" />
     </linearGradient>
-    <linearGradient id="cell-g3" gradientUnits="userSpaceOnUse" x1="0" y1="49.103" x2="0" y2="61.493">
-      <stop offset="0" stop-color="#d8dbdf" />
-      <stop offset="1" stop-color="#484c51" />
+    <linearGradient
+       id="cell-g3"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="49.103"
+       x2="0"
+       y2="61.493">
+      <stop
+         offset="0"
+         stop-color="#d8dbdf"
+         id="stop21" />
+      <stop
+         offset="1"
+         stop-color="#484c51"
+         id="stop22" />
     </linearGradient>
-    <linearGradient id="cell-g4" gradientUnits="userSpaceOnUse" x1="0" y1="61.794" x2="0" y2="74.184">
-      <stop offset="0" stop-color="#d8dbdf" />
-      <stop offset="1" stop-color="#484c51" />
+    <linearGradient
+       id="cell-g4"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="61.794"
+       x2="0"
+       y2="74.184">
+      <stop
+         offset="0"
+         stop-color="#d8dbdf"
+         id="stop23" />
+      <stop
+         offset="1"
+         stop-color="#484c51"
+         id="stop24" />
     </linearGradient>
-    <linearGradient id="cell-g5" gradientUnits="userSpaceOnUse" x1="0" y1="74.511" x2="0" y2="86.901">
-      <stop offset="0" stop-color="#d8dbdf" />
-      <stop offset="1" stop-color="#484c51" />
+    <linearGradient
+       id="cell-g5"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="74.511"
+       x2="0"
+       y2="86.901">
+      <stop
+         offset="0"
+         stop-color="#d8dbdf"
+         id="stop25" />
+      <stop
+         offset="1"
+         stop-color="#484c51"
+         id="stop26" />
     </linearGradient>
-    <linearGradient id="cell-g6" gradientUnits="userSpaceOnUse" x1="0" y1="87.2" x2="0" y2="99.59">
-      <stop offset="0" stop-color="#d8dbdf" />
-      <stop offset="1" stop-color="#484c51" />
+    <linearGradient
+       id="cell-g6"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="87.2"
+       x2="0"
+       y2="99.59">
+      <stop
+         offset="0"
+         stop-color="#d8dbdf"
+         id="stop27" />
+      <stop
+         offset="1"
+         stop-color="#484c51"
+         id="stop28" />
     </linearGradient>
   </defs>
   <g
@@ -554,32 +655,32 @@
    id="title-accent">4</tspan>T</tspan></text>
     </g>
     <rect
-       style="opacity:0.8;fill:url(#cell-g2);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#cell-g2);stroke:none"
        id="rect34"
        width="8.5"
        height="12.39"
-       x="19.818"
-       y="36.369"
-       rx="0.684"
-       ry="0.964" />
+       x="19.818001"
+       y="36.368999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.8;fill:url(#cell-g2);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#cell-g2);stroke:none"
        id="rect21"
        width="8.5"
        height="12.39"
        x="10.99"
-       y="36.369"
-       rx="0.684"
-       ry="0.964" />
+       y="36.368999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.8;fill:url(#cell-g2);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#cell-g2);stroke:none"
        id="rect47"
        width="8.5"
        height="12.39"
        x="2.161"
-       y="36.369"
-       rx="0.684"
-       ry="0.964" />
+       y="36.368999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <g
        fill-rule="evenodd"
        stroke-width="2.2"
@@ -626,45 +727,45 @@
          style="fill:#16181d;stroke:#23272e" />
     </g>
     <rect
-       style="fill:url(#cell-g1);stroke:none"
+       style="display:none;fill:url(#cell-g1);stroke:none"
        id="rect137"
        width="8.5"
        height="12.39"
        x="10.99"
-       y="23.633"
-       rx="0.684"
-       ry="0.964" />
+       y="23.632999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <path
        d="M 15.3424,26.763 H 15.1374 l -0.2243,-0.0429 -0.2001,-0.0809 -0.2003,-0.1335 -0.1503,-0.1503 -0.1335,-0.2003 -0.0812,-0.2003 -0.0429,-0.224 v -0.205 l 0.0429,-0.2243 0.0812,-0.2001 0.1335,-0.2003 0.1503,-0.1503 0.2003,-0.1335 0.2001,-0.0812 0.2243,-0.0429 h 0.205 l 0.224,0.0429 0.2003,0.0812 0.2003,0.1335 0.1503,0.1503 0.1335,0.2003 0.0809,0.2001 0.0429,0.2243 v 0.205 l -0.0429,0.224 -0.0809,0.2003 -0.1335,0.2003 -0.1503,0.1503 -0.2003,0.1335 -0.2003,0.0809 z"
        id="path1-2"
        style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.0543;stroke-linejoin:round" />
     <rect
-       style="opacity:0.5;fill:url(#cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#cell-g3);stroke:none"
        id="rect40"
        width="8.5"
        height="12.39"
-       x="19.818"
-       y="49.103"
-       rx="0.684"
-       ry="0.964" />
+       x="19.818001"
+       y="49.103001"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.5;fill:url(#cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#cell-g3);stroke:none"
        id="rect41"
        width="8.5"
        height="12.39"
        x="10.99"
-       y="49.103"
-       rx="0.684"
-       ry="0.964" />
+       y="49.103001"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.5;fill:url(#cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#cell-g3);stroke:none"
        id="rect42"
        width="8.5"
        height="12.39"
        x="2.161"
-       y="49.103"
-       rx="0.684"
-       ry="0.964" />
+       y="49.103001"
+       rx="0.68400002"
+       ry="0.96399999" />
     <g
        fill-rule="evenodd"
        stroke-width="2.2"
@@ -731,32 +832,32 @@
          style="fill:#ffffff;stroke:#ffffff" />
     </g>
     <rect
-       style="opacity:0.25;fill:url(#cell-g4);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g4);stroke:none"
        id="rect98"
        width="8.5"
        height="12.39"
-       x="19.818"
-       y="61.794"
-       rx="0.684"
-       ry="0.964" />
+       x="19.818001"
+       y="61.793999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.5;fill:url(#cell-g4);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#cell-g4);stroke:none"
        id="rect99"
        width="8.5"
        height="12.39"
        x="10.99"
-       y="61.794"
-       rx="0.684"
-       ry="0.964" />
+       y="61.793999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.5;fill:url(#cell-g4);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#cell-g4);stroke:none"
        id="rect100"
        width="8.5"
        height="12.39"
        x="2.161"
-       y="61.794"
-       rx="0.684"
-       ry="0.964" />
+       y="61.793999"
+       rx="0.68400002"
+       ry="0.96399999" />
     <g
        fill-rule="evenodd"
        stroke-width="2.2"
@@ -835,59 +936,59 @@
          style="fill:#16181d;stroke:#23272e" />
     </g>
     <rect
-       style="opacity:0.25;fill:url(#cell-g5);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g5);stroke:none"
        id="rect158"
        width="8.5"
        height="12.39"
-       x="19.818"
-       y="74.511"
-       rx="0.684"
-       ry="0.964" />
+       x="19.818001"
+       y="74.511002"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.25;fill:url(#cell-g5);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g5);stroke:none"
        id="rect159"
        width="8.5"
        height="12.39"
        x="10.99"
-       y="74.511"
-       rx="0.684"
-       ry="0.964" />
+       y="74.511002"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.25;fill:url(#cell-g5);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g5);stroke:none"
        id="rect160"
        width="8.5"
        height="12.39"
        x="2.161"
-       y="74.511"
-       rx="0.684"
-       ry="0.964" />
+       y="74.511002"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.25;fill:url(#cell-g6);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g6);stroke:none"
        id="rect224"
        width="8.5"
        height="12.39"
-       x="19.818"
-       y="87.2"
-       rx="0.684"
-       ry="0.964" />
+       x="19.818001"
+       y="87.199997"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.25;fill:url(#cell-g6);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g6);stroke:none"
        id="rect225"
        width="8.5"
        height="12.39"
        x="10.99"
-       y="87.2"
-       rx="0.684"
-       ry="0.964" />
+       y="87.199997"
+       rx="0.68400002"
+       ry="0.96399999" />
     <rect
-       style="opacity:0.25;fill:url(#cell-g6);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#cell-g6);stroke:none"
        id="rect226"
        width="8.5"
        height="12.39"
        x="2.161"
-       y="87.2"
-       rx="0.684"
-       ry="0.964" />
+       y="87.199997"
+       rx="0.68400002"
+       ry="0.96399999" />
     <g
        fill-rule="evenodd"
        stroke-width="2.2"
@@ -1110,6 +1211,30 @@
          id="tspan84"
          x="16.636524"
          y="117.9384">3</tspan></text>
+    <text
+       x="2.9259088"
+       y="39.405407"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="text9">1</text>
+    <text
+       x="20.68203"
+       y="64.81282"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="text11">3</text>
+    <text
+       x="11.842702"
+       y="26.652588"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="text24"><tspan
+         sodipodi:role="line"
+         id="tspan24"
+         x="11.942702"
+         y="26.652588">0</tspan></text>
+    <text
+       x="3.0547662"
+       y="52.139908"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="text10">2</text>
   </g>
   <g
      id="components"

@@ -3,8 +3,8 @@
      Components layer holds VCV Rack placeholders (see
      https://vcvrack.com/manual/Panel#Adding-components); it is
      removed when the production panel is exported. -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="50.8mm" height="128.5mm" viewBox="0 0 50.8 128.5" id="svg49">
-  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="50.8mm" height="128.5mm" viewBox="0 0 50.8 128.5" id="svg49" sodipodi:docname="SP4TGainTest01.svg" inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)">
+  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="0.98529456" inkscape:cx="140.05964" inkscape:cy="311.07449" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel">
     <inkscape:grid id="grid59" units="mm" originx="0" originy="0" spacingx="0.26458333" spacingy="0.26458334" empcolor="#0099e5" empopacity="0.30196078" color="#0099e5" opacity="0.14901961" empspacing="5" enabled="true" visible="false" />
   </sodipodi:namedview>
   <defs id="component-defs">
@@ -15,36 +15,36 @@
     <!-- SP4TSwitchThree_2.svg (top position, i.e., value 0) -->
     <!-- Channel cell backgrounds: panel colour at the top of the cell, cell colour at the bottom. -->
     <linearGradient id="cell-g1" gradientUnits="userSpaceOnUse" x1="0" y1="14.612" x2="0" y2="34.56">
-      <stop offset="0" stop-color="#2a2e35" />
-      <stop offset="1" stop-color="#cfd3d9" />
+      <stop offset="0" stop-color="#2a2e35" id="stop7" />
+      <stop offset="1" stop-color="#cfd3d9" id="stop18" />
     </linearGradient>
     <linearGradient id="cell-g2" gradientUnits="userSpaceOnUse" x1="0" y1="36.371" x2="0" y2="56.319">
-      <stop offset="0" stop-color="#2a2e35" />
-      <stop offset="1" stop-color="#cfd3d9" />
+      <stop offset="0" stop-color="#2a2e35" id="stop19" />
+      <stop offset="1" stop-color="#cfd3d9" id="stop20" />
     </linearGradient>
     <linearGradient id="cell-g3" gradientUnits="userSpaceOnUse" x1="0" y1="57.923" x2="0" y2="77.871">
-      <stop offset="0" stop-color="#2a2e35" />
-      <stop offset="1" stop-color="#cfd3d9" />
+      <stop offset="0" stop-color="#2a2e35" id="stop21" />
+      <stop offset="1" stop-color="#cfd3d9" id="stop22" />
     </linearGradient>
     <linearGradient id="cell-g4" gradientUnits="userSpaceOnUse" x1="0" y1="79.641" x2="0" y2="99.589">
-      <stop offset="0" stop-color="#2a2e35" />
-      <stop offset="1" stop-color="#cfd3d9" />
+      <stop offset="0" stop-color="#2a2e35" id="stop23" />
+      <stop offset="1" stop-color="#cfd3d9" id="stop24" />
     </linearGradient>
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#2a2e35" />
-    <rect style="fill:#1A1E25;stroke:none" id="rect138" width="10.048" height="18.093" x="37.042" y="102.892" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.5;fill:url(#cell-g3);stroke:none" id="rect129" width="10.048" height="19.948" x="3.732" y="57.923" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect126" width="10.048" height="19.948" x="37.019" y="57.923" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect130" width="10.048" height="19.948" x="37.019" y="36.371" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect125" width="10.048" height="19.948" x="37.019" y="79.641" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect124" width="10.048" height="19.948" x="25.924" y="79.641" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect123" width="10.048" height="19.948" x="14.828" y="79.641" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect122" width="10.048" height="19.948" x="3.732" y="79.641" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect127" width="10.048" height="19.948" x="25.924" y="57.923" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect131" width="10.048" height="19.948" x="25.924" y="36.371" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect128" width="10.048" height="19.948" x="14.828" y="57.923" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect132" width="10.048" height="19.948" x="14.828" y="36.371" rx="0.809" ry="1.552" />
+    <rect style="display:none;fill:#1A1E25;stroke:none" id="rect138" width="10.048" height="18.093" x="37.042" y="102.892" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.5;fill:url(#cell-g3);stroke:none" id="rect129" width="10.048" height="19.948" x="3.732" y="57.923" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect126" width="10.048" height="19.948" x="37.019" y="57.923" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect130" width="10.048" height="19.948" x="37.019" y="36.371" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect125" width="10.048" height="19.948" x="37.019" y="79.641" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect124" width="10.048" height="19.948" x="25.924" y="79.641" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect123" width="10.048" height="19.948" x="14.828" y="79.641" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g4);stroke:none" id="rect122" width="10.048" height="19.948" x="3.732" y="79.641" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect127" width="10.048" height="19.948" x="25.924" y="57.923" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect131" width="10.048" height="19.948" x="25.924" y="36.371" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect128" width="10.048" height="19.948" x="14.828" y="57.923" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect132" width="10.048" height="19.948" x="14.828" y="36.371" rx="0.809" ry="1.552" />
     <!-- just under the top screws -->
     <text id="title" x="25.4" y="9" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" fill="#e6e1cf">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T · GAIN</text>
     <!-- Screen area, vertically centered between the title and the angle controls area;
@@ -58,13 +58,13 @@
     <!-- Ambisonic jack contour (jack radius 4 mm, ring inner edge under the jack: no gap). -->
     <!-- between the bottom screws -->
     <text id="brand" x="25.4" y="125.958" font-family="'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif" font-size="4" font-weight="700" text-anchor="middle" fill="#bfbdb6">\nu.na.tak\</text>
-    <g fill-rule="evenodd" stroke-width="2.2" stroke-linejoin="round" id="g4-59" transform="matrix(0.03,0,0,0.03,18.44835,44.5379)">
+    <g fill-rule="evenodd" stroke-width="2.2" stroke-linejoin="round" id="g4-59" transform="matrix(0.03,0,0,0.03,18.44835,44.5379)" style="display:inline">
       <path d="M 38.02,79.63 31.6,79.42 28.18,78.35 24.97,76.42 22.51,73.75 21.22,71.4 20.37,67.97 v -2.78 l 0.85,-3.64 1.5,-2.99 3.75,-4.39 4.92,-3.42 6.63,-3 h 1.28 l 2.14,0.86 3.21,2.78 1.61,0.54 -3,3.63 -2.78,7.28 -0.43,8.98 1.71,7.06 z" id="path1-83" style="fill:#16181d;stroke:#4a5059" />
       <path d="m 41.44,48.61 -3.21,-0.86 -2.99,-1.92 -4.92,-3.64 -2.89,-2.89 -3,-4.06 -2.14,-4.07 -1.71,-5.99 v -7.27 l 0.86,-3.21 1.92,-3.85 4.39,-4.39 5.56,-2.35 h 7.06 l 6.85,2.78 3.42,2.57 2.89,3.1 4.71,7.91 -0.54,0.75 -5.56,2.36 -3.85,2.78 -3.75,3.96 -2.35,3.63 -2.14,6.42 v 4.5 z" id="path2-0" style="fill:#ffffff;stroke:#ffffff" />
       <path d="M 65.19,95.89 H 60.7 l -3,-0.64 -6.42,-3.21 -5.02,-4.81 -4.71,-7.92 -1.5,-7.49 0.43,-8.98 2.78,-7.28 2.89,-3.53 3.21,0.64 h 6.84 l 5.35,-0.64 5.57,3.64 5.24,4.81 2.99,4.07 2.14,4.06 1.93,7.71 -0.22,5.56 -1.28,4.28 -2.14,3.64 -2.89,2.88 -3.63,2.14 z" id="path3-90" style="fill:#ffffff;stroke:#ffffff" />
       <path d="m 56.2,52.67 h -6.84 l -3,-0.64 -2.78,-1.28 -1.82,-1.82 -1.71,-4.06 v -4.5 l 2.14,-6.42 2.35,-3.63 3.75,-3.96 3.85,-2.78 6.2,-3 8.56,-0.43 5.99,1.93 4.39,3.96 1.92,4.49 v 5.35 l -2.13,5.35 -3.75,4.38 -4.49,3.21 -7.06,3.21 z" id="path4-7" style="fill:#16181d;stroke:#4a5059" />
     </g>
-    <rect style="opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect133" width="10.048" height="19.948" x="3.732" y="36.371" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect133" width="10.048" height="19.948" x="3.732" y="36.371" rx="0.809" ry="1.552" />
     <g fill-rule="evenodd" stroke-width="2.2" stroke-linejoin="round" id="g4-9" transform="matrix(0.03,0,0,0.03,40.63998,44.54135)">
       <path d="m 78.06,85.77 -5.52,-0.24 -4.6,-1.37 -3.22,-1.61 -4.83,-3.46 -4.02,-4.02 -2.77,-3.91 -1.15,-0.69 0.93,-11.73 -0.47,-3.68 -1.26,-4.03 0.92,-0.69 h 4.83 l 8.74,-1.83 0.92,0.91 5.29,1.85 5.75,3.21 2.99,2.3 4.25,4.49 2.31,3.68 1.83,4.6 0.24,6.21 -0.47,1.84 -1.84,3.45 -1.95,1.95 -3.22,1.84 z" id="path1-67" style="fill:#16181d;stroke:#4a5059" />
       <path d="m 54.14,50.58 -2.19,-0.35 0.93,-2.76 -0.69,-6.9 -2.07,-5.98 -2.31,-4.14 v -1.38 l 5.07,-11.04 2.99,-4.14 4.25,-4.26 6.67,-4.14 4.83,-1.38 4.37,-0.23 3.45,0.69 3.45,1.61 4.02,4.03 2.31,6.21 -0.24,7.13 -1.6,5.06 -2.07,3.91 -6.33,7.47 -7.36,5.29 -5.06,2.31 -0.92,0.92 z" id="path2-89" style="fill:#ffffff;stroke:#ffffff" />
@@ -140,10 +140,10 @@
       <path d="m 54.64,61 h -9.48 l -6.26,-0.61 -0.6,-0.6 -5.45,-1.62 -4.03,-2.42 -2.53,-3.13 -0.4,-1.21 0.4,-4.23 1.92,-2.53 2.62,-2.01 8.07,-3.23 6.46,7.46 3.03,1.82 4.03,-0.2 4.54,-4.14 3.93,-4.94 7.67,3.02 3.73,2.93 1.62,3.03 v 3.02 l -1.01,2.22 -1.92,2.12 -4.03,2.42 -5.45,1.62 -0.61,0.6 z" id="path2-6" style="fill:#16181d;stroke:#4a5059" />
       <path d="m 51.41,48.69 -4.03,-0.2 -4.54,-4.14 -3.84,-4.84 -3.02,-7.26 -1.21,-5.86 0.4,-8.47 2.62,-6.66 4.54,-4.94 3.03,-1.61 3.43,-0.81 3.63,0.2 3.03,1.01 2.82,1.82 2.32,2.32 3.03,5.24 1.41,5.85 v 6.05 l -0.6,3.64 -3.64,9.48 -6.35,7.36 z" id="path3-1" style="fill:#ffffff;stroke:#ffffff" />
     </g>
-    <rect style="opacity:0.8;fill:url(#cell-g1);stroke:none" id="rect134" width="10.048" height="19.948" x="37.019" y="14.612" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.8;fill:url(#cell-g1);stroke:none" id="rect135" width="10.048" height="19.948" x="25.924" y="14.612" rx="0.809" ry="1.552" />
-    <rect style="opacity:0.8;fill:url(#cell-g1);stroke:none" id="rect136" width="10.048" height="19.948" x="14.828" y="14.612" rx="0.809" ry="1.552" />
-    <rect style="fill:url(#cell-g1);stroke:none" id="rect137" width="10.048" height="19.948" x="3.732" y="14.612" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.8;fill:url(#cell-g1);stroke:none" id="rect134" width="10.048" height="19.948" x="37.019" y="14.612" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.8;fill:url(#cell-g1);stroke:none" id="rect135" width="10.048" height="19.948" x="25.924" y="14.612" rx="0.809" ry="1.552" />
+    <rect style="display:none;opacity:0.8;fill:url(#cell-g1);stroke:none" id="rect136" width="10.048" height="19.948" x="14.828" y="14.612" rx="0.809" ry="1.552" />
+    <rect style="display:none;fill:url(#cell-g1);stroke:none" id="rect137" width="10.048" height="19.948" x="3.732" y="14.612" rx="0.809" ry="1.552" />
     <path d="m 20.712,76.773 a 4.19,4.19 0 1 1 4.268,0" id="path36" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" transform="matrix(0.91074573,0,0,0.91074573,-12.0504,17.8556)" />
     <path d="m 20.712,76.773 a 4.19,4.19 0 1 1 4.268,0" id="path51" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" transform="matrix(0.91074573,0,0,0.91074573,-0.9547,17.8556)" />
     <path d="m 20.712,76.773 a 4.19,4.19 0 1 1 4.268,0" id="path53" style="fill:none;stroke:#61676f;stroke-width:0.3;stroke-linecap:round" transform="matrix(0.91074573,0,0,0.91074573,21.2366,17.8556)" />
@@ -179,6 +179,10 @@
       <path d="m 67.22,89.7 -6.43,-0.25 -4.62,-1.03 -4.63,-1.8 -5.65,-3.6 -4.76,-4.75 -4.36,-6.68 0.25,-0.52 -1.28,-2.82 -1.29,-6.43 v -5.65 l 1.03,-5.66 3.08,-7.19 3.09,-4.37 3.47,-3.47 5.65,-3.85 4.88,-2.06 7.2,-1.54 5.65,0.25 6.17,1.29 4.88,2.06 5.66,3.85 3.21,3.21 3.34,4.63 3.08,7.19 1.03,5.66 v 5.65 l -1.28,6.43 -2.32,5.39 -3.08,4.63 -4.75,4.75 -5.66,3.6 -6.42,2.31 z" id="path2-1" style="fill:#16181d;stroke:#4a5059" />
     </g>
     <path d="m 8.9522,25.3004 h -0.205 l -0.2243,-0.0429 -0.2001,-0.0809 -0.2003,-0.1335 -0.1503,-0.1503 -0.1335,-0.2003 -0.0812,-0.2003 -0.0429,-0.224 v -0.205 l 0.0429,-0.2243 0.0812,-0.2001 0.1335,-0.2003 0.1503,-0.1503 0.2003,-0.1335 0.2001,-0.0812 0.2243,-0.0429 h 0.205 l 0.224,0.0429 0.2003,0.0812 0.2003,0.1335 0.1503,0.1503 0.1335,0.2003 0.0809,0.2001 0.0429,0.2243 v 0.205 l -0.0429,0.224 -0.0809,0.2003 -0.1335,0.2003 -0.1503,0.1503 -0.2003,0.1335 -0.2003,0.0809 z" id="path1-2" style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.0543;stroke-linejoin:round" />
+    <text x="16.367" y="25.208" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text9">1</text>
+    <text x="5.381" y="47.08" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text10">2</text>
+    <text x="16.274" y="68.617" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text11">3</text>
+    <text x="5.359" y="25.19" style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6" id="text24"><tspan sodipodi:role="line" id="tspan24" x="5.459" y="25.19">0</tspan></text>
   </g>
   <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
     <circle id="ambi-output" inkscape:label="ambi-output" cx="42.043" cy="114" r="4.013" fill="#0000ff" />

@@ -12,6 +12,11 @@ It is exactly what does VCV Rack's
 that is specific to ambisonic signals. ACN ordered Ambisonic channels are
 arranged on the panel as a grid, from top-left to bottom-right.
 
+The Ambisonic order each channel belongs to is shown by a small number, 0 to
+3, beside the first channel of that order (2026-12-05). The channel cells that
+used to carry it, their opacity encoding the order, are gone: the grid reads
+more cleanly without them.
+
 ## Specifications
 
 - Width: 6 HP
@@ -33,6 +38,7 @@ The channels the input does not carry are left at 0 V, as VCV Rack's Split does.
 Routing keeps no state, so with nothing plugged into the AMB input the outputs
 and the lights are zeroed once and the per-sample work stops.
 
-The LEDs sit in the top-left corner of each cell, in the gap between the left
-edge of the cell and its spherical harmonic drawing. Their glow is shortened as
-in the Gain module, the cells being tight. 
+The LEDs sit in the top-left corner of each channel of the grid, in the gap
+before its spherical harmonic drawing. Their glow is shortened as in the Gain
+module, the spacing being tight. (They were placed against the channel cells,
+which have since gone -- see the note above.) 

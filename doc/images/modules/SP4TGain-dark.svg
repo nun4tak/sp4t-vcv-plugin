@@ -200,11 +200,11 @@
       <stop
          offset="0"
          stop-color="#2a2e35"
-         id="panel_stop1" />
+         id="panel_stop7" />
       <stop
          offset="1"
          stop-color="#cfd3d9"
-         id="panel_stop2" />
+         id="panel_stop18" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g2"
@@ -216,11 +216,11 @@
       <stop
          offset="0"
          stop-color="#2a2e35"
-         id="panel_stop3" />
+         id="panel_stop19" />
       <stop
          offset="1"
          stop-color="#cfd3d9"
-         id="panel_stop4" />
+         id="panel_stop20" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g3"
@@ -232,11 +232,11 @@
       <stop
          offset="0"
          stop-color="#2a2e35"
-         id="panel_stop5" />
+         id="panel_stop21" />
       <stop
          offset="1"
          stop-color="#cfd3d9"
-         id="panel_stop6" />
+         id="panel_stop22" />
     </linearGradient>
     <linearGradient
        id="panel_cell-g4"
@@ -248,11 +248,11 @@
       <stop
          offset="0"
          stop-color="#2a2e35"
-         id="panel_stop7" />
+         id="panel_stop23" />
       <stop
          offset="1"
          stop-color="#cfd3d9"
-         id="panel_stop8" />
+         id="panel_stop24" />
     </linearGradient>
   </defs>
   <g
@@ -265,7 +265,7 @@
        height="128.5"
        fill="#2a2e35" />
     <rect
-       style="fill:#1A1E25;stroke:none"
+       style="display:none;fill:#1A1E25;stroke:none"
        id="panel_rect138"
        width="10.048"
        height="18.093"
@@ -274,7 +274,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect129"
        width="10.048"
        height="19.948"
@@ -283,7 +283,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect126"
        width="10.048"
        height="19.948"
@@ -292,7 +292,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect130"
        width="10.048"
        height="19.948"
@@ -301,7 +301,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect125"
        width="10.048"
        height="19.948"
@@ -310,7 +310,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect124"
        width="10.048"
        height="19.948"
@@ -319,7 +319,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect123"
        width="10.048"
        height="19.948"
@@ -328,7 +328,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g4);stroke:none"
        id="panel_rect122"
        width="10.048"
        height="19.948"
@@ -337,7 +337,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect127"
        width="10.048"
        height="19.948"
@@ -346,7 +346,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect131"
        width="10.048"
        height="19.948"
@@ -355,7 +355,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.25;fill:url(#panel_cell-g3);stroke:none"
+       style="display:none;opacity:0.25;fill:url(#panel_cell-g3);stroke:none"
        id="panel_rect128"
        width="10.048"
        height="19.948"
@@ -364,7 +364,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect132"
        width="10.048"
        height="19.948"
@@ -416,7 +416,8 @@
        stroke-width="2.2"
        stroke-linejoin="round"
        id="panel_g4-59"
-       transform="matrix(0.03,0,0,0.03,18.44835,44.5379)">
+       transform="matrix(0.03,0,0,0.03,18.44835,44.5379)"
+       style="display:inline">
       <path
          d="M 38.02,79.63 31.6,79.42 28.18,78.35 24.97,76.42 22.51,73.75 21.22,71.4 20.37,67.97 v -2.78 l 0.85,-3.64 1.5,-2.99 3.75,-4.39 4.92,-3.42 6.63,-3 h 1.28 l 2.14,0.86 3.21,2.78 1.61,0.54 -3,3.63 -2.78,7.28 -0.43,8.98 1.71,7.06 z"
          id="panel_path1-83"
@@ -435,7 +436,7 @@
          style="fill:#16181d;stroke:#4a5059" />
     </g>
     <rect
-       style="opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
+       style="display:none;opacity:0.5;fill:url(#panel_cell-g2);stroke:none"
        id="panel_rect133"
        width="10.048"
        height="19.948"
@@ -735,7 +736,7 @@
          style="fill:#ffffff;stroke:#ffffff" />
     </g>
     <rect
-       style="opacity:0.8;fill:url(#panel_cell-g1);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#panel_cell-g1);stroke:none"
        id="panel_rect134"
        width="10.048"
        height="19.948"
@@ -744,7 +745,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.8;fill:url(#panel_cell-g1);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#panel_cell-g1);stroke:none"
        id="panel_rect135"
        width="10.048"
        height="19.948"
@@ -753,7 +754,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="opacity:0.8;fill:url(#panel_cell-g1);stroke:none"
+       style="display:none;opacity:0.8;fill:url(#panel_cell-g1);stroke:none"
        id="panel_rect136"
        width="10.048"
        height="19.948"
@@ -762,7 +763,7 @@
        rx="0.809"
        ry="1.552" />
     <rect
-       style="fill:url(#panel_cell-g1);stroke:none"
+       style="display:none;fill:url(#panel_cell-g1);stroke:none"
        id="panel_rect137"
        width="10.048"
        height="19.948"
@@ -922,6 +923,26 @@
        d="m 8.9522,25.3004 h -0.205 l -0.2243,-0.0429 -0.2001,-0.0809 -0.2003,-0.1335 -0.1503,-0.1503 -0.1335,-0.2003 -0.0812,-0.2003 -0.0429,-0.224 v -0.205 l 0.0429,-0.2243 0.0812,-0.2001 0.1335,-0.2003 0.1503,-0.1503 0.2003,-0.1335 0.2001,-0.0812 0.2243,-0.0429 h 0.205 l 0.224,0.0429 0.2003,0.0812 0.2003,0.1335 0.1503,0.1503 0.1335,0.2003 0.0809,0.2001 0.0429,0.2243 v 0.205 l -0.0429,0.224 -0.0809,0.2003 -0.1335,0.2003 -0.1503,0.1503 -0.2003,0.1335 -0.2003,0.0809 z"
        id="panel_path1-2"
        style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.0543;stroke-linejoin:round" />
+    <path
+       d="m 16.28,23.1867 q 0.0203,-0.0087 0.0435,-0.0087 h 0.2784 q 0.0145,0 0.0232,0.0116 0.0116,0.0087 0.0116,0.0232 v 1.9604 q 0,0.0145 -0.0116,0.0261 -0.0087,0.0087 -0.0232,0.0087 h -0.2668 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -1.6356 q 0,-0.0058 -0.0058,-0.0116 -0.0029,-0.0058 -0.0087,-0.0029 l -0.2378,0.0464 h -0.0087 q -0.0319,0 -0.0319,-0.0319 l -0.0087,-0.1943 q 0,-0.029 0.0232,-0.0406 z"
+       id="panel_text9"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"
+       aria-label="1" />
+    <path
+       d="m 5.2577511,46.772602 q -0.0058,0.0058 -0.0029,0.0116 0.0029,0.0058 0.0116,0.0058 h 0.6351001 q 0.0145,0 0.0232,0.0116 0.0116,0.0087 0.0116,0.0232 v 0.2204 q 0,0.0145 -0.0116,0.0261 -0.0087,0.0087 -0.0232,0.0087 H 4.8894511 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -0.232 q 0,-0.0261 0.0145,-0.0435 l 0.1131,-0.1537 q 0.1131,-0.1508 0.2204,-0.3074 0.1102,-0.1566 0.1856,-0.2813 0.1682001,-0.2784 0.1682001,-0.4611 0,-0.116 -0.0522,-0.1827 -0.0493,-0.0667 -0.1334001,-0.0667 -0.0841,0 -0.1334,0.0667 -0.0493,0.0638 -0.0464,0.1711 v 0.1131 q 0,0.0145 -0.0116,0.0261 -0.0087,0.0087 -0.0232,0.0087 h -0.2726 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -0.1247 q 0.0116,-0.232 0.1566,-0.3741 0.1479,-0.1421 0.3799,-0.1421 0.2291001,0 0.3683001,0.1508 0.1421,0.1479 0.1421,0.3915 0,0.145 -0.0493,0.2871 -0.0493,0.1421 -0.1566,0.3045 -0.0725,0.116 -0.174,0.2552 -0.0986,0.1392 -0.1305001,0.1827 -0.087,0.116 -0.1276,0.174 z"
+       id="panel_text10"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"
+       aria-label="2" />
+    <path
+       d="m 16.752499,67.726697 q 0.0261,0.116 0.0261,0.2581 0,0.1421 -0.0203,0.2436 -0.0348,0.1972 -0.1595,0.3045 -0.1218,0.1073 -0.3335,0.1073 -0.2204,0 -0.3596,-0.116 -0.1392,-0.1189 -0.1566,-0.3219 -0.0058,-0.0638 -0.0116,-0.1856 0,-0.0348 0.0348,-0.0348 h 0.2668 q 0.0348,0 0.0348,0.0348 0.0058,0.0986 0.0116,0.1479 0.0145,0.0899 0.0609,0.1392 0.0464,0.0464 0.1189,0.0464 0.0696,0 0.116,-0.0435 0.0464,-0.0464 0.0609,-0.1305 0.0145,-0.087 0.0145,-0.2262 0,-0.1479 -0.0203,-0.2465 -0.0174,-0.0754 -0.0609,-0.116 -0.0435,-0.0406 -0.1102,-0.0406 -0.0435,0 -0.0783,0.0261 -0.0174,0.0116 -0.0261,0.0116 -0.0058,0 -0.0232,-0.0116 l -0.1363,-0.1392 q -0.0116,-0.0116 -0.0116,-0.0261 0,-0.0116 0.0087,-0.0232 l 0.3625,-0.493 q 0.0058,-0.0058 0,-0.0116 -0.0029,-0.0058 -0.0116,-0.0058 h -0.551 q -0.0145,0 -0.0261,-0.0087 -0.0087,-0.0116 -0.0087,-0.0261 v -0.2175 q 0,-0.0145 0.0087,-0.0232 0.0116,-0.0116 0.0261,-0.0116 h 0.9396 q 0.0145,0 0.0232,0.0116 0.0116,0.0087 0.0116,0.0232 v 0.2291 q 0,0.0203 -0.0145,0.0435 l -0.3306,0.4524 q -0.0116,0.0174 0.0058,0.0203 0.1189,0.0145 0.203,0.1131 0.087,0.0986 0.116,0.2465 z"
+       id="panel_text11"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"
+       aria-label="3" />
+    <path
+       d="m 5.3560991,25.221901 q -0.2436,0 -0.3915,-0.1537 -0.1479,-0.1566 -0.1479,-0.4089 V 23.6907 q 0,-0.2523 0.1479,-0.406 0.1479,-0.1566 0.3915,-0.1566 0.2465,0 0.3944,0.1566 0.1508,0.1537 0.1508,0.406 v 0.968601 q 0,0.2523 -0.1508,0.4089 -0.1479,0.1537 -0.3944,0.1537 z m 0,-0.2929 q 0.0957,0 0.1508,-0.0667 0.058,-0.0696 0.058,-0.1827 V 23.6704 q 0,-0.1131 -0.058,-0.1798 -0.0551,-0.0696 -0.1508,-0.0696 -0.0928,0 -0.1479,0.0696 -0.0551,0.0667 -0.0551,0.1798 v 1.009201 q 0,0.1131 0.0551,0.1827 0.0551,0.0667 0.1479,0.0667 z"
+       id="panel_text24"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"
+       aria-label="0" />
   </g>
 </g>
 <use href="#c0" x="38.0298" y="109.9868" width="8.0264" height="8.0264" />
