@@ -629,11 +629,11 @@
          to bottom so the edge reads as rounded, and the face. The band is wider than
          the 1 px stroke it replaces, which left it too thin to see. -->
     <linearGradient id="c3_rim-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.4" x2="0" y2="19.6">
-      <stop offset="0" stop-color="#B2B9C6"/>
-      <stop offset="1" stop-color="#141A26"/>
+      <stop offset="0" stop-color="#808794"/>
+      <stop offset="1" stop-color="#383F4C"/>
     </linearGradient>
   </defs>
-  <circle id="c3_outline" cx="10" cy="10" r="10.0" fill="#737A83"/>
+  <circle id="c3_outline" cx="10" cy="10" r="10.0" fill="#23272E"/>
   <circle id="c3_rim" cx="10" cy="10" r="9.6" fill="url(#c3_rim-shade)"/>
   <circle id="c3_body" cx="10" cy="10" r="8.632" fill="#23272E"/>
 </symbol>

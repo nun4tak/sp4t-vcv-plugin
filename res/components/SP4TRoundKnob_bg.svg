@@ -7,11 +7,11 @@
          to bottom so the edge reads as rounded, and the face. The band is wider than
          the 1 px stroke it replaces, which left it too thin to see. -->
     <linearGradient id="rim-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.4539" x2="0" y2="27.8939">
-      <stop offset="0" stop-color="#B2B9C6"/>
-      <stop offset="1" stop-color="#141A26"/>
+      <stop offset="0" stop-color="#808794"/>
+      <stop offset="1" stop-color="#383F4C"/>
     </linearGradient>
   </defs>
-  <circle id="outline" cx="14.17379" cy="14.17387" r="14.17" fill="#737A83"/>
+  <circle id="outline" cx="14.17379" cy="14.17387" r="14.17" fill="#23272E"/>
   <circle id="rim" cx="14.17379" cy="14.17387" r="13.72" fill="url(#rim-shade)"/>
   <circle id="body" cx="14.17379" cy="14.17387" r="12.631" fill="#23272E"/>
 </svg>
