@@ -25,7 +25,7 @@
       <stop offset="1" stop-color="#cfd3d9" id="stop8" />
     </linearGradient>
   </defs>
-  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="1.4870087" inkscape:cx="94.821232" inkscape:cy="185.94376" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel">
+  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="1.4870087" inkscape:cx="75.991485" inkscape:cy="267.98767" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel">
     <inkscape:grid id="grid59" units="mm" originx="0" originy="0" spacingx="0.26458333" spacingy="0.26458334" empcolor="#0099e5" empopacity="0.30196078" color="#0099e5" opacity="0.14901961" empspacing="5" enabled="true" visible="false" />
   </sodipodi:namedview>
   <defs id="component-defs">
@@ -37,7 +37,7 @@
   </defs>
   <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
     <rect id="background" x="0" y="0" width="50.8" height="128.5" fill="#2a2e35" />
-    <rect style="display:none;fill:#1A1E25;stroke:none" id="rect138" width="10.048" height="18.093" x="37.042" y="102.892" rx="0.809" ry="1.552" />
+    <rect style="display:inline;fill:#1A1E25;stroke:none" id="rect138" width="10.048" height="18.093" x="37.042" y="102.892" rx="0.809" ry="1.552" />
     <rect style="display:none;opacity:0.5;fill:url(#cell-g3);stroke:none" id="rect129" width="10.048" height="19.948" x="3.732" y="57.923" rx="0.809" ry="1.552" />
     <rect style="display:none;opacity:0.25;fill:url(#cell-g3);stroke:none" id="rect126" width="10.048" height="19.948" x="37.019" y="57.923" rx="0.809" ry="1.552" />
     <rect style="display:none;opacity:0.5;fill:url(#cell-g2);stroke:none" id="rect130" width="10.048" height="19.948" x="37.019" y="36.371" rx="0.809" ry="1.552" />

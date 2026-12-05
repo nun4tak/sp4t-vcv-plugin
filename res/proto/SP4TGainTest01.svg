@@ -472,7 +472,7 @@
        height="128.5"
        fill="#d8dbdf" />
     <rect
-       style="display:none;fill:#bbbfc3;stroke:none"
+       style="display:inline;fill:#bbbfc3;stroke:none"
        id="rect138"
        width="10.048"
        height="18.093"
