@@ -1123,14 +1123,10 @@
        style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
        id="text11">3</text>
     <text
-       x="5.4840055"
+       x="5.5840054"
        y="25.121836"
-       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
-       id="text24"><tspan
-         sodipodi:role="line"
-         id="tspan24"
-         x="5.5840054"
-         y="25.121836">0</tspan></text>
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="text24">0</text>
   </g>
   <g
      id="components"

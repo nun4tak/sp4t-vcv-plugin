@@ -25,7 +25,7 @@
       <stop offset="1" stop-color="#484c51" id="stop8" />
     </linearGradient>
   </defs>
-  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="0.85587707" inkscape:cx="89.966191" inkscape:cy="241.27297" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel">
+  <sodipodi:namedview id="namedview49" inkscape:document-units="mm" showgrid="true" showguides="true" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="1.4870087" inkscape:cx="94.821232" inkscape:cy="185.94376" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel">
     <inkscape:grid id="grid59" units="mm" originx="0" originy="0" spacingx="0.26458333" spacingy="0.26458334" empcolor="#0099e5" empopacity="0.30196078" color="#0099e5" opacity="0.14901961" empspacing="5" enabled="true" visible="false" />
   </sodipodi:namedview>
   <defs id="component-defs">
@@ -169,6 +169,10 @@
     <path d="m 8.9522,25.3004 h -0.205 l -0.2243,-0.0429 -0.2001,-0.0809 -0.2003,-0.1335 -0.1503,-0.1503 -0.1335,-0.2003 -0.0812,-0.2003 -0.0429,-0.224 v -0.205 l 0.0429,-0.2243 0.0812,-0.2001 0.1335,-0.2003 0.1503,-0.1503 0.2003,-0.1335 0.2001,-0.0812 0.2243,-0.0429 h 0.205 l 0.224,0.0429 0.2003,0.0812 0.2003,0.1335 0.1503,0.1503 0.1335,0.2003 0.0809,0.2001 0.0429,0.2243 v 0.205 l -0.0429,0.224 -0.0809,0.2003 -0.1335,0.2003 -0.1503,0.1503 -0.2003,0.1335 -0.2003,0.0809 z" id="path1-2" style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.0543;stroke-linejoin:round" />
     <text x="11.687" y="71.513" id="text118" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049" transform="translate(11.24,41.951)"><tspan sodipodi:role="line" id="tspan5">MOM</tspan></text>
     <text x="11.687" y="74.656" id="text119" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:start;fill:#3a4049" transform="translate(11.24,41.951)"><tspan sodipodi:role="line" id="tspan4">LATCH</tspan></text>
+    <text x="16.492" y="25.14" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text9">1</text>
+    <text x="5.506" y="47.012" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text10">2</text>
+    <text x="16.399" y="68.549" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text11">3</text>
+    <text x="5.584" y="25.122" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text24">0</text>
   </g>
   <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
     <circle id="ambi-output" inkscape:label="ambi-output" cx="42.043" cy="114" r="4.013" fill="#0000ff" />
