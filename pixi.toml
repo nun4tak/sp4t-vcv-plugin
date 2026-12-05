@@ -30,6 +30,12 @@ args = ["panel"]
 cmd = 'res/staging/export-panel.sh "{{ panel }}"'
 description = "Convert one panel's light and dark text to paths and drop its components layer (res/staging/<panel>[-dark].svg -> res/), requires Inkscape"
 
+[tasks.export-all-panels-vcv]
+args = [{ arg = "zoom", default = "2" }, { arg = "thumb_zoom", default = "0.5" }]
+cmd = 'doc/export-all-panels-vcv.sh "{{ zoom }}" "{{ thumb_zoom }}"'
+depends-on = ["build"]
+description = "Render a PNG of every module with VCV Rack into doc/images/modules_exported/, and a thumbnail of each into its thumbs/ (requires VCV Rack and a desktop session)"
+
 [dependencies]
 cmake = ">=4.3.4,<5"
 prek = ">=0.5.5,<0.6"

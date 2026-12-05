@@ -1,0 +1,43 @@
+# SP4T Ears Out
+
+```{image} ../images/modules/SP4TEarsOut.svg
+:alt: SP4T Ears Out
+:class: module-panel
+```
+
+*Decodes the sound field to headphones (binaural).*
+
+A binaural decoder, for listening to the whole field over headphones. It has no
+head tracking of its own, but you can use the [Rotate](rotate.md) module
+before it to turn the scene.
+
+Binaural decoding is usually aimed at monitoring with headphones: it is designed
+assuming complete acoustic isolation between the left and right channels; it
+also usually introduces phase shifts and/or applies distinct gain and
+colouration between the L/R channels for simulating 3D perception. For other
+kinds of monitoring or for further patching of the L/R outputs, it is
+recommended to use another stereo decoder such as [Stereo
+Out](stereo-out.md), [XY-MS Out](xy-ms-out.md) or [UHJ
+Out](uhj-out.md).
+
+Multiple decoding options are available via the module context menu. Note that
+some algorithms are included here for completeness, but may not yield good
+results or may have more latency.
+
+- **Decoding method**: least-squares (the default), least-squares +
+  diffuse-field EQ and spatial resampling keep the measured HRTF phase ;
+  time-alignment and magnitude least-squares refit the magnitude above about 2
+  kHz and do introduce extra latency.
+- **Max-rE weighting**: tapers the higher orders, for a steadier image at the
+  cost of a little sharpness.
+- **Diffuse-field covariance matching**: restores the high-frequency energy that
+  truncating the ambisonic order loses.
+- **Truncation EQ**: the same correction as a single gain curve, for the
+  least-squares decoder only. It is skipped while covariance matching is on.
+
+The last line of the context menu reports the latency of the decoder (for
+informational purposes).
+
+- **Width**: 4 HP
+- **In**: AMB — **Out**: L, R
+

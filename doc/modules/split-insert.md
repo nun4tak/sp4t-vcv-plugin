@@ -1,0 +1,26 @@
+# SP4T Split Insert
+
+```{image} ../images/modules/SP4TSplitInsert.svg
+:alt: SP4T Split Insert
+:class: module-panel
+```
+
+*Two effect inserts, one for the omni part of the field and one for the rest.*
+
+The input is split into two components: the omni-directional component
+(single-channel) goes through the top send and return, every directional channel
+through the bottom ones (polyphonic cables), and the two are merged back into
+the output. Patch an effect into either loop to process one without touching the
+other (e.g., reverb on the omni part only). A send with nothing patched into its
+return passes straight through.
+
+Each loop has a gain before and after the effect, and a delay compensation in
+samples: set it to the latency of the effect in that loop, and both the dry
+signal and the other loop are held back to match.
+
+- **Width**: 10 HP
+- **In**: AMB, two returns — **Out**: AMB, two sends
+- **Knobs** per loop: PRE gain (0–2x, with a CV input), POST gain (0–2x),
+  DELAY (0–4096 samples)
+- **Knob**: DRY/WET, with a CV input and an attenuverter
+

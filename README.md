@@ -147,6 +147,24 @@ Markdown under `doc/` and built with Sphinx:
 pixi run doc   # -> doc/_build/html
 ```
 
+The module pictures in the manual are rendered by Rack itself, so they need
+rebuilding after a panel changes (it needs Rack installed — set the `RACK`
+environment variable to its binary if the script cannot find it — and a desktop
+session, since Rack opens a window to render the modules):
+
+```sh
+# -> doc/images/modules_exported/ at 2x (760 px tall) and its thumbs/ at 0.5x
+pixi run export-all-panels-vcv
+pixi run export-all-panels-vcv 4 1      # ... at other zooms
+```
+
+`doc/make_screenshots.py` builds a second set, `doc/images/modules/`, by
+redrawing the panel and its components as one SVG:
+
+```sh
+python3 doc/make_screenshots.py   # -> doc/images/modules/
+```
+
 ## Licences
 
 This software is licensed under the **GNU GPL v3.0 only**. The license is
