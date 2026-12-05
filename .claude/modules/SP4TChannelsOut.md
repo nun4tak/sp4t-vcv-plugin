@@ -38,7 +38,7 @@ signal outside of VCV Rack and decode it with dedicated tools in a DAW.
   highest used channel (see below)
 - 16 LEDs, one per channel output jack
 - 4 LEDs showing the current page of the channel table
-- 4 buttons:
+- 4 buttons (`SP4TActionButton`, the variant with no lit state):
   - previous / next layout preset
   - previous / next page of the channel table
 - 1 screen: 3D view of the speaker positions
@@ -61,7 +61,9 @@ signal outside of VCV Rack and decode it with dedicated tools in a DAW.
       the input order)
   - LFE feed: silent (default), or the omni (W) channel low-passed at 120 Hz
   - 3D view mode (same options as the Source4 In and Stereo In modules)
-  - source label scale (slider, as in Stereo In)
+  - source label size (choice of 60, 80, 100 or 120%, as in Stereo In)
+  - show current page only: off by default; on, the 3D view and its note are
+    about the four channels of the table page on show rather than all sixteen
 - Right-click menu of a table row: clear channel (back to unused)
 
 ## Panel design

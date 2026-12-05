@@ -43,7 +43,7 @@ CV. The attenuated CV is added to the value of the corresponding angle knob.
 - 1 Ambisonic jack output (polyphonic) 
 - Right-click menu options:
   - 3D view mode (see panel design below)
-  - source label scale (slider, as in Stereo In)
+  - source label size (choice of 60, 80, 100 or 120%)
 
 ## Panel design
 
@@ -142,11 +142,12 @@ widget sets its view mode, its label scale and its sources (directions, letters
 and colors) in `step()`.
 
 The label scale is a `float` the module holds and saves, 1 being the size the
-screen is designed at, with the range of `sp4t::LABEL_SCALE_MIN` to
-`sp4t::LABEL_SCALE_MAX` (0.2 to 1.2). The menu item is
-`sp4t::createLabelScaleSlider()`, a `ui::Slider` over a `Quantity` reading and
-writing that float and showing it as a percentage; every module using the
-display offers it right after the view mode. It scales the glyph, the disc under
-it and their spacing, and nothing else: the views reserve their room for a
-label of the designed size whatever the scale, so dragging the slider does not
-move the plots or the spacing of the sources stacked on the z axis.
+screen is designed at. The menu item is `sp4t::createLabelScaleMenuItem()`, a
+submenu of the four sizes offered (60, 80, 100 and 120%) with a check mark on
+the one in use; every module using the display offers it right after the view
+mode. A scale read from a patch goes through `sp4t::snapLabelScale()`, which
+rounds it to the nearest of the four -- it was a slider over any value from
+0.2 to 1.2 before. It scales the glyph, the disc under it and their spacing,
+and nothing else: the views reserve their room for a label of the designed size
+whatever the scale, so changing it does not move the plots or the spacing of
+the sources stacked on the z axis.

@@ -52,7 +52,7 @@ LAYOUT, as on Channels Out and Channels In, and the sets it offers presets.
   highest used beam (see below)
 - 16 LEDs, one per beam output jack
 - 4 LEDs showing the current page of the beam table
-- 4 buttons:
+- 4 buttons (`SP4TActionButton`, the variant with no lit state):
   - previous / next layout
   - previous / next page of the beam table
 - 1 screen: 3D view of the beam directions, with an inset showing the beam
@@ -72,7 +72,8 @@ LAYOUT, as on Channels Out and Channels In, and the sets it offers presets.
   - beam pattern (same as the PATTERN display menu)
   - 3D view mode (same options as the Channels Out, Source4 In and Stereo In
     modules)
-  - source label scale (slider, as in Stereo In)
+  - source label size (choice of 60, 80, 100 or 120%, as in Stereo In)
+  - show current page only (off by default, as in Channels Out)
 - Right-click menu of a table row: clear beam (back to unused)
 
 ### Presets

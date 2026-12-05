@@ -137,7 +137,7 @@ on field B, e.g. to duck the music by the direction of the voice.
     right" (see AZ and ELEV)
   - beam order and beam pattern, as on BEAMS OUT
   - 3D view mode, as on BEAMS OUT
-  - source label scale (slider, as in Stereo In)
+  - source label size (choice of 60, 80, 100 or 120%, as in Stereo In)
 
 Directions follow the conventions of the plugin: x to the front, y to the
 left, z to the top; azimuth anticlockwise from the front (positive to the

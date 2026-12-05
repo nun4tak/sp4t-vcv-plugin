@@ -48,7 +48,7 @@ PANEL_COLOUR = {False: "#d8dbdf", True: "#2a2e35"}
 BY_RADIUS = {
     0.567: "led",
     2.278: "switch",
-    2.646: ("SP4TButton_0",),
+    2.646: "button",
     3.084: ("SP4TRoundSmallKnob_bg", "SP4TRoundSmallKnob"),
     4.013: "jack",
     5.054: ("SP4TRoundLargeKnob_bg", "SP4TRoundLargeKnob"),
@@ -205,6 +205,10 @@ def draw(module, dark):
             continue
         if kind == "jack":
             kind = ("SP4TAmbiPort",) if "ambi" in name else ("PJ301M",)
+        elif kind == "button":
+            # The prev/next buttons are the ones with no "on" state to show.
+            action = name.startswith(("prev-", "next-"))
+            kind = (f"SP4T{'Action' if action else ''}Button_0",)
         elif kind == "switch":
             # The order switch is the only three-position one.
             kind = ("SP4TSwitchThree_0",) if name == "order-param" else ("SP4TSwitchTwo_0",)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SP4TActionButton_0-dark with the cap a shade darker still, as on light
+     panels. Pressed position. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="5.292mm" height="5.292mm" viewBox="0 0 20 20">
+  <defs>
+    <!-- The bevel: a band shaded from a lit top to black at the bottom, so the
+         edge of the button reads as rounded. The near-black outline outside it
+         is what lets the top be that light without dissolving into a light
+         panel, as it does on the knobs; the gradient spans the band itself. -->
+    <linearGradient id="body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.866" x2="0" y2="19.134">
+      <stop offset="0" stop-color="#565D6A"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  <circle id="outline" cx="10" cy="10" r="9.6" fill="#0A0C10"/>
+  <circle id="body" cx="10" cy="10" r="9.134" fill="url(#body-shade)"/>
+  <circle id="cap" cx="10" cy="10" r="6.4" fill="#0A0C10"/>
+</svg>

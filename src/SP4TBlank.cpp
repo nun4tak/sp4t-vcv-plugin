@@ -141,22 +141,18 @@ struct SP4TBlankResizeHandle : OpaqueWidget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		// One arrow halfway up the grip, pointing out of the panel, where
-		// VCV's own blank panel has a pair of vertical grooves. It is the
-		// triangle the panels draw to show a normalled jack: 1.5 mm on a side,
-		// in the grey of the panel line art.
-		const float side = mm2px(1.5f);
-		float tip = right ? (box.size.x + side) / 2.f : (box.size.x - side) / 2.f;
-		float base = right ? tip - side : tip + side;
-		float y = box.size.y / 2.f;
+		// One faint groove down the middle of the grip, where VCV's own blank
+		// panel has a pair of them: a hairline in the grey the panels fill the
+		// rectangle behind a group of jacks with.
+		const float margin = 5.f;
+		float x = std::round(box.size.x / 2.f) + 0.5f;
 
 		nvgBeginPath(args.vg);
-		nvgMoveTo(args.vg, tip, y);
-		nvgLineTo(args.vg, base, y - side / 2.f);
-		nvgLineTo(args.vg, base, y + side / 2.f);
-		nvgClosePath(args.vg);
-		nvgFillColor(args.vg, settings::preferDarkPanels ? nvgRGB(0x61, 0x67, 0x6f) : nvgRGB(0x73, 0x7a, 0x83));
-		nvgFill(args.vg);
+		nvgMoveTo(args.vg, x, margin);
+		nvgLineTo(args.vg, x, box.size.y - margin);
+		nvgStrokeWidth(args.vg, 1.f);
+		nvgStrokeColor(args.vg, settings::preferDarkPanels ? nvgRGB(0x1a, 0x1e, 0x25) : nvgRGB(0xbb, 0xbf, 0xc3));
+		nvgStroke(args.vg);
 	}
 };
 

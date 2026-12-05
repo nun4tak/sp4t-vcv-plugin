@@ -38,7 +38,7 @@ An omni-directional source can also be added via the OMNI jack input.
   - select ambisonic order 1 (FOA), 2 (HOA-2) or 3 (HOA-3) for the output
 - Right-click menu options:
   - 3D view mode (see panel design below)
-  - source label scale (slider, as in Stereo In)
+  - source label size (choice of 60, 80, 100 or 120%, as in Stereo In)
   - Flip azimuth sign
 
 ## Panel design

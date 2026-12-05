@@ -3,15 +3,16 @@
      off frame is SP4TButton_0.svg, i.e., the released button. -->
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="5.292mm" height="5.292mm" viewBox="0 0 20 20">
   <defs>
-    <!-- The ring around the cap, shaded from top to bottom so the edge reads as
-         rounded: a lit top against a shadow that goes to black. The ring
-         averages a little lighter than the #15181D it used to be, which is
-         what gives the top enough room to read on a light panel. -->
-    <linearGradient id="body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.4" x2="0" y2="19.6">
-      <stop offset="0" stop-color="#3E434C"/>
-      <stop offset="1" stop-color="#000103"/>
+    <!-- The bevel: a band shaded from a lit top to black at the bottom, so the
+         edge of the button reads as rounded. The near-black outline outside it
+         is what lets the top be that light without dissolving into a light
+         panel, as it does on the knobs; the gradient spans the band itself. -->
+    <linearGradient id="body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.866" x2="0" y2="19.134">
+      <stop offset="0" stop-color="#565D6A"/>
+      <stop offset="1" stop-color="#000000"/>
     </linearGradient>
   </defs>
-  <circle id="body" cx="10" cy="10" r="9.6" fill="url(#body-shade)"/>
+  <circle id="outline" cx="10" cy="10" r="9.6" fill="#0A0C10"/>
+  <circle id="body" cx="10" cy="10" r="9.134" fill="url(#body-shade)"/>
   <circle id="cap" cx="10" cy="10" r="6.4" fill="#E6E1CF"/>
 </svg>

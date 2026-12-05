@@ -215,8 +215,7 @@ struct SP4TSource4In : Module {
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
 		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
 		if (labelScaleJ)
-			labelScale =
-				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
+			labelScale = sp4t::snapLabelScale((float) json_number_value(labelScaleJ));
 		json_t* flipAzimuthJ = json_object_get(rootJ, "flipAzimuth");
 		if (flipAzimuthJ)
 			flipAzimuth = json_boolean_value(flipAzimuthJ);
@@ -295,7 +294,7 @@ struct SP4TSource4InWidget : ModuleWidget {
 		menu->addChild(new MenuSeparator);
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
-		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
+		menu->addChild(sp4t::createLabelScaleMenuItem(&module->labelScale));
 		menu->addChild(createBoolPtrMenuItem("Flip azimuth sign", "", &module->flipAzimuth));
 	}
 };

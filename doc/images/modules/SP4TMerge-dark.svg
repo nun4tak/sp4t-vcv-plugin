@@ -135,10 +135,11 @@
 <symbol id="c2" viewBox="0 0 13.457 28.34766">
   <defs>
     <!-- The bezel around the slot, shaded from top to bottom so its edge reads
-         as rounded, as on the buttons: the same two ends, over the same #15181D. -->
-    <linearGradient id="c2_body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="28.34766">
-      <stop offset="0" stop-color="#3E434C"/>
-      <stop offset="1" stop-color="#000103"/>
+         as rounded, as on the buttons: the same two ends, inside the same
+         near-black outline, with the gradient spanning the band itself. -->
+    <linearGradient id="c2_body-shade" gradientUnits="userSpaceOnUse" x1="0" y1="0.36431" x2="0" y2="27.98335">
+      <stop offset="0" stop-color="#565D6A"/>
+      <stop offset="1" stop-color="#000000"/>
     </linearGradient>
     <!-- The handle, shaded the same way. It spans the handle itself rather
          than the switch, so it looks the same in every position. -->
@@ -147,7 +148,8 @@
       <stop offset="1" stop-color="#565D6A"/>
     </linearGradient>
   </defs>
-  <rect id="c2_body" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" fill="url(#c2_body-shade)"/>
+  <rect id="c2_outline" x="0" y="0" width="13.457" height="28.34766" rx="1.41797" fill="#0A0C10"/>
+  <rect id="c2_body" x="0.36431" y="0.36431" width="12.72838" height="27.61904" rx="1.05366" fill="url(#c2_body-shade)"/>
   <rect id="c2_slot" x="1.25778" y="1.21638" width="10.94143" height="25.86174" rx="0.6" fill="#0B0D11"/>
   <rect id="c2_handle" x="1.25778" y="18.23161" width="10.94143" height="8.84651" rx="0.6" fill="url(#c2_handle-shade)"/>
   <rect id="c2_grip" x="2.6" y="22.21548" width="8.257" height="0.87738" fill="#D9D7CE"/>

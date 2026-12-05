@@ -10,10 +10,10 @@
 namespace sp4t {
 
 
-/** Range the source labels of a screen can be scaled to from the right-click
- * menu, 1 being the size the screens are designed at. */
-const float LABEL_SCALE_MIN = 0.2f;
-const float LABEL_SCALE_MAX = 1.2f;
+/** Rounds a source-label scale to one of the sizes the right-click menu
+ * offers, 1 being the size the screens are designed at. Patches made before
+ * the slider became a choice hold any value in between. */
+float snapLabelScale(float scale);
 
 
 /** Screen showing the directions of point sources on the sphere, with one of
@@ -65,9 +65,10 @@ struct AmbisonicDisplay : TransparentWidget {
 	static std::vector<std::string> getViewModeLabels();
 
 	int viewMode = VIEW_XY_Z_PROJECTIONS;
-	/** Scales the source labels, LABEL_SCALE_MIN to LABEL_SCALE_MAX, without
-	 * moving anything else: the plots keep the room they reserve for a label of
-	 * the designed size, so changing the scale does not shift the view. */
+	/** Scales the source labels, one of the sizes snapLabelScale() rounds to,
+	 * without moving anything else: the plots keep the room they reserve for a
+	 * label of the designed size, so changing the scale does not shift the
+	 * view. */
 	float labelScale = 1.f;
 	/** Drawn in order (the last one on top). */
 	std::vector<Source> sources;
@@ -94,10 +95,10 @@ private:
 };
 
 
-/** Right-click menu slider setting the source-label scale of a screen, in
- * percent. The scale belongs to the module, which hands it to its display in
- * step(), so that it is saved with the patch. */
-ui::Slider* createLabelScaleSlider(float* scale);
+/** Right-click submenu picking the source-label scale of a screen, in percent.
+ * The scale belongs to the module, which hands it to its display in step(), so
+ * that it is saved with the patch. */
+ui::MenuItem* createLabelScaleMenuItem(float* scale);
 
 
 } // namespace sp4t

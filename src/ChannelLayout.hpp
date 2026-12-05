@@ -15,9 +15,9 @@ namespace sp4t {
  * it decodes to or encodes from) or, where the owning module has them, an LFE,
  * which has no direction of its own. They live in three blocks of sixteen
  * parameters on the owning module, so they are saved with the patch and the
- * presets, reset by "Initialize" and undoable; the two pieces of UI state, the
- * page on show and the preset the layout came from, are saved by the module's
- * own JSON.
+ * presets, reset by "Initialize" and undoable; the pieces of UI state (the
+ * page on show, the preset the layout came from and what the 3D view shows of
+ * it) are saved by the module's own JSON.
  *
  * The widgets below edit a layout rather than a module, which is what lets the
  * modules share one table, one list of presets and one screen note. What each
@@ -106,6 +106,9 @@ struct ChannelLayout {
 
 	/** Page of the table on show. */
 	int page = 0;
+	/** Whether the 3D view and its note are about the page on show alone
+	 * rather than the whole table. Off by default. */
+	bool screenPageOnly = false;
 	/** The preset the layout was last loaded from. Several presets can hold
 	 * the same layout (the tetrahedron is the degree-2 t-design), so the one
 	 * that was picked is remembered rather than looked up, and the display
@@ -122,6 +125,9 @@ struct ChannelLayout {
 	float angle(int channel, bool elevation);
 	/** Highest used channel plus one, i.e. how many channels are in play. */
 	int usedChannels();
+	/** Whether the 3D view is showing a channel at all, which `screenPageOnly`
+	 * narrows to the page on show. */
+	bool onScreen(int channel) const { return !screenPageOnly || channel / ROWS_PER_PAGE == page; }
 
 	/** Index of the preset the channels match, or -1 for a custom layout. */
 	int matchingPreset();
@@ -132,7 +138,7 @@ struct ChannelLayout {
 	void stepPreset(int delta);
 	/** Gives a channel up, as one undoable step. */
 	void clear(int channel);
-	/** Back to the page and preset a new module starts on. */
+	/** Back to the page, preset and screen setting a new module starts on. */
 	void reset();
 
 	void toJson(json_t* rootJ);
@@ -194,7 +200,8 @@ struct ChannelScreenNote : TransparentWidget {
 };
 
 
-/** Shows the directional channels on a 3D view, each labelled with its number. */
+/** Shows the directional channels on a 3D view, each labelled with its number;
+ * only those of the page on show where the layout asks for it. */
 void fillChannelDisplay(ChannelLayout* layout, AmbisonicDisplay* display);
 
 /** The preset submenu the modules put in their right-click menu. */

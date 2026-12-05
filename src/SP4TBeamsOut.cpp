@@ -227,8 +227,7 @@ struct SP4TBeamsOut : Module {
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
 		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
 		if (labelScaleJ)
-			labelScale =
-				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
+			labelScale = sp4t::snapLabelScale((float) json_number_value(labelScaleJ));
 	}
 };
 
@@ -278,8 +277,10 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		choice->box.size = mm2px(Vec(27.6, 6.0));
 		addChild(choice);
 
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(6.528, 54.0)), module, SP4TBeamsOut::PREV_LAYOUT_PARAM));
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(42.528, 54.0)), module, SP4TBeamsOut::NEXT_LAYOUT_PARAM));
+		addParam(
+			createParamCentered<SP4TActionButton>(mm2px(Vec(6.528, 54.0)), module, SP4TBeamsOut::PREV_LAYOUT_PARAM));
+		addParam(
+			createParamCentered<SP4TActionButton>(mm2px(Vec(42.528, 54.0)), module, SP4TBeamsOut::NEXT_LAYOUT_PARAM));
 
 		sp4t::ParamChoice* order = new sp4t::ParamChoice;
 		order->module = module;
@@ -305,8 +306,8 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		addChild(table);
 
 		addInput(createInputCentered<SP4TAmbiPort>(mm2px(Vec(8.756, 114.0)), module, SP4TBeamsOut::AMBI_INPUT));
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(26.2, 114.0)), module, SP4TBeamsOut::PREV_PAGE_PARAM));
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(39.0, 114.0)), module, SP4TBeamsOut::NEXT_PAGE_PARAM));
+		addParam(createParamCentered<SP4TActionButton>(mm2px(Vec(26.2, 114.0)), module, SP4TBeamsOut::PREV_PAGE_PARAM));
+		addParam(createParamCentered<SP4TActionButton>(mm2px(Vec(39.0, 114.0)), module, SP4TBeamsOut::NEXT_PAGE_PARAM));
 
 		// The page LEDs are a 2 x 2 block, read like the beam jacks: pages 1
 		// and 2 on the top row, 3 and 4 below.
@@ -376,7 +377,8 @@ struct SP4TBeamsOutWidget : ModuleWidget {
 		}));
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
-		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
+		menu->addChild(sp4t::createLabelScaleMenuItem(&module->labelScale));
+		menu->addChild(createBoolPtrMenuItem("Show current page only", "", &layout->screenPageOnly));
 	}
 };
 

@@ -195,8 +195,7 @@ struct SP4TStereoIn : Module {
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
 		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
 		if (labelScaleJ)
-			labelScale =
-				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
+			labelScale = sp4t::snapLabelScale((float) json_number_value(labelScaleJ));
 	}
 };
 
@@ -279,7 +278,7 @@ struct SP4TStereoInWidget : ModuleWidget {
 		menu->addChild(new MenuSeparator);
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
-		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
+		menu->addChild(sp4t::createLabelScaleMenuItem(&module->labelScale));
 	}
 };
 

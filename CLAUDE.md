@@ -108,6 +108,16 @@ follow the following general guidelines.
   stroke arc drawn on the panel, similarly to the VCV Fundamental modules, with a
   subtle color (low contrast with the panel background). For jacks
   keep the components as-is, except the ambisonic ones (see below).
+- A button whose action has no "on" state to show -- stepping through layouts
+  or pages -- uses `SP4TActionButton` rather than `SP4TButton`: the same
+  metrics, with the dark cap `SP4TButton` only shows while it is held, and a
+  press darkening it a shade further. `SP4TButton` and `SP4TLatch` are for the
+  buttons that do have a state, whose released cap is the light one. It is the
+  one component with frames per theme (`SP4TActionButton_<i>[-dark].svg`,
+  loaded by `SP4TThemedSwitch`): the cap that sits well under a light panel is
+  all but the colour of a dark one, so the dark frames take it down to the
+  near-black of the knob outlines. Everything else about the two sets, the
+  bevel included, is the same.
 - jack inputs and outputs carrying ambisonic signals (via polyphonic cables)
   must all use the `SP4TAmbiPort` component (`res/components/SP4TAmbiPort.svg`
   and `SP4TAmbiPort-dark.svg`): Rack's PJ301M jack with its outer ring in the

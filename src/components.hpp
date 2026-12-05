@@ -67,6 +67,67 @@ struct SP4TButton : app::SvgSwitch {
 };
 
 
+/** SvgSwitch whose frames come in a light and a dark set, swapped when the
+ * panel theme changes: res/components/<name>_<i>.svg and <name>_<i>-dark.svg.
+ *
+ * The two sets must share their geometry, since the widget is sized from the
+ * first frame loaded.
+ */
+struct SP4TThemedSwitch : app::SvgSwitch {
+	std::vector<std::shared_ptr<window::Svg>> lightFrames;
+	std::vector<std::shared_ptr<window::Svg>> darkFrames;
+	bool dark = false;
+
+	void loadFrames(const std::string& name, int count) {
+		for (int i = 0; i < count; i++) {
+			std::string stem = "res/components/" + name + "_" + std::to_string(i);
+			lightFrames.push_back(Svg::load(asset::plugin(pluginInstance, stem + ".svg")));
+			darkFrames.push_back(Svg::load(asset::plugin(pluginInstance, stem + "-dark.svg")));
+		}
+		dark = settings::preferDarkPanels;
+		for (std::shared_ptr<window::Svg> svg : (dark ? darkFrames : lightFrames))
+			addFrame(svg);
+	}
+
+	/** Shows the frame the param value calls for, as SvgSwitch::onChange picks
+	 * it: the frames themselves have just been replaced, so there is no change
+	 * of value to go through. */
+	void showFrame() {
+		if (frames.empty())
+			return;
+		int index = 0;
+		if (ParamQuantity* pq = getParamQuantity())
+			index = math::clamp((int) std::round(pq->getValue() - pq->getMinValue()), 0, (int) frames.size() - 1);
+		sw->setSvg(frames[index]);
+		fb->setDirty();
+	}
+
+	void step() override {
+		if (dark != settings::preferDarkPanels) {
+			dark = settings::preferDarkPanels;
+			frames = dark ? darkFrames : lightFrames;
+			showFrame();
+		}
+		app::SvgSwitch::step();
+	}
+};
+
+
+/** SP4TButton for an action with no "on" state to show, e.g., stepping through
+ * the layouts or the pages of a list: the cap is dark whether the button is
+ * held or not, and a press only darkens it a shade further.
+ *
+ * The one component with artwork of its own per theme: the cap that sits well
+ * under a light panel is all but the colour of a dark one. */
+struct SP4TActionButton : SP4TThemedSwitch {
+	SP4TActionButton() {
+		momentary = true;
+		shadow->opacity = 0.f;
+		loadFrames("SP4TActionButton", 2);
+	}
+};
+
+
 /** Flat variant of VCVLatch (latching push button), with the SP4TButton metrics.
  *
  * Unlike VCVLatch, which only depresses the button while the mouse is held

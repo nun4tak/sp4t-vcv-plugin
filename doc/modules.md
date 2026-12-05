@@ -121,8 +121,8 @@ positive angle turns the source to the left) while `-` may be more intuitive
 (turning the knob right moves the source to the right).
 
 The screen shows the position(s) — direction(s) — of the source(s).
-Different view modes are available via the right-click menu, which also scales
-the source labels, from 20 to 120% of their standard size.
+Different view modes are available via the right-click menu, which also sizes
+the source labels: 60, 80, 100 or 120% of their standard size.
 
 - **Width**: 10 HP
 - **In**: L (mono), R — **Out**: AMB
@@ -195,9 +195,9 @@ POLY for the bulk and override single channels as needed.
 The layout is the same table, with the same presets, as Channels Out: **LAYOUT**
 and its buttons step through them, **PAGE** turns the four rows of the table,
 and each row holds the channel's **AZ**, **ELEV** and **LFE**. The rules for
-editing it are described [there](#sp4t-channels-out) and are identical here;
-the 3D screen shows where each channel is taken to be, rather than where it is
-sent.
+editing it are described [there](#sp4t-channels-out) and are identical here, as
+are the screen options of the right-click menu; the 3D screen shows where each
+channel is taken to be, rather than where it is sent.
 
 The switch next to the output selects the order (1, 2, 3) of the encoded
 signal, as on [Source4 In](#sp4t-source4-in): a higher order carries the
@@ -564,8 +564,10 @@ unparsable goes back to what it was.
 
 The screen above shows where the channels point, each labelled with its
 number; the LFE channels are listed in the corner instead, having no direction.
-The view modes and the label scale of the right-click menu are the same as on
-the encoders.
+The view modes and the label size of the right-click menu are the same as on
+the encoders. **Show current page only**, in that menu, narrows the screen to
+the four channels of the page the table is on, which is worth having when
+sixteen labels crowd the view; it is off by default.
 
 The decoder is designed with the
 [Spatial Audio Framework](https://github.com/leomccormack/Spatial_Audio_Framework),
@@ -697,8 +699,10 @@ and their shape changes slightly, with more sound picked up from behind.
 | Max-rE | −4.1 dB | −7.8 dB | −2.4 dB |
 
 The screen above shows where the beams point, each labelled with its number,
-and says "NO BEAM" while none is in use. The view modes and the label scale
-of the right-click menu are the same as on the encoders.
+and says "NO BEAM" while none is in use. The view modes and the label size
+of the right-click menu are the same as on the encoders, and **Show current
+page only** narrows the screen to the page the table is on, as it does on
+[Channels Out](#sp4t-channels-out).
 
 The beam itself is drawn on a small card in the bottom left corner of that
 screen: the horizontal cross-section of the pattern, seen from above and
@@ -912,7 +916,7 @@ of a field, process it on its own, and encode it back somewhere else.
 The screen shows the target direction, marked **B** in the green of the beam,
 circled while the switch is on **CUT** to say that this is the direction being
 taken out. It follows the knobs and the CVs, so a modulated target can be
-watched moving. The view modes and the label scale of the right-click
+watched moving. The view modes and the label size of the right-click
 menu are the same as on the encoders.
 
 Throwing the **KEEP** / **CUT** switch crossfades between the two over 5 ms

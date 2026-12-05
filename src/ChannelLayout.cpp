@@ -481,12 +481,14 @@ void ChannelLayout::clear(int channel) {
 void ChannelLayout::reset() {
 	page = 0;
 	lastPreset = style->defaultPreset;
+	screenPageOnly = false;
 }
 
 
 void ChannelLayout::toJson(json_t* rootJ) {
 	json_object_set_new(rootJ, "page", json_integer(page));
 	json_object_set_new(rootJ, "lastPreset", json_integer(lastPreset));
+	json_object_set_new(rootJ, "screenPageOnly", json_boolean(screenPageOnly));
 }
 
 
@@ -497,6 +499,9 @@ void ChannelLayout::fromJson(json_t* rootJ) {
 	json_t* lastPresetJ = json_object_get(rootJ, "lastPreset");
 	if (lastPresetJ)
 		lastPreset = math::clamp((int) json_integer_value(lastPresetJ), -1, style->numPresets - 1);
+	json_t* screenPageOnlyJ = json_object_get(rootJ, "screenPageOnly");
+	if (screenPageOnlyJ)
+		screenPageOnly = json_boolean_value(screenPageOnlyJ);
 }
 
 
@@ -973,6 +978,8 @@ void ChannelScreenNote::drawLayer(const DrawArgs& args, int layer) {
 	std::string lfe;
 	int directional = 0;
 	for (int c = 0; c < ChannelLayout::NUM_CHANNELS; c++) {
+		if (!layout->onScreen(c))
+			continue;
 		int state = layout->state(c);
 		if (state == ChannelLayout::DIRECTIONAL)
 			directional++;
@@ -998,7 +1005,7 @@ void ChannelScreenNote::drawLayer(const DrawArgs& args, int layer) {
 void fillChannelDisplay(ChannelLayout* layout, AmbisonicDisplay* display) {
 	display->sources.clear();
 	for (int c = 0; c < ChannelLayout::NUM_CHANNELS; c++) {
-		if (layout->state(c) != ChannelLayout::DIRECTIONAL)
+		if (!layout->onScreen(c) || layout->state(c) != ChannelLayout::DIRECTIONAL)
 			continue;
 		Direction direction = {layout->angle(c, false), layout->angle(c, true)};
 		display->sources.push_back({direction, string::f("%d", c + 1), layout->style->color});

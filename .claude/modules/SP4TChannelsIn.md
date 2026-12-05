@@ -28,7 +28,8 @@ Same as Channels Out, except:
   - layout preset (as in Channels Out)
   - LFE channels: added to the omni (W) channel (default), or ignored
   - 3D view mode (as in Channels Out)
-  - source label scale (slider, as in Stereo In)
+  - source label size (choice of 60, 80, 100 or 120%, as in Stereo In)
+  - show current page only (off by default, as in Channels Out)
 - No decoding options: there is nothing to decode.
 
 ## Panel design
@@ -51,7 +52,8 @@ mirror of Channels Out:
   two in the middle.
 
 Both panels show the four page LEDs on a 2 x 2 block, and both put the layout
-arrows outside their buttons, as the page ones are.
+arrows outside their buttons, as the page ones are. All four buttons are
+`SP4TActionButton`, the variant with no lit state (as in Channels Out).
 
 ## Implementation
 
@@ -62,7 +64,10 @@ modules share: the three blocks of 16 parameters (azimuth, elevation, state),
 the layout presets, the table widget, the layout display and the screen note.
 A module owns a `ChannelLayout` and hands it to the widgets, so neither module
 knows the other's parameter ids. Anything that should behave the same in both
-belongs there rather than in either module.
+belongs there rather than in either module -- the UI state included: the page
+on show, the preset the layout came from and the "show current page only"
+setting all live on the layout and are saved by its `toJson()`, which is why
+the three modules get that menu item for the cost of one line each.
 
 ### Encoding
 

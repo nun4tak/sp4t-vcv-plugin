@@ -4,6 +4,7 @@
 #include "SphericalProjections.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <functional>
 
 
@@ -541,7 +542,7 @@ void AmbisonicDisplay::drawSourceLabel(NVGcontext* vg, ProjectedSource p, const 
 
 	// The scale the right-click menu sets applies to the label alone: the glyph,
 	// the disc under it and the air between the two.
-	float scale = math::clamp(labelScale, LABEL_SCALE_MIN, LABEL_SCALE_MAX);
+	float scale = snapLabelScale(labelScale);
 
 	nvgFontFaceId(vg, font->handle);
 	nvgFontSize(vg, LABEL_SOURCE_SIZE * scale);
@@ -575,37 +576,33 @@ void AmbisonicDisplay::drawSourceLabel(NVGcontext* vg, ProjectedSource p, const 
 
 namespace {
 
-/** Reads and writes the module's scale, and shows it as a percentage. */
-struct LabelScaleQuantity : Quantity {
-	float* scale;
+/** The sizes the menu offers, as fractions of the designed label size. */
+const float LABEL_SCALES[] = {0.6f, 0.8f, 1.f, 1.2f};
 
-	explicit LabelScaleQuantity(float* scale) : scale(scale) {}
-
-	void setValue(float value) override { *scale = math::clamp(value, getMinValue(), getMaxValue()); }
-	float getValue() override { return *scale; }
-	float getMinValue() override { return LABEL_SCALE_MIN; }
-	float getMaxValue() override { return LABEL_SCALE_MAX; }
-	float getDefaultValue() override { return 1.f; }
-	float getDisplayValue() override { return 100.f * getValue(); }
-	void setDisplayValue(float displayValue) override { setValue(displayValue / 100.f); }
-	int getDisplayPrecision() override { return 3; }
-	std::string getLabel() override { return "Source label size"; }
-	std::string getUnit() override { return "%"; }
-};
-
-struct LabelScaleSlider : ui::Slider {
-	explicit LabelScaleSlider(float* scale) {
-		quantity = new LabelScaleQuantity(scale);
-		box.size.x = 200.f;
-	}
-	~LabelScaleSlider() override { delete quantity; }
-};
+std::string labelScaleText(float scale) {
+	return string::f("%.0f%%", 100.f * scale);
+}
 
 } // namespace
 
 
-ui::Slider* createLabelScaleSlider(float* scale) {
-	return new LabelScaleSlider(scale);
+float snapLabelScale(float scale) {
+	const float* nearest = LABEL_SCALES;
+	for (const float& choice : LABEL_SCALES) {
+		if (std::fabs(choice - scale) < std::fabs(*nearest - scale))
+			nearest = &choice;
+	}
+	return *nearest;
+}
+
+
+ui::MenuItem* createLabelScaleMenuItem(float* scale) {
+	return createSubmenuItem("Source label size", labelScaleText(*scale), [scale](Menu* menu) {
+		for (float choice : LABEL_SCALES) {
+			menu->addChild(createCheckMenuItem(
+				labelScaleText(choice), "", [=]() { return *scale == choice; }, [=]() { *scale = choice; }));
+		}
+	});
 }
 
 

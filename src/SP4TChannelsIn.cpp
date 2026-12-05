@@ -246,8 +246,7 @@ struct SP4TChannelsIn : Module {
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
 		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
 		if (labelScaleJ)
-			labelScale =
-				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
+			labelScale = sp4t::snapLabelScale((float) json_number_value(labelScaleJ));
 		json_t* lfeModeJ = json_object_get(rootJ, "lfeMode");
 		if (lfeModeJ)
 			lfeMode = math::clamp((int) json_integer_value(lfeModeJ), 0, (int) NUM_LFE_MODES - 1);
@@ -292,15 +291,19 @@ struct SP4TChannelsInWidget : ModuleWidget {
 		choice->box.size = mm2px(Vec(27.6, 6.0));
 		addChild(choice);
 
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(28.592, 55.8)), module, SP4TChannelsIn::PREV_LAYOUT_PARAM));
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(64.592, 55.8)), module, SP4TChannelsIn::NEXT_LAYOUT_PARAM));
+		addParam(
+			createParamCentered<SP4TActionButton>(mm2px(Vec(28.592, 55.8)), module, SP4TChannelsIn::PREV_LAYOUT_PARAM));
+		addParam(
+			createParamCentered<SP4TActionButton>(mm2px(Vec(64.592, 55.8)), module, SP4TChannelsIn::NEXT_LAYOUT_PARAM));
 
 		table = new sp4t::ChannelTable(layout);
 		table->box.pos = mm2px(Vec(23.792, 70.4));
 		addChild(table);
 
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(28.7, 114.0)), module, SP4TChannelsIn::PREV_PAGE_PARAM));
-		addParam(createParamCentered<SP4TButton>(mm2px(Vec(41.5, 114.0)), module, SP4TChannelsIn::NEXT_PAGE_PARAM));
+		addParam(
+			createParamCentered<SP4TActionButton>(mm2px(Vec(28.7, 114.0)), module, SP4TChannelsIn::PREV_PAGE_PARAM));
+		addParam(
+			createParamCentered<SP4TActionButton>(mm2px(Vec(41.5, 114.0)), module, SP4TChannelsIn::NEXT_PAGE_PARAM));
 
 		// The page LEDs are a 2 x 2 block, read like the channel jacks: pages
 		// 1 and 2 on the top row, 3 and 4 below.
@@ -362,7 +365,8 @@ struct SP4TChannelsInWidget : ModuleWidget {
 		menu->addChild(createIndexPtrSubmenuItem("LFE channels", {"Added to omni (W)", "Ignored"}, &module->lfeMode));
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
-		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
+		menu->addChild(sp4t::createLabelScaleMenuItem(&module->labelScale));
+		menu->addChild(createBoolPtrMenuItem("Show current page only", "", &layout->screenPageOnly));
 	}
 };
 
