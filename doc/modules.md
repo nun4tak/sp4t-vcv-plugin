@@ -121,7 +121,8 @@ positive angle turns the source to the left) while `-` may be more intuitive
 (turning the knob right moves the source to the right).
 
 The screen shows the position(s) — direction(s) — of the source(s).
-Different view modes are available via the right-click menu.
+Different view modes are available via the right-click menu, which also scales
+the source labels, from 20 to 120% of their standard size.
 
 - **Width**: 10 HP
 - **In**: L (mono), R — **Out**: AMB
@@ -161,8 +162,10 @@ positive angle turns the source to the left) while the flipped sign may be more
 intuitive (turning the knob right moves the source to the right).
 
 The screen shows the positions — directions — of the sources being encoded,
-numbered from 1 in the order they are encoded in. Different view modes are
-available via the right-click menu.
+labelled with the number of the input they come from. A source carried by a
+polyphonic cable also has its channel in the label: `3|2` is the second channel
+of input 3. Different view modes are available via the right-click menu,
+which also scales the source labels.
 
 - **Width**: 10 HP
 - **In**: 4 sources (polyphonic, up to 16 channels each), OMNI — **Out**: AMB
@@ -561,7 +564,8 @@ unparsable goes back to what it was.
 
 The screen above shows where the channels point, each labelled with its
 number; the LFE channels are listed in the corner instead, having no direction.
-The view modes of the right-click menu are the same as on the encoders.
+The view modes and the label scale of the right-click menu are the same as on
+the encoders.
 
 The decoder is designed with the
 [Spatial Audio Framework](https://github.com/leomccormack/Spatial_Audio_Framework),
@@ -693,8 +697,8 @@ and their shape changes slightly, with more sound picked up from behind.
 | Max-rE | −4.1 dB | −7.8 dB | −2.4 dB |
 
 The screen above shows where the beams point, each labelled with its number,
-and says "NO BEAM" while none is in use. The view modes of the right-click
-menu are the same as on the encoders.
+and says "NO BEAM" while none is in use. The view modes and the label scale
+of the right-click menu are the same as on the encoders.
 
 The beam itself is drawn on a small card in the bottom left corner of that
 screen: the horizontal cross-section of the pattern, seen from above and
@@ -908,7 +912,7 @@ of a field, process it on its own, and encode it back somewhere else.
 The screen shows the target direction, marked **B** in the green of the beam,
 circled while the switch is on **CUT** to say that this is the direction being
 taken out. It follows the knobs and the CVs, so a modulated target can be
-watched moving. The view modes of the right-click
+watched moving. The view modes and the label scale of the right-click
 menu are the same as on the encoders.
 
 Throwing the **KEEP** / **CUT** switch crossfades between the two over 5 ms
@@ -925,7 +929,8 @@ comes out at 5 V on **BEAM**.
 - **Switch**: KEEP / CUT
 - **Displays**: ORDER (AUTO, 1, 2, 3), PATTERN (cardioid, hypercardioid,
   max-rE), each opening its list when clicked
-- **Menu**: azimuth direction, beam order, beam pattern, 3D view mode
+- **Menu**: azimuth direction, beam order, beam pattern, 3D view mode, label
+  scale
 
 ## Utilities
 

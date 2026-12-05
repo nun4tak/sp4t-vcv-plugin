@@ -61,6 +61,7 @@ signal outside of VCV Rack and decode it with dedicated tools in a DAW.
       the input order)
   - LFE feed: silent (default), or the omni (W) channel low-passed at 120 Hz
   - 3D view mode (same options as the Source4 In and Stereo In modules)
+  - source label scale (slider, as in Stereo In)
 - Right-click menu of a table row: clear channel (back to unused)
 
 ## Panel design

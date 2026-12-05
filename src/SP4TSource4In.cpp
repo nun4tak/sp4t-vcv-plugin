@@ -4,6 +4,8 @@
 #include "AmbisonicDisplay.hpp"
 #include "SphericalCoordinates.hpp"
 
+#include <string>
+
 
 namespace {
 
@@ -80,6 +82,8 @@ struct SP4TSource4In : Module {
 
 	/** sp4t::AmbisonicDisplay::ViewMode */
 	int viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+	/** sp4t::AmbisonicDisplay source label scale. */
+	float labelScale = 1.f;
 
 	SP4TSource4In() : encoder(MAX_SOURCES) {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
@@ -107,6 +111,7 @@ struct SP4TSource4In : Module {
 	void onReset(const ResetEvent& e) override {
 		Module::onReset(e);
 		viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+		labelScale = 1.f;
 		flipAzimuth = false;
 		encoder.reset();
 		updateControls();
@@ -199,6 +204,7 @@ struct SP4TSource4In : Module {
 	json_t* dataToJson() override {
 		json_t* rootJ = json_object();
 		json_object_set_new(rootJ, "viewMode", json_integer(viewMode));
+		json_object_set_new(rootJ, "labelScale", json_real(labelScale));
 		json_object_set_new(rootJ, "flipAzimuth", json_boolean(flipAzimuth));
 		return rootJ;
 	}
@@ -207,6 +213,10 @@ struct SP4TSource4In : Module {
 		json_t* viewModeJ = json_object_get(rootJ, "viewMode");
 		if (viewModeJ)
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
+		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
+		if (labelScaleJ)
+			labelScale =
+				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
 		json_t* flipAzimuthJ = json_object_get(rootJ, "flipAzimuth");
 		if (flipAzimuthJ)
 			flipAzimuth = json_boolean_value(flipAzimuthJ);
@@ -255,20 +265,26 @@ struct SP4TSource4InWidget : ModuleWidget {
 
 	/** Shows the view mode and the sources being encoded by the module.
 	 *
-	 * The sources are numbered from 1 in the order they are encoded in, which
-	 * runs from the first input to the fourth and, within one input, follows the
-	 * channels of its cable. A given number therefore belongs to no fixed input:
-	 * patching a cable, or one with a different number of channels, renumbers
-	 * the sources to its right.
+	 * A source is labelled by the input it comes from, which is the number
+	 * beside the jack on the panel, and by its channel within that input when
+	 * the cable patched there is polyphonic: "3|2" is the second channel of
+	 * input 3. A label therefore stays with its jack, whatever is patched into
+	 * the other three.
 	 */
 	void step() override {
 		SP4TSource4In* module = getModule<SP4TSource4In>();
 		if (module) {
 			display->viewMode = module->viewMode;
+			display->labelScale = module->labelScale;
 			display->sources.clear();
 			int numSources = math::clamp(module->numSources, 0, (int) SP4TSource4In::MAX_SOURCES);
-			for (int s = 0; s < numSources; s++)
-				display->sources.push_back({module->sources[s].direction, string::f("%d", s + 1), SOURCE_COLOR});
+			for (int s = 0; s < numSources; s++) {
+				const SP4TSource4In::Source& source = module->sources[s];
+				bool poly = module->inputs[SP4TSource4In::SRC1_INPUT + source.input].getChannels() > 1;
+				std::string label =
+					poly ? string::f("%d|%d", source.input + 1, source.channel + 1) : string::f("%d", source.input + 1);
+				display->sources.push_back({source.direction, label, SOURCE_COLOR});
+			}
 		}
 		ModuleWidget::step();
 	}
@@ -279,6 +295,7 @@ struct SP4TSource4InWidget : ModuleWidget {
 		menu->addChild(new MenuSeparator);
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
+		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
 		menu->addChild(createBoolPtrMenuItem("Flip azimuth sign", "", &module->flipAzimuth));
 	}
 };

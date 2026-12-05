@@ -78,6 +78,8 @@ struct SP4TStereoIn : Module {
 
 	/** sp4t::AmbisonicDisplay::ViewMode */
 	int viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+	/** sp4t::AmbisonicDisplay source label scale. */
+	float labelScale = 1.f;
 
 	SP4TStereoIn() : encoder(MAX_NUM_SOURCES) {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
@@ -114,6 +116,7 @@ struct SP4TStereoIn : Module {
 	void onReset(const ResetEvent& e) override {
 		Module::onReset(e);
 		viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+		labelScale = 1.f;
 		encoder.reset();
 		updateControls();
 	}
@@ -182,6 +185,7 @@ struct SP4TStereoIn : Module {
 		json_t* rootJ = json_object();
 		// Saved as "projection", the former name of the view mode.
 		json_object_set_new(rootJ, "projection", json_integer(viewMode));
+		json_object_set_new(rootJ, "labelScale", json_real(labelScale));
 		return rootJ;
 	}
 
@@ -189,6 +193,10 @@ struct SP4TStereoIn : Module {
 		json_t* viewModeJ = json_object_get(rootJ, "projection");
 		if (viewModeJ)
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
+		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
+		if (labelScaleJ)
+			labelScale =
+				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
 	}
 };
 
@@ -247,6 +255,7 @@ struct SP4TStereoInWidget : ModuleWidget {
 		SP4TStereoIn* module = getModule<SP4TStereoIn>();
 		if (module) {
 			display->viewMode = module->viewMode;
+			display->labelScale = module->labelScale;
 			display->boundaryReference = module->centerDirection;
 			display->sources.clear();
 			if (module->stereo) {
@@ -270,6 +279,7 @@ struct SP4TStereoInWidget : ModuleWidget {
 		menu->addChild(new MenuSeparator);
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
+		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
 	}
 };
 

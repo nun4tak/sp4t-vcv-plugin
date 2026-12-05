@@ -10,6 +10,12 @@
 namespace sp4t {
 
 
+/** Range the source labels of a screen can be scaled to from the right-click
+ * menu, 1 being the size the screens are designed at. */
+const float LABEL_SCALE_MIN = 0.2f;
+const float LABEL_SCALE_MAX = 1.2f;
+
+
 /** Screen showing the directions of point sources on the sphere, with one of
  * several view modes (projections).
  *
@@ -38,8 +44,9 @@ struct AmbisonicDisplay : TransparentWidget {
 		Direction direction;
 		std::string label;
 		NVGcolor color;
-		/** Draws a thin circle around the label, e.g. for a direction being
-		 * taken out of the field rather than kept (Focus in Cut). */
+		/** Draws the label on a hollow disc, its own colour, rather than on a
+		 * filled one: a direction being taken out of the field rather than
+		 * kept (Focus in Cut). */
 		bool ring;
 
 		// A constructor rather than a default member initialiser, which under
@@ -58,6 +65,10 @@ struct AmbisonicDisplay : TransparentWidget {
 	static std::vector<std::string> getViewModeLabels();
 
 	int viewMode = VIEW_XY_Z_PROJECTIONS;
+	/** Scales the source labels, LABEL_SCALE_MIN to LABEL_SCALE_MAX, without
+	 * moving anything else: the plots keep the room they reserve for a label of
+	 * the designed size, so changing the scale does not shift the view. */
+	float labelScale = 1.f;
 	/** Drawn in order (the last one on top). */
 	std::vector<Source> sources;
 	/** Orthographic pair only: sources on the front/rear boundary are drawn on
@@ -81,6 +92,12 @@ private:
 	template <typename Project> void drawSources(NVGcontext* vg, const Project& project);
 	void drawSourceLabel(NVGcontext* vg, ProjectedSource p, const Source& source);
 };
+
+
+/** Right-click menu slider setting the source-label scale of a screen, in
+ * percent. The scale belongs to the module, which hands it to its display in
+ * step(), so that it is saved with the patch. */
+ui::Slider* createLabelScaleSlider(float* scale);
 
 
 } // namespace sp4t

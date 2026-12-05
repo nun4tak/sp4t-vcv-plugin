@@ -31,9 +31,18 @@ const float LABEL_SIZE = 12.6f;
 const float LABEL_HALF_HEIGHT = 0.35f * LABEL_SIZE;
 const float LABEL_SLOT = 0.6f * LABEL_SIZE;
 
-/** Radius of the circle drawn around a ringed label: enough to clear the
- * glyph box of one character with a little air. */
-const float LABEL_RING_RADIUS = 0.58f * LABEL_SIZE;
+/** Source labels are set a little smaller than the axis names, the disc they
+ * stand on making them easy enough to find. */
+const float LABEL_SOURCE_SIZE = 11.2f;
+
+/** Radius of the disc a label sits on: as little as clears one glyph. A label
+ * of more than one character stretches it into a pill of the same height. */
+const float LABEL_DISC_RADIUS = 0.46f * LABEL_SOURCE_SIZE;
+/** Air on either side of a label too wide for the disc. */
+const float LABEL_DISC_PAD = 0.22f * LABEL_SOURCE_SIZE;
+/** The disc is not quite opaque, so that sources landing on each other can
+ * still be told apart. The glyph keeps its own alpha and stays readable. */
+const float LABEL_DISC_ALPHA = 0.75f;
 
 } // namespace
 
@@ -525,15 +534,78 @@ template <typename Project> void AmbisonicDisplay::drawSources(NVGcontext* vg, c
 
 
 void AmbisonicDisplay::drawSourceLabel(NVGcontext* vg, ProjectedSource p, const Source& source) {
+	std::shared_ptr<window::Font> font = APP->window->loadFont(asset::system(SOURCE_FONT));
+	if (!font)
+		return;
 	NVGcolor color = nvgTransRGBAf(source.color, p.alpha);
+
+	// The scale the right-click menu sets applies to the label alone: the glyph,
+	// the disc under it and the air between the two.
+	float scale = math::clamp(labelScale, LABEL_SCALE_MIN, LABEL_SCALE_MAX);
+
+	nvgFontFaceId(vg, font->handle);
+	nvgFontSize(vg, LABEL_SOURCE_SIZE * scale);
+	nvgTextAlign(vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
+	float bounds[4] = {};
+	nvgTextBounds(vg, p.pos.x, p.pos.y, source.label.c_str(), NULL, bounds);
+
+	// The label stands on a disc of its own colour, which carries much further
+	// on a busy view than the bare glyph did. A ringed source (Focus in Cut)
+	// gets the outline alone, the direction being taken out rather than kept.
+	float height = 2.f * LABEL_DISC_RADIUS * scale;
+	float width = std::max(bounds[2] - bounds[0] + 2.f * LABEL_DISC_PAD * scale, height);
+	nvgBeginPath(vg);
+	nvgRoundedRect(vg, p.pos.x - width / 2.f, p.pos.y - height / 2.f, width, height, height / 2.f);
 	if (source.ring) {
-		nvgBeginPath(vg);
-		nvgCircle(vg, p.pos.x, p.pos.y, LABEL_RING_RADIUS);
 		nvgStrokeColor(vg, color);
-		nvgStrokeWidth(vg, 0.8f);
+		// The outline keeps a visible weight at the smallest scales.
+		nvgStrokeWidth(vg, std::max(0.6f, 0.9f * scale));
 		nvgStroke(vg);
 	}
-	drawText(vg, SOURCE_FONT, LABEL_SIZE, color, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE, p.pos, source.label.c_str());
+	else {
+		nvgFillColor(vg, nvgTransRGBAf(source.color, p.alpha * LABEL_DISC_ALPHA));
+		nvgFill(vg);
+	}
+
+	// Black on the filled disc, the source colour inside the hollow one.
+	nvgFillColor(vg, source.ring ? color : nvgRGBAf(0.f, 0.f, 0.f, p.alpha));
+	nvgText(vg, p.pos.x, p.pos.y, source.label.c_str(), NULL);
+}
+
+
+namespace {
+
+/** Reads and writes the module's scale, and shows it as a percentage. */
+struct LabelScaleQuantity : Quantity {
+	float* scale;
+
+	explicit LabelScaleQuantity(float* scale) : scale(scale) {}
+
+	void setValue(float value) override { *scale = math::clamp(value, getMinValue(), getMaxValue()); }
+	float getValue() override { return *scale; }
+	float getMinValue() override { return LABEL_SCALE_MIN; }
+	float getMaxValue() override { return LABEL_SCALE_MAX; }
+	float getDefaultValue() override { return 1.f; }
+	float getDisplayValue() override { return 100.f * getValue(); }
+	void setDisplayValue(float displayValue) override { setValue(displayValue / 100.f); }
+	int getDisplayPrecision() override { return 3; }
+	std::string getLabel() override { return "Source label size"; }
+	std::string getUnit() override { return "%"; }
+};
+
+struct LabelScaleSlider : ui::Slider {
+	explicit LabelScaleSlider(float* scale) {
+		quantity = new LabelScaleQuantity(scale);
+		box.size.x = 200.f;
+	}
+	~LabelScaleSlider() override { delete quantity; }
+};
+
+} // namespace
+
+
+ui::Slider* createLabelScaleSlider(float* scale) {
+	return new LabelScaleSlider(scale);
 }
 
 

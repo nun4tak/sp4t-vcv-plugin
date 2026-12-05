@@ -28,6 +28,7 @@ Same as Channels Out, except:
   - layout preset (as in Channels Out)
   - LFE channels: added to the omni (W) channel (default), or ignored
   - 3D view mode (as in Channels Out)
+  - source label scale (slider, as in Stereo In)
 - No decoding options: there is nothing to decode.
 
 ## Panel design

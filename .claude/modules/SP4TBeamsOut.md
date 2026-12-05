@@ -72,6 +72,7 @@ LAYOUT, as on Channels Out and Channels In, and the sets it offers presets.
   - beam pattern (same as the PATTERN display menu)
   - 3D view mode (same options as the Channels Out, Source4 In and Stereo In
     modules)
+  - source label scale (slider, as in Stereo In)
 - Right-click menu of a table row: clear beam (back to unused)
 
 ### Presets

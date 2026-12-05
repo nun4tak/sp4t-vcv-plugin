@@ -68,6 +68,8 @@ struct SP4TChannelsIn : Module {
 
 	/** sp4t::AmbisonicDisplay::ViewMode */
 	int viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+	/** sp4t::AmbisonicDisplay source label scale. */
+	float labelScale = 1.f;
 	int lfeMode = LFE_OMNI;
 
 	/** The channel each encoder source reads, and how many there are: only
@@ -120,6 +122,7 @@ struct SP4TChannelsIn : Module {
 		Module::onReset(e);
 		layout.reset();
 		viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+		labelScale = 1.f;
 		lfeMode = LFE_OMNI;
 		encoder.reset();
 		updateControls();
@@ -230,6 +233,7 @@ struct SP4TChannelsIn : Module {
 		json_t* rootJ = json_object();
 		layout.toJson(rootJ);
 		json_object_set_new(rootJ, "viewMode", json_integer(viewMode));
+		json_object_set_new(rootJ, "labelScale", json_real(labelScale));
 		json_object_set_new(rootJ, "lfeMode", json_integer(lfeMode));
 		return rootJ;
 	}
@@ -240,6 +244,10 @@ struct SP4TChannelsIn : Module {
 		json_t* viewModeJ = json_object_get(rootJ, "viewMode");
 		if (viewModeJ)
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
+		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
+		if (labelScaleJ)
+			labelScale =
+				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
 		json_t* lfeModeJ = json_object_get(rootJ, "lfeMode");
 		if (lfeModeJ)
 			lfeMode = math::clamp((int) json_integer_value(lfeModeJ), 0, (int) NUM_LFE_MODES - 1);
@@ -337,6 +345,7 @@ struct SP4TChannelsInWidget : ModuleWidget {
 				table->setPage((layout->page + 1) % NUM_PAGES);
 
 			display->viewMode = module->viewMode;
+			display->labelScale = module->labelScale;
 		}
 
 		// Also filled without a module, so that the browser shows the layout a
@@ -353,6 +362,7 @@ struct SP4TChannelsInWidget : ModuleWidget {
 		menu->addChild(createIndexPtrSubmenuItem("LFE channels", {"Added to omni (W)", "Ignored"}, &module->lfeMode));
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
+		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
 	}
 };
 

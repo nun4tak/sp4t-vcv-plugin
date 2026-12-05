@@ -89,6 +89,8 @@ struct SP4TFocus : Module {
 	sp4t::Direction target = {0.f, 0.f};
 	/** sp4t::AmbisonicDisplay::ViewMode */
 	int viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+	/** sp4t::AmbisonicDisplay source label scale. */
+	float labelScale = 1.f;
 
 	/** Set while there is nothing to filter or nowhere to send it. */
 	bool idle = false;
@@ -146,6 +148,7 @@ struct SP4TFocus : Module {
 	void onReset(const ResetEvent& e) override {
 		Module::onReset(e);
 		viewMode = sp4t::AmbisonicDisplay::VIEW_XY_Z_PROJECTIONS;
+		labelScale = 1.f;
 		beamformer.reset();
 		encoder.reset();
 		cutAmount = 0.f;
@@ -299,6 +302,7 @@ struct SP4TFocus : Module {
 	json_t* dataToJson() override {
 		json_t* rootJ = json_object();
 		json_object_set_new(rootJ, "viewMode", json_integer(viewMode));
+		json_object_set_new(rootJ, "labelScale", json_real(labelScale));
 		return rootJ;
 	}
 
@@ -306,6 +310,10 @@ struct SP4TFocus : Module {
 		json_t* viewModeJ = json_object_get(rootJ, "viewMode");
 		if (viewModeJ)
 			viewMode = math::clamp((int) json_integer_value(viewModeJ), 0, sp4t::AmbisonicDisplay::VIEW_MODES_LEN - 1);
+		json_t* labelScaleJ = json_object_get(rootJ, "labelScale");
+		if (labelScaleJ)
+			labelScale =
+				math::clamp((float) json_number_value(labelScaleJ), sp4t::LABEL_SCALE_MIN, sp4t::LABEL_SCALE_MAX);
 	}
 };
 
@@ -384,6 +392,7 @@ struct SP4TFocusWidget : ModuleWidget {
 		SP4TFocus* module = getModule<SP4TFocus>();
 		if (module) {
 			display->viewMode = module->viewMode;
+			display->labelScale = module->labelScale;
 			display->boundaryReference = module->target;
 			display->sources = {{module->target, BEAM_LABEL, sp4t::BEAM_COLOR, module->cut}};
 
@@ -417,6 +426,7 @@ struct SP4TFocusWidget : ModuleWidget {
 		}));
 		menu->addChild(
 			createIndexPtrSubmenuItem("3D view mode", sp4t::AmbisonicDisplay::getViewModeLabels(), &module->viewMode));
+		menu->addChild(sp4t::createLabelScaleSlider(&module->labelScale));
 	}
 };
 
