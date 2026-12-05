@@ -54,6 +54,8 @@ Naming: C++ `SP4TPowerMap`, slug `SP4T-Power-Map`, panel title
   midpoint for RANGE, which is linear, and the geometric mean for TIME, which
   is not. That is what sets the ends -- 10 rather than 6 dB, and 5 rather than
   10 ms.
+- 16 LEDs, one per ACN channel of the input, showing its level (the same
+  `SP4TSignalLight` and the same peak reading as on the decoders)
 - 1 FREEZE button (`SP4TModeButton`): holds the map on screen
 - 1 MOM/LATCH switch for the FREEZE button and CV input, default LATCH
 - Right-click menu options:
@@ -91,17 +93,32 @@ The design of the panel is done in the SP4TPowerMap SVG files (prototype:
 `res/proto/SP4TPowerMapTest01.svg`). 18 HP = 91.44 mm.
 
 - The screen takes the whole width (88.0 x 64.5 mm at (1.728, 11.5) mm).
-- Below it, on the left, the VIEW and METHOD displays, stacked; on the right,
-  RANGE and TIME side by side, on one row centred vertically between the two
-  displays; on the far right, the FREEZE column.
+- Below it, on the left, the VIEW and METHOD displays, stacked; to their right
+  RANGE, TIME and FREEZE, then the channel LEDs.
+- Everything right of the displays hangs from two lines: the labels (RANGE,
+  TIME, FREEZE and the three LED column numbers) share the baseline of the
+  VIEW label, y = 81.034 mm, and the two knobs and the FREEZE button share
+  y = 87.846 mm. RANGE, TIME and FREEZE are 14 mm apart (x = 39.9, 53.9 and
+  67.9 mm), with 8 mm between the FREEZE button and the LEDs and 5 mm between
+  the METHOD display and the RANGE knob.
+- The channel LEDs are three columns under the right end of the screen, one
+  per order (4, 5 and 7 LEDs), the channels running down each: columns 3.5 mm
+  apart at x = 79.145, 82.645 and 86.145 mm, and LEDs 3 mm apart from
+  y = 83.7 mm, so that the longest column stops just above the bottom row.
+  The last column is short of the right margin of the screen, which it was
+  flush with until 2026-12-05: a dot that small sitting 1.7 mm from the edge
+  of the panel reads as crowding it, so the whole group moved 3 mm left. Each column carries its
+  order number above it, centred, at the font size of the order switch labels
+  (2.9 px).
 - The bottom row (jack labels at y = 107.4 mm, jacks at y = 114 mm, as in the
-  other modules): the AMB input, the AMB output right next to it on a darker
-  block (as on Mix3), and the FREEZE CV input at the bottom of the FREEZE
-  column.
-- The whole FREEZE column stands on one vertical axis: the label and the button
-  aligned with the METHOD label and display, the MOM/LATCH switch below them
-  and the CV jack at the bottom, with a thin line joining the button to that
-  jack (the switch sits on it).
+  other modules): the AMB input and the AMB output right next to it on a
+  darker block (as on Mix3). The FREEZE CV input is not on that row: it sits
+  at y = 108.969 mm, at the bottom of its own column.
+- The whole FREEZE column stands on one vertical axis (x = 67.9 mm): the label
+  and the button on the two lines above, the MOM/LATCH switch below them
+  (y = 97.703 mm) and the CV jack below them (y = 108.969 mm), with a thin
+  line joining the button to that jack (the switch sits on it), clearing both
+  by 0.6 mm.
 
 Positions, in mm (centres for the components; label baselines), taken from the
 prototype panel, which is the one that decides:
@@ -228,7 +245,8 @@ Enum order (do not change it once released):
   HIGHPASS_PARAM, LOWPASS_PARAM
 - inputs: AMBI_INPUT, FREEZE_CV_INPUT
 - outputs: AMBI_OUTPUT
-- lights: none (the lit cap of the button shows the freeze state)
+- lights: CH1_LED_LIGHT ... CH16_LED_LIGHT (the freeze state is the lit cap of
+  the button, not a light of its own)
 
 `configBypass(AMBI_INPUT, AMBI_OUTPUT)`. The AMB output always carries the
 input channels unchanged (same channel count, no latency), whatever the

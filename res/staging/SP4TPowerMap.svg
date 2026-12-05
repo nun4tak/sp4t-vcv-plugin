@@ -26,25 +26,51 @@
     <rect id="view-screen" x="1.728" y="82.034" width="30" height="6" rx="0.8" fill="#0d1017" />
     <text x="16.728" y="92" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text8">METHOD</text>
     <rect id="method-screen" x="1.728" y="93" width="30" height="6" rx="0.8" fill="#0d1017" />
-    <text x="45.477" y="86.215" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text9">RANGE</text>
-    <path id="range-arc" d="m 43.5522,94.9572 a 3.85,3.85 0 1 1 3.85,0" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
-    <text x="59.659" y="86.215" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text10">TIME</text>
-    <path id="time-arc" d="m 57.7342,94.9572 a 3.85,3.85 0 1 1 3.85,0" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
-    <text x="79.404" y="92" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text11">FREEZE</text>
-    <path id="freeze-line" d="m 79.4045,99.246 v 10.141" style="fill:none;stroke:#737a83;stroke-width:0.264583px" />
-    <text x="76.485" y="103.825" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049" id="text12">MOM</text>
-    <text x="76.485" y="106.975" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049" id="text13">LATCH</text>
+    <text x="39.900" y="81.034" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text9">RANGE</text>
+    <path id="range-arc" d="m 37.9750,91.1802 a 3.85,3.85 0 1 1 3.85,0" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
+    <text x="53.900" y="81.034" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text10">TIME</text>
+    <path id="time-arc" d="m 51.9750,91.1802 a 3.85,3.85 0 1 1 3.85,0" style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
+    <!-- Channel LEDs, one per ACN channel of the input: three columns under the
+         right end of the screen, one per order, the channels running down each
+         (the four of a 1st-order signal, the five more a 2nd-order one carries
+         and the seven of a 3rd-order one). The last column ends on the right
+         margin of the screen. The lights are drawn by the module widget; the
+         panel carries the column numbers alone, on the baseline of the labels
+         of the row. -->
+    <text x="79.145" y="81.034" id="order1-label" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">1</text>
+    <text x="82.645" y="81.034" id="order2-label" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">2</text>
+    <text x="86.145" y="81.034" id="order3-label" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049">3</text>
+    <text x="67.900" y="81.034" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text11">FREEZE</text>
+    <path id="freeze-line" d="M 67.900,91.092 V 104.356" style="fill:none;stroke:#737a83;stroke-width:0.264583px" />
+    <text x="64.981" y="97.212" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049" id="text12">MOM</text>
+    <text x="64.981" y="100.362" style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049" id="text13">LATCH</text>
     <text x="10.065" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text14">AMB</text>
     <rect id="output-bg" x="17.041" y="102.892" width="10.048" height="18.093" rx="0.809" ry="1.552" fill="#bbbfc3" />
     <text x="22.065" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049" id="text15">AMB</text>
   </g>
   <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
-    <circle id="range-param" inkscape:label="range-param" cx="45.478" cy="91.623" r="3.085" fill="#ff0000" />
-    <circle id="time-param" inkscape:label="time-param" cx="59.66" cy="91.623" r="3.085" fill="#ff0000" />
-    <circle id="freeze-mode-switch" inkscape:label="freeze-mode-switch" cx="79.404" cy="104.316" r="2.279" fill="#ff0000" />
-    <circle id="freeze-button" inkscape:label="freeze-button" cx="79.404" cy="96" r="2.646" fill="#ff0000" />
-    <circle id="freeze-cv-input" inkscape:label="freeze-cv-input" cx="79.404" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="range-param" inkscape:label="range-param" cx="39.900" cy="87.846" r="3.085" fill="#ff0000" />
+    <circle id="time-param" inkscape:label="time-param" cx="53.900" cy="87.846" r="3.085" fill="#ff0000" />
+    <circle id="freeze-mode-switch" inkscape:label="freeze-mode-switch" cx="67.900" cy="97.703" r="2.279" fill="#ff0000" />
+    <circle id="freeze-button" inkscape:label="freeze-button" cx="67.900" cy="87.846" r="2.646" fill="#ff0000" />
+    <circle id="freeze-cv-input" inkscape:label="freeze-cv-input" cx="67.900" cy="108.969" r="4.013" fill="#00ff00" />
     <circle id="ambi-input" inkscape:label="ambi-input" cx="10.065" cy="114" r="4.013" fill="#00ff00" />
     <circle id="ambi-output" inkscape:label="ambi-output" cx="22.065" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="ch1-led" inkscape:label="ch1-led" cx="79.145" cy="83.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch2-led" inkscape:label="ch2-led" cx="79.145" cy="86.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch3-led" inkscape:label="ch3-led" cx="79.145" cy="89.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch4-led" inkscape:label="ch4-led" cx="79.145" cy="92.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch5-led" inkscape:label="ch5-led" cx="82.645" cy="83.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch6-led" inkscape:label="ch6-led" cx="82.645" cy="86.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch7-led" inkscape:label="ch7-led" cx="82.645" cy="89.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch8-led" inkscape:label="ch8-led" cx="82.645" cy="92.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch9-led" inkscape:label="ch9-led" cx="82.645" cy="95.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch10-led" inkscape:label="ch10-led" cx="86.145" cy="83.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch11-led" inkscape:label="ch11-led" cx="86.145" cy="86.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch12-led" inkscape:label="ch12-led" cx="86.145" cy="89.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch13-led" inkscape:label="ch13-led" cx="86.145" cy="92.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch14-led" inkscape:label="ch14-led" cx="86.145" cy="95.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch15-led" inkscape:label="ch15-led" cx="86.145" cy="98.700" r="0.567" fill="#ff00ff" />
+    <circle id="ch16-led" inkscape:label="ch16-led" cx="86.145" cy="101.700" r="0.567" fill="#ff00ff" />
   </g>
 </svg>

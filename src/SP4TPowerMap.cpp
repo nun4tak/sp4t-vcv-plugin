@@ -98,12 +98,37 @@ struct SP4TPowerMap : Module {
 		OUTPUTS_LEN
 	};
 	enum LightId {
+		CH1_LED_LIGHT,
+		CH2_LED_LIGHT,
+		CH3_LED_LIGHT,
+		CH4_LED_LIGHT,
+		CH5_LED_LIGHT,
+		CH6_LED_LIGHT,
+		CH7_LED_LIGHT,
+		CH8_LED_LIGHT,
+		CH9_LED_LIGHT,
+		CH10_LED_LIGHT,
+		CH11_LED_LIGHT,
+		CH12_LED_LIGHT,
+		CH13_LED_LIGHT,
+		CH14_LED_LIGHT,
+		CH15_LED_LIGHT,
+		CH16_LED_LIGHT,
 		LIGHTS_LEN
+	};
+
+	/** ACN channels, i.e. what a 3rd-order cable carries. */
+	enum {
+		NUM_CHANNELS = 16
 	};
 
 	PowerMap powerMap;
 	dsp::ClockDivider controlDivider;
+	dsp::ClockDivider lightDivider;
 	dsp::SchmittTrigger freezeTrigger;
+
+	/** Peak of the input channels since the last light update. */
+	float peaks[NUM_CHANNELS] = {};
 
 	/** State of the freeze CV gate, to act on its edges only. */
 	bool gateHigh = false;
@@ -164,12 +189,16 @@ struct SP4TPowerMap : Module {
 		for (int p = 0; p < PARAMS_LEN; p++)
 			paramQuantities[p]->randomizeEnabled = false;
 
+		for (int c = 0; c < NUM_CHANNELS; c++)
+			configLight(CH1_LED_LIGHT + c, string::f("Channel %d level", c + 1));
+
 		configInput(AMBI_INPUT, "Ambisonic (ACN/SN3D)");
 		configInput(FREEZE_CV_INPUT, "Freeze gate/trigger");
 		configOutput(AMBI_OUTPUT, "Ambisonic (ACN/SN3D)");
 		configBypass(AMBI_INPUT, AMBI_OUTPUT);
 
 		controlDivider.setDivision(16);
+		lightDivider.setDivision(256);
 		updateControls();
 
 		mapThread = std::thread([this]() { runMapThread(); });
@@ -266,6 +295,23 @@ struct SP4TPowerMap : Module {
 		for (int c = 0; c < channels; c++)
 			outputs[AMBI_OUTPUT].setVoltage(inputs[AMBI_INPUT].getVoltage(c), c);
 
+		// The LEDs show the peak of the audio-rate input channels, full scale at
+		// 5 V with a cube-root response so that quiet signals still show
+		// brightly, as on the decoders. They are the one thing here that an
+		// input of fewer than four channels still has something to say about:
+		// the channels in use light up whether or not they make an ambisonic
+		// signal.
+		for (int c = 0; c < std::min(channels, (int) NUM_CHANNELS); c++)
+			peaks[c] = std::fmax(peaks[c], std::fabs(inputs[AMBI_INPUT].getVoltage(c)));
+		if (lightDivider.process()) {
+			float deltaTime = args.sampleTime * lightDivider.getDivision();
+			for (int c = 0; c < NUM_CHANNELS; c++) {
+				float brightness = c < channels ? std::cbrt(std::fmin(peaks[c] / 5.f, 1.f)) : 0.f;
+				lights[CH1_LED_LIGHT + c].setBrightnessSmooth(brightness, deltaTime);
+				peaks[c] = 0.f;
+			}
+		}
+
 		// The analysis answers the input jack alone: the map is what the module
 		// is for, so it carries on with the output unpatched.
 		if (channels < 4) {
@@ -342,21 +388,39 @@ struct SP4TPowerMapWidget : ModuleWidget {
 		methodChoice->box.size = mm2px(Vec(30.0, 6.0));
 		addChild(methodChoice);
 
-		addParam(
-			createParamCentered<SP4TRoundSmallKnob>(mm2px(Vec(45.478, 91.623)), module, SP4TPowerMap::RANGE_PARAM));
-		addParam(createParamCentered<SP4TRoundSmallKnob>(mm2px(Vec(59.66, 91.623)), module, SP4TPowerMap::TIME_PARAM));
+		addParam(createParamCentered<SP4TRoundSmallKnob>(mm2px(Vec(39.9, 87.846)), module, SP4TPowerMap::RANGE_PARAM));
+		addParam(createParamCentered<SP4TRoundSmallKnob>(mm2px(Vec(53.9, 87.846)), module, SP4TPowerMap::TIME_PARAM));
 
 		SP4TModeButton* freeze =
-			createParamCentered<SP4TModeButton>(mm2px(Vec(79.404, 96.0)), module, SP4TPowerMap::FREEZE_BUTTON_PARAM);
+			createParamCentered<SP4TModeButton>(mm2px(Vec(67.9, 87.846)), module, SP4TPowerMap::FREEZE_BUTTON_PARAM);
 		freeze->modeParamId = SP4TPowerMap::FREEZE_MODE_SWITCH_PARAM;
 		addParam(freeze);
 		addParam(createParamCentered<SP4TSwitchTwo>(
-			mm2px(Vec(79.404, 104.316)), module, SP4TPowerMap::FREEZE_MODE_SWITCH_PARAM));
+			mm2px(Vec(67.9, 97.703)), module, SP4TPowerMap::FREEZE_MODE_SWITCH_PARAM));
+
+		// One LED per ACN channel of the input, in three columns under the
+		// right end of the screen, one per order: the four channels of a
+		// 1st-order signal, the five more of a 2nd-order one and the seven of
+		// a 3rd-order one, the channels running down each column and the
+		// column number on the panel above it.
+		const int columnChannels[] = {4, 5, 7};
+		const float ledX[] = {79.145f, 82.645f, 86.145f};
+		const float ledY = 83.7f;
+		for (int col = 0, c = 0; col < 3; col++) {
+			for (int i = 0; i < columnChannels[col]; i++, c++) {
+				// The LEDs are 3 mm apart, so the glow stops right after the
+				// rim, as on Gain.
+				SP4TSignalLight* light = createLightCentered<SP4TSignalLight>(
+					mm2px(Vec(ledX[col], ledY + 3.f * i)), module, SP4TPowerMap::CH1_LED_LIGHT + c);
+				light->haloSpread = 1.5f;
+				addChild(light);
+			}
+		}
 
 		addInput(createInputCentered<SP4TAmbiPort>(mm2px(Vec(10.065, 114.0)), module, SP4TPowerMap::AMBI_INPUT));
 		addOutput(createOutputCentered<SP4TAmbiPort>(mm2px(Vec(22.065, 114.0)), module, SP4TPowerMap::AMBI_OUTPUT));
 		addInput(
-			createInputCentered<ThemedPJ301MPort>(mm2px(Vec(79.404, 114.0)), module, SP4TPowerMap::FREEZE_CV_INPUT));
+			createInputCentered<ThemedPJ301MPort>(mm2px(Vec(67.9, 108.969)), module, SP4TPowerMap::FREEZE_CV_INPUT));
 	}
 
 	void step() override {

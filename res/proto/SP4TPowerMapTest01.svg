@@ -25,9 +25,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.5814962"
-     inkscape:cx="335.34183"
-     inkscape:cy="358.5578"
+     inkscape:zoom="0.96312072"
+     inkscape:cx="149.51397"
+     inkscape:cy="324.46607"
      inkscape:window-width="1512"
      inkscape:window-height="916"
      inkscape:window-x="0"
@@ -500,40 +500,62 @@
        rx="0.8"
        fill="#0d1017" />
     <text
-       x="45.477211"
-       y="86.214737"
+       x="39.900"
+       y="81.034"
        style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
        id="text9">RANGE</text>
     <path
        id="range-arc"
-       d="m 43.55221,94.957235 a 3.85,3.85 0 1 1 3.85,0"
+       d="m 37.9750,91.1802 a 3.85,3.85 0 1 1 3.85,0"
        style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
     <text
-       x="59.659172"
-       y="86.214737"
+       x="53.900"
+       y="81.034"
        style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
        id="text10">TIME</text>
     <path
        id="time-arc"
-       d="m 57.734174,94.957235 a 3.85,3.85 0 1 1 3.85,0"
+       d="m 51.9750,91.1802 a 3.85,3.85 0 1 1 3.85,0"
        style="fill:none;stroke:#737a83;stroke-width:0.3;stroke-linecap:round" />
+    <!-- Channel LEDs, one per ACN channel of the input: three rows under the
+         right end of the screen, one per order, each left-aligned on the next
+         and labelled with its order. The first holds the four channels of a
+         1st-order signal, the second the five more a 2nd-order one carries and
+         the third the seven of a 3rd-order one. The lights are drawn by the
+         module widget; the panel carries the row numbers alone. -->
     <text
-       x="79.404465"
-       y="92"
+       x="79.145"
+       y="81.034"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="order1-label">1</text>
+    <text
+       x="82.645"
+       y="81.034"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="order2-label">2</text>
+    <text
+       x="86.145"
+       y="81.034"
+       style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
+       id="order3-label">3</text>
+    <text
+       x="67.900"
+       y="81.034"
        style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"
        id="text11">FREEZE</text>
     <path
        id="freeze-line"
-       d="m 79.404467,99.246 v 10.141"
-       style="fill:none;stroke:#737a83;stroke-width:0.264583px" />
+       d="M 67.900,91.092 V 104.356"
+       style="fill:none;stroke:#737a83;stroke-width:0.264583px"
+       sodipodi:nodetypes="cc" />
     <text
-       x="76.485046"
-       y="103.82542"
+       x="64.981"
+       y="97.212334"
        style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049"
        id="text12">MOM</text>
     <text
-       x="76.485046"
-       y="106.97542"
+       x="64.981"
+       y="100.36234"
        style="font-weight:600;font-size:2.9px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:end;fill:#3a4049"
        id="text13">LATCH</text>
     <text
@@ -596,7 +618,7 @@
        y="86.915001"
        width="6.1690001"
        height="6.1690001"
-       transform="translate(-3.0227903,1.6232346)" />
+       transform="translate(-8.6005,-2.1535)" />
     <use
        id="time-param"
        xlink:href="#SP4TRoundSmallKnob"
@@ -604,7 +626,7 @@
        y="86.915001"
        width="6.1690001"
        height="6.1690001"
-       transform="translate(-0.84082622,1.6232346)" />
+       transform="translate(-6.6005,-2.1535)" />
     <use
        id="freeze-mode-switch"
        xlink:href="#SP4TSwitchTwo"
@@ -612,7 +634,7 @@
        y="110.51"
        width="4.5570002"
        height="6.9809999"
-       transform="translate(8.8039679,-9.6840022)" />
+       transform="translate(-2.7005,-16.2975)" />
     <use
        id="freeze-button"
        xlink:href="#SP4TButton"
@@ -620,7 +642,7 @@
        y="93.353996"
        width="5.2919998"
        height="5.2919998"
-       transform="translate(-0.59553346)" />
+       transform="translate(-12.1000,-8.1540)" />
     <use
        id="freeze-cv-input"
        xlink:href="#PJ301M"
@@ -628,7 +650,7 @@
        y="109.987"
        width="8.026"
        height="8.026"
-       transform="translate(-0.59553346)" />
+       transform="translate(-12.1,-5.0306435)" />
     <use
        id="ambi-input"
        xlink:href="#SP4TAmbiPort"
@@ -637,6 +659,103 @@
        width="8.026"
        height="8.026"
        transform="translate(2.5653258)" />
+    <!-- The channel LEDs, lit, as SP4TSignalLight draws them (1.134 mm). -->
+    <circle
+       id="ch1-led"
+       cx="79.145"
+       cy="83.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch2-led"
+       cx="79.145"
+       cy="86.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch3-led"
+       cx="79.145"
+       cy="89.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch4-led"
+       cx="79.145"
+       cy="92.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch5-led"
+       cx="82.645"
+       cy="83.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch6-led"
+       cx="82.645"
+       cy="86.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch7-led"
+       cx="82.645"
+       cy="89.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch8-led"
+       cx="82.645"
+       cy="92.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch9-led"
+       cx="82.645"
+       cy="95.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch10-led"
+       cx="86.145"
+       cy="83.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch11-led"
+       cx="86.145"
+       cy="86.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch12-led"
+       cx="86.145"
+       cy="89.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch13-led"
+       cx="86.145"
+       cy="92.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch14-led"
+       cx="86.145"
+       cy="95.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch15-led"
+       cx="86.145"
+       cy="98.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="ch16-led"
+       cx="86.145"
+       cy="101.700"
+       r="0.567"
+       style="fill:#fdc685;stroke:#23272e;stroke-width:0.0271" />
     <use
        id="ambi-output"
        xlink:href="#SP4TAmbiPort"

@@ -1030,6 +1030,11 @@ map follows the sound: 5 ms to 2 s on a logarithmic scale, 100 ms at twelve
 o'clock. Short times twitch with every transient; long ones settle into the
 average direction of a moving source.
 
+The sixteen LEDs under the right end of the screen are the ACN channels of the
+input, one column per order — four, then five, then seven — each showing the
+level of its channel. How many columns light up is the order of the signal on
+the cable: four LEDs for 1st order, nine for 2nd, all sixteen for 3rd.
+
 **FREEZE** holds the map on screen. The switch beside its CV input sets what the
 button and the input do: in **LATCH** a click or a trigger toggles the freeze,
 in **MOM** the map is frozen only while the button or the gate is held. The CV
@@ -1095,6 +1100,7 @@ Worth knowing when reading a map:
 - **Displays**: VIEW (cartesian, Hammer, circles), METHOD (PWD, MVDR, MUSIC,
   min-norm), each opening its list when clicked
 - **Button**: FREEZE, with a MOM/LATCH switch
+- **LEDs**: 16, one per ambisonic channel of the input
 
 ### SP4T Follow
 
