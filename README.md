@@ -149,7 +149,7 @@ pixi run doc   # -> doc/_build/html
 
 ## Licences
 
-This software is licensed is under the **GNU GPL v3.0 only**. The license is
+This software is licensed under the **GNU GPL v3.0 only**. The license is
 included in the file "LICENSE" in this repository.
 
 It contains 3rd party software vendored in the `SDKs` directory: **[Spatial
@@ -157,9 +157,9 @@ Audio Framework](https://github.com/leomccormack/Spatial_Audio_Framework)**
 licensed under dual ISC / GNU GPLv2 and
 **[HIIR](http://ldesoras.free.fr/prod.html) 1.30** licensed under WTFPL.
 
-Plugin bundles distributed as GitHub packages are statically linked against the
-VCV Rack SDK (GNU GPLv3 license). Linux and Windows version are also statically
-linked against OpenBLAS and LAPACK (both BSD-3-Clause license).
+Plugin bundles distributed as GitHub packages are built against the VCV Rack SDK
+(GNU GPLv3 license). Linux and Windows packages are also statically linked
+against OpenBLAS and LAPACK (both BSD-3-Clause license).
 
 The panel and component SVG files and the module pictures built from them are
 copyright © Benoît Bovy and licensed under [**CC BY-NC-SA
