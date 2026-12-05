@@ -198,8 +198,9 @@ MVDR, MUSIC, MIN-NORM.
 
 ### No signal
 
-- No input cable: the screen shows the graticule and labels of the view with
-  "NO INPUT" in the centre, dim.
+- No input cable: the screen shows the graticule and labels of the view, and
+  nothing else (2026-12-05; it used to say "NO INPUT" in the centre, which
+  says no more than the empty graticule does).
 - Fewer than 4 channels: "NOT AMBISONIC".
 - Silence (trace of the covariance matrix below about -100 dB re 5 V): the
   map is blank (all below the floor), as SAF does.

@@ -38,6 +38,40 @@ inline void drawLabel(NVGcontext* vg, Vec p, const char* text, int align, float 
 }
 
 
+/** A message in the middle of a screen -- "NOT AMBISONIC", "NO BEAM" -- on a
+ * dark plate of its own, so it is read as a message rather than as part of
+ * whatever the screen is drawing. The plate is the ground and rim of the beam
+ * pattern card, which covers a view the same way. */
+inline void drawScreenMessage(NVGcontext* vg, Vec center, const char* text, float fontSize = 10.f) {
+	std::shared_ptr<window::Font> font = APP->window->loadFont(asset::system(LABEL_FONT));
+	if (!font)
+		return;
+	const float padX = 6.f, padY = 4.f, radius = 2.f;
+
+	nvgFontFaceId(vg, font->handle);
+	nvgFontSize(vg, fontSize);
+	nvgTextAlign(vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
+	float bounds[4] = {};
+	nvgTextBounds(vg, center.x, center.y, text, NULL, bounds);
+
+	nvgBeginPath(vg);
+	nvgRoundedRect(vg,
+	               bounds[0] - padX,
+	               bounds[1] - padY,
+	               bounds[2] - bounds[0] + 2.f * padX,
+	               bounds[3] - bounds[1] + 2.f * padY,
+	               radius);
+	nvgFillColor(vg, nvgRGB(0x0d, 0x10, 0x17));
+	nvgFill(vg);
+	nvgStrokeColor(vg, SCREEN_OUTLINE);
+	nvgStrokeWidth(vg, 0.8f);
+	nvgStroke(vg);
+
+	nvgFillColor(vg, SCREEN_TEXT_DIM);
+	nvgText(vg, center.x, center.y, text, NULL);
+}
+
+
 /** Small, dim label for graticules. */
 inline void drawGridLabel(NVGcontext* vg, Vec p, const std::string& text, int align) {
 	drawText(vg, LABEL_FONT, 7.f, SCREEN_TEXT_DIM, align, p, text.c_str());

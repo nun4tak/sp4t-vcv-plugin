@@ -1075,8 +1075,9 @@ Worth knowing when reading a map:
   the map lights up is **RANGE** and not level: the map is normalized to its
   own peak, so a quiet field looks exactly like a loud one. Turn **RANGE** down
   until the lobes stand out.
-- The screen says "NO INPUT" with nothing patched and "NOT AMBISONIC" for a
-  cable with fewer than 4 channels. A silent field leaves the map blank.
+- The screen says "NOT AMBISONIC" for a cable with fewer than 4 channels. With
+  nothing patched it shows the empty graticule, and a silent field leaves the
+  map blank.
 
 - **Width**: 18 HP
 - **In**: AMB, FREEZE CV — **Out**: AMB

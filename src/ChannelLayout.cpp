@@ -981,13 +981,7 @@ void ChannelScreenNote::drawLayer(const DrawArgs& args, int layer) {
 	}
 
 	if (directional == 0)
-		drawText(args.vg,
-		         LABEL_FONT,
-		         10.f,
-		         SCREEN_TEXT_DIM,
-		         NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE,
-		         box.size.div(2),
-		         layout->style->emptyNote);
+		drawScreenMessage(args.vg, box.size.div(2), layout->style->emptyNote);
 	if (!lfe.empty())
 		drawText(args.vg,
 		         LABEL_FONT,

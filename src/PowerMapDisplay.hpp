@@ -62,6 +62,7 @@ struct PowerMapDisplay : TransparentWidget {
 		/** The graticule and the labels alone, as a module sits in the browser. */
 		STATE_EMPTY,
 		STATE_MAP,
+		/** Nothing coming in: drawn as the empty graticule, with no message. */
 		STATE_NO_INPUT,
 		STATE_NOT_AMBISONIC
 	};

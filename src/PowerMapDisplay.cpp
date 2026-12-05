@@ -524,7 +524,10 @@ void PowerMapDisplay::drawLayer(const DrawArgs& args, int layer) {
 			default: drawCircles(args.vg, layout); break;
 		}
 		drawScale(args.vg, size);
-		if (state == STATE_NO_INPUT || state == STATE_NOT_AMBISONIC)
+		// Nothing is said when there is simply no cable: an empty graticule says
+		// it plainly enough. A cable that is not Ambisonic is a fault, so that
+		// one is still named.
+		if (state == STATE_NOT_AMBISONIC)
 			drawMessage(args.vg, layout);
 
 		nvgRestore(args.vg);
@@ -739,14 +742,7 @@ void PowerMapDisplay::drawScale(NVGcontext* vg, Vec size) {
 
 
 void PowerMapDisplay::drawMessage(NVGcontext* vg, const Layout& layout) {
-	const char* text = state == STATE_NOT_AMBISONIC ? "NOT AMBISONIC" : "NO INPUT";
-	drawText(vg,
-	         LABEL_FONT,
-	         LABEL_SIZE,
-	         SCREEN_TEXT_DIM,
-	         NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE,
-	         layout.plot.getCenter(),
-	         text);
+	drawScreenMessage(vg, layout.plot.getCenter(), "NOT AMBISONIC", LABEL_SIZE);
 }
 
 
