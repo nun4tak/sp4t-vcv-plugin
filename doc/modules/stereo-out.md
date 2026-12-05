@@ -1,6 +1,6 @@
 # SP4T Stereo Out
 
-```{image} ../images/modules/SP4TStereoOut.svg
+```{image} ../images/modules_exported/SP4T-Stereo-Out.png
 :alt: SP4T Stereo Out
 :class: module-panel
 ```

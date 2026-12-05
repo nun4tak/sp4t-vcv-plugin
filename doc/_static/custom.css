@@ -133,3 +133,66 @@ article section > ol {
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
 }
+
+/* The module index: one card per module, under each category. The markup is an
+   ordinary bullet list of links, so Sphinx still resolves them; the card is
+   made clickable as a whole by stretching its link over it. */
+.module-cards ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+    padding-left: 0;
+    list-style: none;
+}
+
+.module-cards li {
+    position: relative;
+    display: flow-root;   /* contains the floated thumbnail */
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-background-border);
+    border-radius: 0.5rem;
+    background: var(--color-background-secondary);
+    font-size: 0.875em;
+    line-height: 1.45;
+    color: var(--color-foreground-muted);
+    transition: border-color 150ms, background 150ms;
+}
+
+.module-cards li:hover {
+    border-color: var(--color-brand-primary);
+    background: var(--color-background-hover);
+}
+
+.module-cards li > p {
+    margin: 0;
+}
+
+.module-cards li a {
+    font-size: 1.07em;
+    text-decoration: none;
+    background: none;
+}
+
+.module-cards li a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.module-cards li a strong {
+    font-weight: 600;
+}
+
+/* The panel itself, at a size where its silhouette and colours are what the
+   eye picks up rather than its labels. The pictures are all 128.5 mm tall and
+   of the width of the module, so a fixed height lines them up. */
+.module-cards li img {
+    float: left;
+    height: 5rem;
+    width: auto;
+    max-width: none;
+    margin: 0.1rem 0.7rem 0.2rem 0;
+}

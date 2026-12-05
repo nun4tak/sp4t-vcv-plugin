@@ -1,6 +1,6 @@
 # SP4T XFade
 
-```{image} ../images/modules/SP4TXFade.svg
+```{image} ../images/modules_exported/SP4T-XFade.png
 :alt: SP4T XFade
 :class: module-panel
 ```

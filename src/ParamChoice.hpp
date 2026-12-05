@@ -44,6 +44,10 @@ struct ParamChoice : LedDisplayChoice {
 	const std::vector<std::string>* names = nullptr;
 	/** Size the value is drawn at. */
 	float fontSize = 11.f;
+	/** What to show without a module, i.e. in the module browser and in the
+	 * pictures Rack renders from it: the value a new module starts with,
+	 * which is not always the first of the list. */
+	int defaultValue = 0;
 
 	ParamChoice() {
 		fontPath = asset::system(LABEL_FONT);
@@ -55,7 +59,7 @@ struct ParamChoice : LedDisplayChoice {
 	/** Without a module (the browser) the value a new module starts with. */
 	int value() const {
 		if (!module)
-			return 0;
+			return defaultValue;
 		return math::clamp((int) std::round(module->params[paramId].getValue()), 0, (int) texts->size() - 1);
 	}
 

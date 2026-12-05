@@ -1,6 +1,6 @@
 # SP4T Ears Out
 
-```{image} ../images/modules/SP4TEarsOut.svg
+```{image} ../images/modules_exported/SP4T-Ears-Out.png
 :alt: SP4T Ears Out
 :class: module-panel
 ```

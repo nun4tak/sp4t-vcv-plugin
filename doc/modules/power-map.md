@@ -1,6 +1,6 @@
 # SP4T Power Map
 
-```{image} ../images/modules/SP4TPowerMap.svg
+```{image} ../images/modules_exported/SP4T-Power-Map.png
 :alt: SP4T Power Map
 :class: module-panel
 ```

@@ -9,11 +9,6 @@ Every jack labelled **AMB** carries a whole ambisonic signal over a polyphonic
 cable with as many channels as the order it was encoded at (1st order = 4, 2nd
 order = 9, 3rd order = 16).
 
-```{warning}
-
-This page still needs some work! (draft document)
-```
-
 ## Encoders
 
 Modules that turn ordinary audio streams into a sound field (input: one or more
@@ -21,11 +16,14 @@ regular audio channels --- output: an ambisonic signal).
 
 ```{container} module-cards
 
-- [**Stereo In**](stereo-in.md)  
+- ![SP4T Stereo In](../images/modules_exported/thumbs/SP4T-Stereo-In.png)
+  [**Stereo In**](stereo-in.md)  
   Ambisonic encoder for one panned mono or stereo source.
-- [**Source4 In**](source4-in.md)  
+- ![SP4T Source4 In](../images/modules_exported/thumbs/SP4T-Source4-In.png)
+  [**Source4 In**](source4-in.md)  
   Ambisonic encoder for up to four point sources, or 64 with polyphonic cables.
-- [**Channels In**](channels-in.md)  
+- ![SP4T Channels In](../images/modules_exported/thumbs/SP4T-Channels-In.png)
+  [**Channels In**](channels-in.md)  
   Encodes up to 16 channels of a layout into one ambisonic sound field.
 
 ```
@@ -63,17 +61,23 @@ which does concern the order and is on by default.
 
 ```{container} module-cards
 
-- [**Stereo Out**](stereo-out.md)  
+- ![SP4T Stereo Out](../images/modules_exported/thumbs/SP4T-Stereo-Out.png)
+  [**Stereo Out**](stereo-out.md)  
   Decodes the sound field to a pair of stereo speakers.
-- [**Ears Out**](ears-out.md)  
+- ![SP4T Ears Out](../images/modules_exported/thumbs/SP4T-Ears-Out.png)
+  [**Ears Out**](ears-out.md)  
   Decodes the sound field to headphones (binaural).
-- [**XY-MS Out**](xy-ms-out.md)  
+- ![SP4T XY-MS Out](../images/modules_exported/thumbs/SP4T-XY-MS-Out.png)
+  [**XY-MS Out**](xy-ms-out.md)  
   Decodes the sound field to stereo with a pair of virtual coincident microphones (X/Y or M/S).
-- [**UHJ Out**](uhj-out.md)  
+- ![SP4T UHJ Out](../images/modules_exported/thumbs/SP4T-Uhj-Out.png)
+  [**UHJ Out**](uhj-out.md)  
   Decodes the sound field to two-channel UHJ stereo.
-- [**Channels Out**](channels-out.md)  
+- ![SP4T Channels Out](../images/modules_exported/thumbs/SP4T-Channels-Out.png)
+  [**Channels Out**](channels-out.md)  
   Decodes the sound field to a layout of up to 16 output channels.
-- [**Beams Out**](beams-out.md)  
+- ![SP4T Beams Out](../images/modules_exported/thumbs/SP4T-Beams-Out.png)
+  [**Beams Out**](beams-out.md)  
   Decodes the sound field with up to 16 virtual microphones pointed in arbitrary directions.
 
 ```
@@ -96,13 +100,17 @@ output: the processed ambisonic signal).
 
 ```{container} module-cards
 
-- [**Rotate**](rotate.md)  
+- ![SP4T Rotate](../images/modules_exported/thumbs/SP4T-Rotate.png)
+  [**Rotate**](rotate.md)  
   Rotates the whole sound field.
-- [**Flip**](flip.md)  
+- ![SP4T Flip](../images/modules_exported/thumbs/SP4T-Flip.png)
+  [**Flip**](flip.md)  
   Mirrors the sound field across one or more axes.
-- [**Blur Sharp**](blur-sharp.md)  
+- ![SP4T Blur Sharp](../images/modules_exported/thumbs/SP4T-Blur-Sharp.png)
+  [**Blur Sharp**](blur-sharp.md)  
   Blurs or sharpens the sound field.
-- [**Focus**](focus.md)  
+- ![SP4T Focus](../images/modules_exported/thumbs/SP4T-Focus.png)
+  [**Focus**](focus.md)  
   Keeps or removes the sound that arrives from one direction.
 
 ```
@@ -125,11 +133,14 @@ signal it watches; Follow and Probe only listen.
 
 ```{container} module-cards
 
-- [**Power Map**](power-map.md)  
+- ![SP4T Power Map](../images/modules_exported/thumbs/SP4T-Power-Map.png)
+  [**Power Map**](power-map.md)  
   A map of where the sound comes from.
-- [**Follow**](follow.md)  
+- ![SP4T Follow](../images/modules_exported/thumbs/SP4T-Follow.png)
+  [**Follow**](follow.md)  
   Tracks the Direction of Arrival (DoA) of a source in the sound field.
-- [**Probe**](probe.md)  
+- ![SP4T Probe](../images/modules_exported/thumbs/SP4T-Probe.png)
+  [**Probe**](probe.md)  
   Analyses how much energy of the sound field is concentrated around a given direction.
 
 ```
@@ -150,23 +161,32 @@ accept any polyphonic cable (not necessarily carrying an ambisonic signal).
 
 ```{container} module-cards
 
-- [**Mix3**](mix3.md)  
+- ![SP4T Mix3](../images/modules_exported/thumbs/SP4T-Mix3.png)
+  [**Mix3**](mix3.md)  
   Ambisonic mixer for up to three input signals.
-- [**XFade**](xfade.md)  
+- ![SP4T XFade](../images/modules_exported/thumbs/SP4T-XFade.png)
+  [**XFade**](xfade.md)  
   Crossfades between two sound fields.
-- [**Gain**](gain.md)  
+- ![SP4T Gain](../images/modules_exported/thumbs/SP4T-Gain.png)
+  [**Gain**](gain.md)  
   A gain per ambisonic channel.
-- [**Mute**](mute.md)  
+- ![SP4T Mute](../images/modules_exported/thumbs/SP4T-Mute.png)
+  [**Mute**](mute.md)  
   A mute per ambisonic channel.
-- [**Split Insert**](split-insert.md)  
+- ![SP4T Split Insert](../images/modules_exported/thumbs/SP4T-Split-Insert.png)
+  [**Split Insert**](split-insert.md)  
   Two effect inserts, one for the omni part of the field and one for the rest.
-- [**Split**](split.md)  
+- ![SP4T Split](../images/modules_exported/thumbs/SP4T-Split.png)
+  [**Split**](split.md)  
   Splits an ambisonic signal into its separate channels.
-- [**Merge**](merge.md)  
+- ![SP4T Merge](../images/modules_exported/thumbs/SP4T-Merge.png)
+  [**Merge**](merge.md)  
   Builds an ambisonic signal from separate channels.
-- [**Smear**](smear.md)  
+- ![SP4T Smear](../images/modules_exported/thumbs/SP4T-Smear.png)
+  [**Smear**](smear.md)  
   Decorrelates the channels of a polyphonic signal.
-- [**Blank**](blank.md)  
+- ![SP4T Blank](../images/modules_exported/thumbs/SP4T-Blank.png)
+  [**Blank**](blank.md)  
   Fills a gap in the rack.
 
 ```

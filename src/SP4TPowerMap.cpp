@@ -372,6 +372,7 @@ struct SP4TPowerMapWidget : ModuleWidget {
 		viewChoice->module = module;
 		viewChoice->paramId = SP4TPowerMap::VIEW_PARAM;
 		viewChoice->title = "View";
+		viewChoice->defaultValue = Display::VIEW_HAMMER;
 		viewChoice->texts = &VIEW_TEXT;
 		viewChoice->names = &VIEW_NAMES;
 		viewChoice->box.pos = mm2px(Vec(1.728, 82.034));

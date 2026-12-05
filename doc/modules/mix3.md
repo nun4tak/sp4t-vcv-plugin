@@ -1,6 +1,6 @@
 # SP4T Mix3
 
-```{image} ../images/modules/SP4TMix3.svg
+```{image} ../images/modules_exported/SP4T-Mix3.png
 :alt: SP4T Mix3
 :class: module-panel
 ```

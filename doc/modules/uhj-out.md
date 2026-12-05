@@ -1,6 +1,6 @@
 # SP4T UHJ Out
 
-```{image} ../images/modules/SP4TUhjOut.svg
+```{image} ../images/modules_exported/SP4T-Uhj-Out.png
 :alt: SP4T UHJ Out
 :class: module-panel
 ```

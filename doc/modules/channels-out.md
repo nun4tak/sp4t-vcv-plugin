@@ -1,6 +1,6 @@
 # SP4T Channels Out
 
-```{image} ../images/modules/SP4TChannelsOut.svg
+```{image} ../images/modules_exported/SP4T-Channels-Out.png
 :alt: SP4T Channels Out
 :class: module-panel
 ```

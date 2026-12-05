@@ -1,6 +1,6 @@
 # SP4T XY-MS Out
 
-```{image} ../images/modules/SP4TXY-MSOut.svg
+```{image} ../images/modules_exported/SP4T-XY-MS-Out.png
 :alt: SP4T XY-MS Out
 :class: module-panel
 ```

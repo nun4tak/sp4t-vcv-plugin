@@ -283,16 +283,37 @@ Decisions behind both, worth not re-deriving:
 ## Documentation
 
 `doc/` holds the manual: Sphinx with myst-parser (Markdown sources) and the
-Furo theme, in its own pixi environment (`pixi run doc`). All the modules are
-on one page, grouped into encoders, decoders, processors and utilities. Furo
-builds its left-hand menu from document titles alone, so a page's own sections
-never show up there; `conf.py` rebuilds that menu with sections included,
-through Furo's `get_navigation_tree`, which is also what adds the fold arrows.
-It is the one place the theme's internals are relied on. `doc/ambisonics.md`
+Furo theme, in its own pixi environment (`pixi run doc`). Each module has its
+own page in `doc/modules/`, named after the module without the SP4T prefix
+(`stereo-in.md`); `doc/modules/index.md` carries the sections common to all of
+them and, per category (encoders, decoders, processors, analyzers, utilities),
+an intro, a card per module and a hidden toctree of that category's pages.
+A new module therefore means a page, a card and a toctree entry, plus a
+`manualUrl` in `plugin.json` pointing at `modules/<page>.html`. Furo builds its
+left-hand menu from document titles alone, so a page's own sections never show
+up there; `conf.py` rebuilds that menu with sections included, through Furo's
+`get_navigation_tree`, which is also what adds the fold arrows, and is what
+nests each category's pages under its section. It is the one place the theme's
+internals are relied on. The cards are an ordinary bullet list in a
+`{container}` with the `module-cards` class, styled by `_static/custom.css`,
+so Sphinx still resolves their links; colon fences are not enabled here, so
+directives use backtick fences.
+
+`doc/_extra/modules.html` is a stand-in, to be deleted: it sits at the address
+of the old one-page manual, which is the `manualUrl` every module of the
+released plugin still carries, and forwards each old anchor to the page it
+became (`#sp4t-<module>` -> `modules/<module>.html`, anything else to the
+index with its hash). `html_extra_path` copies it into the site; nothing links
+to it. Drop it, `doc/_extra/` and that `conf.py` line once the release with
+the new URLs has been out long enough.
+
+`doc/ambisonics.md`
 is generated from the first three sections of the README, verbatim apart from
 the figure paths, so edit the README and copy it over rather than the reverse.
 
-The module pictures are not screenshots: `doc/make_screenshots.py` rebuilds the
+The module pictures in the manual are the PNGs Rack renders (see
+`export-all-panels-vcv` below). A second set is kept beside them, which is not
+a screenshot at all: `doc/make_screenshots.py` rebuilds the
 panel plus its components, taking the positions from the `components` layer of
 the staging panels (which is why that layer is worth keeping accurate) and the
 artwork from `res/components/` and Rack's library, which it fetches. Re-run it
@@ -308,3 +329,35 @@ Inlining means the editor leftovers have to be stripped first (`sodipodi:` and
 namespaces the document does not declare, which makes it invalid XML, and a
 browser then draws nothing at all while Inkscape still renders it happily. The
 script parses each picture before writing it, so that cannot ship again.
+
+`pixi run export-all-panels-vcv [zoom] [thumb-zoom]` is the other way round:
+it copies the built plugin into a throwaway Rack user directory under `build/`
+(`cmake --install` with a prefix of its own -- a copy, not a rebuild) and has
+Rack shoot every module itself (`Rack -u <dir> -t <zoom>`), into
+`doc/images/modules_exported/` at 2x and its `thumbs/` at 0.5x. The manual
+uses both: the full one at the top of each module page, the thumbnail on its
+card in the index. They are committed, so re-run this after a panel changes
+-- the SVG set above is then the second opinion on it, no longer what the
+pages show. It needs Rack installed (`RACK=<binary>` if the script cannot
+find it) and a desktop session, since Rack opens a window to render into.
+
+`-t` takes one zoom, so that is one run of Rack per size -- which is the
+point: a thumbnail is rendered at its size rather than resized down from the
+large one. Zoom 1 is a panel 380 px tall, i.e. 128.5 mm at about 75 dpi, and
+looks soft wherever it is then shown larger, so the full set is rendered at
+twice the size it is meant to be looked at.
+
+The throwaway user directory is the point of the exercise and not just
+tidiness: Rack shoots every module it can see, so a directory holding this
+plugin alone is one where everything it writes is ours, and Rack's own
+defaults -- light panels, Pixel ratio Auto -- decide how they look, rather
+than however the machine's Rack happens to be set up. The `plugins-<arch>`
+name the plugin has to be installed under is spelled out again there from
+`uname`, mirroring `cmake/RackSDK.cmake`.
+
+Rack shoots a module with no `Module` behind it, as the browser shows it, so
+anything a widget only fills in from the module in `step()` comes out at its
+default. That is what `sp4t::ParamChoice::defaultValue` is for: without it a
+display shows the first value of its list, which on Power Map's VIEW meant
+"CARTESIAN" over a Hammer screen. Lights come out lit, which is Rack's own
+doing and how the browser shows them too.

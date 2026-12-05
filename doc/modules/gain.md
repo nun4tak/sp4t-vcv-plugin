@@ -1,6 +1,6 @@
 # SP4T Gain
 
-```{image} ../images/modules/SP4TGain.svg
+```{image} ../images/modules_exported/SP4T-Gain.png
 :alt: SP4T Gain
 :class: module-panel
 ```

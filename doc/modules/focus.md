@@ -1,6 +1,6 @@
 # SP4T Focus
 
-```{image} ../images/modules/SP4TFocus.svg
+```{image} ../images/modules_exported/SP4T-Focus.png
 :alt: SP4T Focus
 :class: module-panel
 ```

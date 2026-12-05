@@ -1,6 +1,6 @@
 # SP4T Source4 In
 
-```{image} ../images/modules/SP4TSource4In.svg
+```{image} ../images/modules_exported/SP4T-Source4-In.png
 :alt: SP4T Source4 In
 :class: module-panel
 ```

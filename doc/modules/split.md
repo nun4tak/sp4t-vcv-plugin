@@ -1,6 +1,6 @@
 # SP4T Split
 
-```{image} ../images/modules/SP4TSplit.svg
+```{image} ../images/modules_exported/SP4T-Split.png
 :alt: SP4T Split
 :class: module-panel
 ```

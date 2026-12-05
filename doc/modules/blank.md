@@ -1,6 +1,6 @@
 # SP4T Blank
 
-```{image} ../images/modules/SP4TBlank.svg
+```{image} ../images/modules_exported/SP4T-Blank.png
 :alt: SP4T Blank
 :class: module-panel
 ```

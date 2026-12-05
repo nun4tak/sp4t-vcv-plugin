@@ -17,140 +17,140 @@
       "slug": "SP4T-Stereo-In",
       "name": "SP4T Stereo In",
       "description": "Ambisonic Stereo Encoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-stereo-in",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/stereo-in.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Stereo-Out",
       "name": "SP4T Stereo Out",
       "description": "Ambisonic Stereo Decoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-stereo-out",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/stereo-out.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Ears-Out",
       "name": "SP4T Ears Out",
       "description": "Ambisonic Binaural Decoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-ears-out",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/ears-out.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Rotate",
       "name": "SP4T Rotate",
       "description": "Ambisonic Rotator",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-rotate",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/rotate.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Split",
       "name": "SP4T Split",
       "description": "Ambisonic Channel Split",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-split",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/split.html",
         "tags": ["Utility", "Polyphonic", "Multiple"]
     },
     {
       "slug": "SP4T-Merge",
       "name": "SP4T Merge",
       "description": "Ambisonic Channel Merge",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-merge",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/merge.html",
         "tags": ["Utility", "Polyphonic", "Multiple"]
     },
     {
       "slug": "SP4T-Gain",
       "name": "SP4T Gain",
       "description": "Ambisonic Gains",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-gain",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/gain.html",
         "tags": ["Utility", "Polyphonic", "VCA"]
     },
     {
       "slug": "SP4T-Mute",
       "name": "SP4T Mute",
       "description": "Ambisonic Mutes",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-mute",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/mute.html",
         "tags": ["Utility", "Polyphonic", "Switch"]
     },
     {
       "slug": "SP4T-Flip",
       "name": "SP4T Flip",
       "description": "Ambisonic Sound Field Flip",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-flip",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/flip.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Smear",
       "name": "SP4T Smear",
       "description": "Multi-channel Decorrelator",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-smear",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/smear.html",
         "tags": ["Effect", "Polyphonic", "Reverb"]
     },
     {
       "slug": "SP4T-Source4-In",
       "name": "SP4T Source4 In",
       "description": "Ambisonic 4-Source Encoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-source4-in",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/source4-in.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Split-Insert",
       "name": "SP4T Split Insert",
       "description": "Ambisonic Dual Effect Inserts",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-split-insert",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/split-insert.html",
         "tags": ["Utility", "Polyphonic", "Effect"]
     },
     {
       "slug": "SP4T-Blur-Sharp",
       "name": "SP4T Blur Sharp",
       "description": "Ambisonic Blur / Sharpen",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-blur-sharp",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/blur-sharp.html",
         "tags": ["Utility", "Polyphonic", "Effect"]
     },
     {
       "slug": "SP4T-XY-MS-Out",
       "name": "SP4T XY-MS Out",
       "description": "Ambisonic Coincident Microphone Pair Decoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-xy-ms-out",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/xy-ms-out.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Uhj-Out",
       "name": "SP4T UHJ Out",
       "description": "Ambisonic Two-Channel UHJ Stereo Decoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-uhj-out",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/uhj-out.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Channels-In",
       "name": "SP4T Channels In",
       "description": "Ambisonic Multi-Channel Encoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-channels-in",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/channels-in.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Channels-Out",
       "name": "SP4T Channels Out",
       "description": "Ambisonic Multi-Channel Decoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-channels-out",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/channels-out.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Beams-Out",
       "name": "SP4T Beams Out",
       "description": "Ambisonic Multi-Beam Decoder",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-beams-out",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/beams-out.html",
         "tags": ["Utility", "Polyphonic", "Panning"]
     },
     {
       "slug": "SP4T-Mix3",
       "name": "SP4T Mix3",
       "description": "Ambisonic 3-Input Mixer",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-mix3",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/mix3.html",
         "tags": ["Utility", "Polyphonic", "Mixer"]
     },
     {
       "slug": "SP4T-Power-Map",
       "name": "SP4T Power Map",
       "description": "Ambisonic Sound-Field Visualizer",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-power-map",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/power-map.html",
       "tags": [
         "Utility",
         "Polyphonic",
@@ -161,7 +161,7 @@
       "slug": "SP4T-Follow",
       "name": "SP4T Follow",
       "description": "Ambisonic Direction Follower",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-follow",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/follow.html",
       "tags": [
         "Utility",
         "Polyphonic"
@@ -171,7 +171,7 @@
       "slug": "SP4T-Probe",
       "name": "SP4T Probe",
       "description": "Ambisonic Directional Probe",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-probe",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/probe.html",
       "tags": [
         "Utility",
         "Polyphonic"
@@ -181,7 +181,7 @@
       "slug": "SP4T-Focus",
       "name": "SP4T Focus",
       "description": "Ambisonic Spatial Filter",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-focus",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/focus.html",
       "tags": [
         "Utility",
         "Polyphonic",
@@ -192,7 +192,7 @@
       "slug": "SP4T-XFade",
       "name": "SP4T XFade",
       "description": "Ambisonic Crossfader",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-xfade",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/xfade.html",
       "tags": [
         "Utility",
         "Polyphonic",
@@ -203,7 +203,7 @@
       "slug": "SP4T-Blank",
       "name": "SP4T Blank",
       "description": "Resizable Blank Panel",
-      "manualUrl": "https://sp4t.nun4tak.net/modules.html#sp4t-blank",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/blank.html",
       "tags": [
         "Blank"
       ]

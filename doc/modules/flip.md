@@ -1,6 +1,6 @@
 # SP4T Flip
 
-```{image} ../images/modules/SP4TFlip.svg
+```{image} ../images/modules_exported/SP4T-Flip.png
 :alt: SP4T Flip
 :class: module-panel
 ```

@@ -1,6 +1,6 @@
 # SP4T Blur Sharp
 
-```{image} ../images/modules/SP4TBlurSharp.svg
+```{image} ../images/modules_exported/SP4T-Blur-Sharp.png
 :alt: SP4T Blur Sharp
 :class: module-panel
 ```

@@ -1,6 +1,6 @@
 # SP4T Merge
 
-```{image} ../images/modules/SP4TMerge.svg
+```{image} ../images/modules_exported/SP4T-Merge.png
 :alt: SP4T Merge
 :class: module-panel
 ```

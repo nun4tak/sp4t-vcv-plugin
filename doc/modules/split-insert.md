@@ -1,6 +1,6 @@
 # SP4T Split Insert
 
-```{image} ../images/modules/SP4TSplitInsert.svg
+```{image} ../images/modules_exported/SP4T-Split-Insert.png
 :alt: SP4T Split Insert
 :class: module-panel
 ```

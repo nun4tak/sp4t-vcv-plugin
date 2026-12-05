@@ -1,6 +1,6 @@
 # SP4T Beams Out
 
-```{image} ../images/modules/SP4TBeamsOut.svg
+```{image} ../images/modules_exported/SP4T-Beams-Out.png
 :alt: SP4T Beams Out
 :class: module-panel
 ```

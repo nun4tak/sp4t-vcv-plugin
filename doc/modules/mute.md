@@ -1,6 +1,6 @@
 # SP4T Mute
 
-```{image} ../images/modules/SP4TMute.svg
+```{image} ../images/modules_exported/SP4T-Mute.png
 :alt: SP4T Mute
 :class: module-panel
 ```

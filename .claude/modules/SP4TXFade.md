@@ -103,5 +103,6 @@ Notes:
   is switched.
 - **Bypass:** `configBypass(AMBI_A_INPUT, AMBI_OUTPUT)`.
 - Register the module with slug `SP4T-XFade` and name "SP4T XFade" (description
-  "Ambisonic Crossfader"), and add it to the documentation (`doc/modules.md`,
-  re-running `doc/make_screenshots.py`).
+  "Ambisonic Crossfader"), and add it to the documentation (a page of its own in
+  `doc/modules/`, a card in `doc/modules/index.md`, re-running
+  `doc/make_screenshots.py`).

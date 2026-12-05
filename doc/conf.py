@@ -13,6 +13,12 @@ numfig = True
 
 exclude_patterns = ["_build", "_art", "make_screenshots.py", "README.md"]
 
+# Copied into the site as they are. TEMPORARY: _extra holds only the stand-in
+# for the old one-page manual, whose address the released plugin still points
+# its modules at; see the comment at the top of _extra/modules.html, which
+# says when to drop both it and this line.
+html_extra_path = ["_extra"]
+
 html_theme = "furo"
 html_title = "Nun4tak SP4T"
 html_static_path = ["_static"]
@@ -112,14 +118,15 @@ html_theme_options = {
         "color-header-background": "#0B0E14",
         "color-header-border": "#232834",
     },
+    "announcement": "🚧🚧🚧🚧🚧 This documentation is still <b>work in progress</b> (until the next release) 🚧🚧🚧🚧🚧",
 }
 
 
 # Furo builds its left-hand menu from document titles only, so the sections of
-# a page never appear in it. The modules all live on one page here, and their
-# groups are what a reader navigates by, so the tree is rebuilt with sections
-# included -- through Furo's own helper, which is what adds the arrows that
-# fold each branch away.
+# a page never appear in it. The module index groups its pages under a section
+# per category, and those groups are what a reader navigates by, so the tree is
+# rebuilt with sections included -- through Furo's own helper, which is what
+# adds the arrows that fold each branch away.
 def _navigation_with_sections(app, pagename, templatename, context, doctree):
     if "toctree" not in context:
         return

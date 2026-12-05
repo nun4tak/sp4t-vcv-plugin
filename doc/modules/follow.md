@@ -1,6 +1,6 @@
 # SP4T Follow
 
-```{image} ../images/modules/SP4TFollow.svg
+```{image} ../images/modules_exported/SP4T-Follow.png
 :alt: SP4T Follow
 :class: module-panel
 ```

@@ -1,6 +1,6 @@
 # SP4T Probe
 
-```{image} ../images/modules/SP4TProbe.svg
+```{image} ../images/modules_exported/SP4T-Probe.png
 :alt: SP4T Probe
 :class: module-panel
 ```

@@ -1,6 +1,6 @@
 # SP4T Rotate
 
-```{image} ../images/modules/SP4TRotate.svg
+```{image} ../images/modules_exported/SP4T-Rotate.png
 :alt: SP4T Rotate
 :class: module-panel
 ```

@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  TEMPORARY, AND MEANT TO BE DELETED.
+
+  Until 2026-12-05 the manual was one page, https://sp4t.nun4tak.net/modules.html,
+  with an anchor per module, and that is the manualUrl every module of the
+  released plugin carries: Rack's "Manual" item on a module installed from the
+  VCV Library opens modules.html#sp4t-<module>. The manual now has a page per
+  module and plugin.json points at those, but the published plugin cannot be
+  changed, so this page stands in at the old address and forwards each old
+  anchor to where it went.
+
+  It is copied into the site verbatim by html_extra_path (see conf.py) and is
+  no part of the manual: nothing links to it.
+
+  Delete it -- this file, the now empty doc/_extra/ and the html_extra_path
+  line in conf.py -- once the release carrying the new manualUrls has been in
+  the VCV Library long enough for the old links to have gone from people's
+  installations.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SP4T Modules</title>
+<script>
+	// #sp4t-stereo-in -> modules/stereo-in.html. The page names are the old
+	// anchors without the prefix, which is how they were made, so there is no
+	// table here to keep in step with the manual. Anything else -- #encoders,
+	// #coming-from-ordinary-audio -- is a section that moved to the index
+	// whole, so the hash goes with it.
+	(function () {
+		var hash = (window.location.hash || "").replace(/^#/, "");
+		var to = /^sp4t-[a-z0-9-]+$/.test(hash)
+			? "modules/" + hash.slice("sp4t-".length) + ".html"
+			: "modules/index.html" + (hash ? "#" + hash : "");
+		window.location.replace(to);
+	})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=modules/index.html"></noscript>
+</head>
+<body>
+<p>The manual now has a page per module. <a href="modules/index.html">Go to the modules</a>.</p>
+</body>
+</html>

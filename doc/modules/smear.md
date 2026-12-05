@@ -1,6 +1,6 @@
 # SP4T Smear
 
-```{image} ../images/modules/SP4TSmear.svg
+```{image} ../images/modules_exported/SP4T-Smear.png
 :alt: SP4T Smear
 :class: module-panel
 ```
