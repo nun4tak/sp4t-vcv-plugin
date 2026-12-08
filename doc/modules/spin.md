@@ -144,19 +144,36 @@ behaviours between them:
 
 With SYNC on, FREQ picks a ratio of the clock rather than a rate, snapped to
 one of `/8`, `/6`, `/4`, `/3`, `/2`, `x2/3`, `x1`, `x3/2`, `x2`, `x3`, `x4`,
-`x6`, `x8` — a division taking that many clocks per revolution, a
-multiplication that many revolutions per clock.
+`x6`, `x8` — a division taking that many beats per revolution, a
+multiplication that many revolutions per beat.
 
-The phase runs continuously and is pulled back into line on the triggers that
-start a pattern — a pattern being the ratio's own cycle, four clocks at `/4`
-and one at `x1` and above, so a revolution in progress is never cut by the
-clocks in between. Rather than jumping, the spin gives a small error back by
-running a few percent fast or slow until it is in step, the way a hand nudges
-a turntable. **Sync catch-up** in the right-click menu sets how long it takes
-over that — instantly, which is the old jump, over one pattern (the default)
-or over four. An error of more than a quarter revolution is jumped whatever
-the setting: a tempo that has changed, or a clock that has just appeared, is
-a relocation rather than a nudge.
+The phase runs continuously and is pulled back into line at the start of each
+pattern — a pattern being the ratio's own cycle, four beats at `/4` and one at
+`x1` and above, so a revolution in progress is never cut by the beats in
+between. The spin is never moved to get there: it is given a rate that lands
+it on a pattern boundary of its own accord, running a few percent fast or slow
+until it does, the way a hand nudges a turntable. A revolution is therefore
+always travelled whole, which is what a map slot on a divided frequency counts
+to know where it is in its own cycle.
+
+**Resync mode** in the right-click menu sets how far the rate may stray from
+the clock's own on the way there:
+
+- **Instant** takes the phase straight to the start of the pattern. It is the
+  one mode that moves the spin: the mapped angles step, and the revolution in
+  progress is cut short.
+- **Slewed (fast)**, the default, allows the rate half as much again or half
+  as little, which puts any error in step within one pattern. Half a
+  revolution out — the worst there is — is a pattern at half or at one and a
+  half times the speed, which is heard.
+- **Slewed (slow)** allows an eighth, so the speed never strays more than
+  12.5% and a large error is given up to four patterns to come back in.
+
+Either slewed mode lands the end of a revolution exactly on the start of a
+pattern, and a small error is in step by the next one under both — the
+difference between them shows on a large error only. The rate is worked out
+afresh at every pattern, so a tempo that moves under it is followed rather
+than fought.
 
 The screen under FREQ is what it asks for: the ratio while SYNC is on, the
 rate in Hz (or mHz, down to a few thousandths) while it is off, with a leading
@@ -178,12 +195,19 @@ without a cable it is Spin's own tempo that the ratios divide and multiply.
 Patching a clock in takes over on its first trigger, which also takes the
 phase back to the start. A tempo needs two triggers to be measured, so until
 the second one arrives the internal BPM stands in for it — the spin starts
-straight away at about the right speed rather than waiting a clock.
+straight away at about the right speed rather than waiting a beat.
+
+Clocks differ in how many pulses they send per beat: one a beat, or 4, 12 or
+24 of them (PPQN). **External clock PPQN** in the right-click menu says
+which, so that a ratio means the same thing on an external clock as on the
+internal one, and so that the stand-in tempo above is right from the first
+trigger. It applies to CLK alone; the internal clock is always a tick a
+beat.
 
 While SYNC is on, the spin also starts a revolution over rather than carrying
 on out of step whenever what it follows changes: as SYNC is switched on, as
-the clock cable is patched or unpatched, as FREQ picks another ratio, and
-as FREQ picks another ratio. A synced spin therefore always sets off from the
+the clock cable is patched or unpatched, as FREQ picks another ratio, and as
+the pulses per beat change. A synced spin therefore always sets off from the
 knob positions and in step with its clock, wherever it was left.
 
 **RESET** is a trigger in every mode, also while the spin is stopped: it takes
@@ -208,7 +232,8 @@ else.
 - **Buttons**: SYNC and STEP, each lit while it is on, and RESET
 - **Screen**: what FREQ asks for, a rate or a ratio
 - **LEDs**: one per map slot, under FREQ — off unmapped, blinking blue while
-  learning, green once mapped
+  learning, green once mapped, and off again while the module it points at is
+  not in the patch
 - **Menu**: a submenu per map slot (learn, unmap, its own frequency and
-  direction), unmap all, frequency range, sync catch-up, acceleration curve,
-  internal clock BPM
+  direction), unmap all, frequency range, resync mode, external clock PPQN,
+  acceleration curve, internal clock BPM

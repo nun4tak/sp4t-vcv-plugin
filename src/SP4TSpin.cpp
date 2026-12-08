@@ -68,18 +68,22 @@ const int SLOT_FREQ_DEFAULT = 4;
  * which of its own revolutions it is in. */
 const int REVOLUTION_CYCLE = 24;
 
-/** How long a synced spin takes to give back a phase error, in patterns: it
- * runs a few percent fast or slow until it is in step rather than jumping,
- * the way a hand nudges a turntable. 0 jumps. */
-const int CATCH_UP_PATTERNS[] = {0, 1, 4};
-const std::vector<std::string> CATCH_UP_NAMES = {"Instant (jump)", "One pattern", "Four patterns"};
-const int CATCH_UP_DEFAULT = 1;
+/** How far a synced spin lets its rate stray from the clock's own while it
+ * catches up, as a share of that rate: the spin runs a few percent fast or
+ * slow until it is in step rather than jumping, the way a hand nudges a
+ * turntable. A phase error is never more than half a revolution, so these
+ * bounds are also the patterns a resync can take at worst -- one and four --
+ * while a small error still takes a single pattern either way. 0 jumps. */
+const float RESYNC_DEVIATION[] = {0.f, 0.5f, 0.125f};
+const std::vector<std::string> RESYNC_NAMES = {"Instant", "Slewed (fast)", "Slewed (slow)"};
+const int RESYNC_DEFAULT = 1;
 
-/** Beyond this much error, in revolutions, the phase is jumped instead: a
- * tempo that has changed or a clock that has just appeared is a relocation,
- * not a nudge. Under a quarter of a revolution the correction is also always
- * smaller than the spin's own step, so the spin never backs up to catch up. */
-const float MAX_CATCH_UP = 0.25f;
+/** Pulses an external clock sends per beat, which is what the SYNC ratios are
+ * of: a clock that ticks once a beat needs 1, one that sends 24 PPQN needs 24.
+ * The internal clock is a tick a beat and takes no setting. */
+const int CLOCK_PULSES[] = {1, 2, 4, 8, 12, 24};
+const std::vector<std::string> CLOCK_PULSE_NAMES = {"1 (a tick a beat)", "2", "4", "8", "12", "24"};
+const int CLOCK_PULSES_DEFAULT = 0;
 
 /** How ACC spreads the speed over a revolution. */
 enum AccCurve {
@@ -405,9 +409,11 @@ struct SP4TSpin : Module {
 	int revolutions = 0;
 
 	/** The phase error a synced spin is still giving back: how much to add to
-	 * the phase each sample, and for how many samples. */
-	double catchUpStep = 0.0;
-	int catchUpSamples = 0;
+	 * the phase each sample, and the samples left of it. Both are worked out
+	 * afresh at every pattern; the count is a bound rather than a schedule, so
+	 * that a correction cannot outlive the clock that asked for it. */
+	double correctionRate = 0.0;
+	int correctionSamples = 0;
 
 	/** What FREQ and its CV ask for, at control rate: revolutions per second
 	 * where the spin runs free, the ratio of the clock where it follows one,
@@ -429,8 +435,12 @@ struct SP4TSpin : Module {
 	/** Set once a trigger of the external clock has come in: the first one has
 	 * nothing to measure a period against. */
 	bool clockSeen = false;
-	/** Clocks since the start of the current pattern, which the ratios that
-	 * take more than one of them are realigned on. */
+	/** Set once two of its triggers have measured the period. Until then the
+	 * phase is left alone: a correction worked out over the guessed period is
+	 * one the first real measurement would have to undo. */
+	bool clockMeasured = false;
+	/** Clock pulses since the start of the current pattern, which the ratios
+	 * that take more than one beat are realigned on. */
 	int clockCount = 0;
 
 	/** What a synced spin starts over on when it changes: whether SYNC is on,
@@ -439,6 +449,11 @@ struct SP4TSpin : Module {
 	bool syncWasOn = false;
 	bool clockWasExternal = false;
 	int lastSyncIndex = -1;
+	/** What a beat is worth in pulses of the clock in force -- the setting for
+	 * an external clock, always 1 for the internal one -- and what it was,
+	 * which a change of it starts the spin over on. */
+	int beatPulses = 1;
+	int lastBeatPulses = 1;
 
 	/** The internal clock: its period in samples, and where it is in it. */
 	float internalPeriod = 24000.f;
@@ -462,7 +477,8 @@ struct SP4TSpin : Module {
 	 * Right-click menu, saved with the patch. */
 	int freqRange = FREQ_RANGE_DEFAULT;
 	int accCurve = ACC_SINE;
-	int catchUp = CATCH_UP_DEFAULT;
+	int resyncMode = RESYNC_DEFAULT;
+	int pulsesPerBeat = CLOCK_PULSES_DEFAULT;
 	float internalBpm = BPM_DEFAULT;
 
 	/** Set while nothing is mapped and the phase has nowhere to go. */
@@ -520,11 +536,13 @@ struct SP4TSpin : Module {
 		Module::onReset(e);
 		freqRange = FREQ_RANGE_DEFAULT;
 		accCurve = ACC_SINE;
-		catchUp = CATCH_UP_DEFAULT;
+		resyncMode = RESYNC_DEFAULT;
+		pulsesPerBeat = CLOCK_PULSES_DEFAULT;
 		internalBpm = BPM_DEFAULT;
 		learningSlot = -1;
 		resetPhase();
 		clockSeen = false;
+		clockMeasured = false;
 		clockTrigger.reset();
 		resetTrigger.reset();
 		updateControls();
@@ -548,49 +566,54 @@ struct SP4TSpin : Module {
 		revolutions = 0;
 		clockCount = 0;
 		internalFrames = 0.f;
-		catchUpStep = 0.0;
-		catchUpSamples = 0;
+		correctionRate = 0.0;
+		correctionSamples = 0;
 	}
 
-	/** Brings the phase back to the start of a pattern, `patternSamples` long.
+	/** Aims the end of the revolution at the start of a pattern, a pattern
+	 * being `patternSamples` long and holding `patternRevolutions` of them.
 	 *
-	 * A small error is given back over the next pattern or four of them, the
-	 * spin running a few percent fast or slow until it is in step; a large one
-	 * is jumped, as is everything when the menu asks for it. The glide travels
-	 * through the wrap rather than over it, so the revolution count a divided
-	 * map slot reads takes care of itself; the jump has to finish the
+	 * The spin is never moved: it is given a rate that lands it on a pattern
+	 * boundary of its own accord, running a few percent fast or slow until it
+	 * does, the way a hand nudges a turntable. The boundary it aims at is the
+	 * nearest one that keeps the rate within RESYNC_DEVIATION of the clock's
+	 * own, so the further out of step it is the longer it is given, and a
+	 * revolution is always travelled whole -- which is what a map slot on a
+	 * divided frequency counts to know which of its own revolutions it is in.
+	 * The rate is worked out afresh here at every pattern, so the period behind
+	 * it can change underneath -- a tempo that moves, or a guessed period
+	 * replaced by a measured one -- with no correction left over for the next
+	 * pattern to undo.
+	 *
+	 * Only the menu's own instant setting jumps, and that one has to finish the
 	 * revolution it lands in by hand. */
-	void alignPhase(float patternSamples) {
-		// Signed distance to the start, the short way round.
+	void alignPhase(float patternSamples, int patternRevolutions) {
+		// Signed distance to the start, the short way round: behind it when
+		// negative, past it when positive, and never more than half a
+		// revolution either way.
 		double error = phase > 0.5 ? phase - 1.0 : phase;
-		bool far = std::fabs(error) > MAX_CATCH_UP;
+		float deviation = RESYNC_DEVIATION[resyncMode];
 
-		// A catch-up under way is left to finish: starting another at every
-		// pattern would re-spread what is left of the error for ever, which
-		// the multiplied ratios -- a pattern each clock -- would never come
-		// out of. Something far enough off is a relocation and is jumped
-		// whatever is under way.
-		if (catchUpSamples > 0 && !far)
-			return;
-
-		catchUpStep = 0.0;
-		catchUpSamples = 0;
-
-		// Already in step: leaving no catch-up pending is what lets the next
-		// error, whenever it turns up, be taken in hand straight away.
-		if (!far && std::fabs(error) < 1e-5)
-			return;
-
-		int patterns = CATCH_UP_PATTERNS[catchUp];
-		if (patterns > 0 && !far && patternSamples > 1.f) {
-			catchUpSamples = (int) (patternSamples * patterns);
-			catchUpStep = -error / catchUpSamples;
+		if (deviation <= 0.f || patternSamples <= 1.f) {
+			correctionRate = 0.0;
+			correctionSamples = 0;
+			if (spinSign > 0 ? phase > 0.5 : phase < 0.5)
+				countRevolutions(spinSign);
+			phase = 0.0;
 			return;
 		}
 
-		if (spinSign > 0 ? phase > 0.5 : phase < 0.5)
-			countRevolutions(spinSign);
-		phase = 0.0;
+		// Patterns to spread it over: the error rides on a rate of
+		// `patternRevolutions / patternSamples`, so this many of them keep the
+		// correction inside its share of it.
+		double patterns = std::fabs(error) / (deviation * patternRevolutions);
+		int span = std::max(1, (int) std::ceil(patterns));
+		// Held for one pattern, the next working out its own: what is left of
+		// the error then asks for one pattern fewer, so the rate stays put until
+		// the boundary it was aimed at. A clock that stops ticking leaves no
+		// correction running on.
+		correctionRate = -error / (span * (double) patternSamples);
+		correctionSamples = (int) patternSamples + 1;
 	}
 
 	bool isMapped() const {
@@ -678,21 +701,28 @@ struct SP4TSpin : Module {
 		// clock cable comes or goes, and when FREQ picks another ratio.
 		bool sync = synced();
 		bool external = inputs[CLOCK_INPUT].isConnected();
-		if (sync && (!syncWasOn || external != clockWasExternal || syncIndex != lastSyncIndex))
+		beatPulses = external ? CLOCK_PULSES[pulsesPerBeat] : 1;
+		if (sync
+		    && (!syncWasOn || external != clockWasExternal || syncIndex != lastSyncIndex
+		        || beatPulses != lastBeatPulses))
 			resetPhase();
 		syncWasOn = sync;
 		clockWasExternal = external;
 		lastSyncIndex = syncIndex;
+		lastBeatPulses = beatPulses;
 
 		internalPeriod = 60.f / internalBpm * sampleRate;
 		// The internal clock while nothing is patched in CLK, and the first
-		// guess at an external one until two of its triggers have measured it.
+		// guess at an external one until two of its triggers have measured it: a
+		// beat of the internal tempo, shared out over the pulses a beat of the
+		// external clock is set to carry.
 		if (!external) {
 			clockSeen = false;
+			clockMeasured = false;
 			clockFrames = 0.f;
 		}
-		if (!clockSeen)
-			clockPeriod = internalPeriod;
+		if (!clockMeasured)
+			clockPeriod = internalPeriod / beatPulses;
 
 		idle = !isMapped() && !outputs[PHASE_OUTPUT].isConnected();
 		updateLights();
@@ -703,7 +733,11 @@ struct SP4TSpin : Module {
 		for (int s = 0; s < NUM_SLOTS; s++) {
 			bool learning = s == learningSlot;
 			lights[SLOT_LED_LIGHT + 2 * s].setBrightness(learning && blink ? 1.f : 0.f);
-			lights[SLOT_LED_LIGHT + 2 * s + 1].setBrightness(!learning && paramHandles[s].moduleId >= 0 ? 1.f : 0.f);
+			// The resolved module rather than the id the handle keeps: Rack
+			// leaves a mapping in place when the module it points at goes, so
+			// that an undone delete gets it back, and only the module pointer
+			// says whether there is anything there to turn.
+			lights[SLOT_LED_LIGHT + 2 * s + 1].setBrightness(!learning && paramHandles[s].module ? 1.f : 0.f);
 		}
 	}
 
@@ -833,8 +867,10 @@ struct SP4TSpin : Module {
 			clockFrames = std::min(clockFrames + 1.f, MAX_CLOCK_FRAMES);
 			clockTriggered = clockTrigger.process(inputs[CLOCK_INPUT].getVoltage(), 0.1f, 1.f);
 			if (clockTriggered) {
-				if (clockSeen)
+				if (clockSeen) {
 					clockPeriod = clockFrames;
+					clockMeasured = true;
+				}
 				else
 					clockCount = 0;
 				clockSeen = true;
@@ -855,9 +891,13 @@ struct SP4TSpin : Module {
 		// multiplied ratios and every few for the divided ones. A spin FREQ
 		// has stopped stays where it is, clock or no clock.
 		const SyncRatio& ratio = SYNC_RATIOS[syncIndex];
+		// A beat is a pulse of the internal clock and `beatPulses` of an
+		// external one; the ratios, and the patterns they are realigned on, are
+		// of beats either way.
+		float beatPeriod = clockPeriod * beatPulses;
 		if (clockTriggered && sync && spinSign != 0) {
-			if (clockCount == 0 || clockCount >= ratio.clocks) {
-				alignPhase(clockPeriod * ratio.clocks);
+			if (clockCount == 0 || clockCount >= ratio.clocks * beatPulses) {
+				alignPhase(beatPeriod * ratio.clocks, (int) std::lround((double) ratio.ratio * ratio.clocks));
 				clockCount = 1;
 			}
 			else
@@ -867,15 +907,15 @@ struct SP4TSpin : Module {
 		if (!sync) {
 			advancePhase(spinSign * (double) rate * args.sampleTime);
 		}
-		else if (clockPeriod > 0.f) {
+		else if (beatPeriod > 0.f) {
 			// What is left of a phase error rides on the nominal rate, which
 			// is what makes the spin run fast or slow until it is in step.
 			double correction = 0.0;
-			if (catchUpSamples > 0) {
-				correction = catchUpStep;
-				catchUpSamples--;
+			if (correctionSamples > 0) {
+				correction = correctionRate;
+				correctionSamples--;
 			}
-			advancePhase(spinSign * (double) ratio.ratio / clockPeriod + correction);
+			advancePhase(spinSign * (double) ratio.ratio / beatPeriod + correction);
 		}
 
 		warpedPhase = warpPhase(phase);
@@ -904,7 +944,8 @@ struct SP4TSpin : Module {
 		json_t* rootJ = json_object();
 		json_object_set_new(rootJ, "freqRange", json_integer(freqRange));
 		json_object_set_new(rootJ, "accCurve", json_integer(accCurve));
-		json_object_set_new(rootJ, "catchUp", json_integer(catchUp));
+		json_object_set_new(rootJ, "resyncMode", json_integer(resyncMode));
+		json_object_set_new(rootJ, "pulsesPerBeat", json_integer(pulsesPerBeat));
 		json_object_set_new(rootJ, "internalBpm", json_real(internalBpm));
 
 		json_t* slotsJ = json_array();
@@ -927,9 +968,13 @@ struct SP4TSpin : Module {
 		json_t* accCurveJ = json_object_get(rootJ, "accCurve");
 		if (accCurveJ)
 			accCurve = math::clamp((int) json_integer_value(accCurveJ), 0, ACC_CURVES_LEN - 1);
-		json_t* catchUpJ = json_object_get(rootJ, "catchUp");
-		if (catchUpJ)
-			catchUp = math::clamp((int) json_integer_value(catchUpJ), 0, (int) CATCH_UP_NAMES.size() - 1);
+		json_t* resyncModeJ = json_object_get(rootJ, "resyncMode");
+		if (resyncModeJ)
+			resyncMode = math::clamp((int) json_integer_value(resyncModeJ), 0, (int) RESYNC_NAMES.size() - 1);
+		json_t* pulsesPerBeatJ = json_object_get(rootJ, "pulsesPerBeat");
+		if (pulsesPerBeatJ)
+			pulsesPerBeat =
+				math::clamp((int) json_integer_value(pulsesPerBeatJ), 0, (int) CLOCK_PULSE_NAMES.size() - 1);
 		json_t* internalBpmJ = json_object_get(rootJ, "internalBpm");
 		if (internalBpmJ)
 			internalBpm = math::clamp((float) json_number_value(internalBpmJ), BPM_MIN, BPM_MAX);
@@ -1092,13 +1137,23 @@ struct SP4TSpinWidget : ModuleWidget {
 		range->disabled = module->synced();
 		menu->addChild(range);
 
-		MenuItem* catchUp = createIndexSubmenuItem(
-			"Sync catch-up",
-			CATCH_UP_NAMES,
-			[=]() { return module->catchUp; },
-			[=](int index) { module->catchUp = index; });
-		catchUp->disabled = !module->synced();
-		menu->addChild(catchUp);
+		MenuItem* resync = createIndexSubmenuItem(
+			"Resync mode",
+			RESYNC_NAMES,
+			[=]() { return module->resyncMode; },
+			[=](int index) { module->resyncMode = index; });
+		resync->disabled = !module->synced();
+		menu->addChild(resync);
+
+		// Only an external clock has pulses to count: the internal one is a tick
+		// a beat.
+		MenuItem* pulses = createIndexSubmenuItem(
+			"External clock PPQN",
+			CLOCK_PULSE_NAMES,
+			[=]() { return module->pulsesPerBeat; },
+			[=](int index) { module->pulsesPerBeat = index; });
+		pulses->disabled = !module->inputs[SP4TSpin::CLOCK_INPUT].isConnected();
+		menu->addChild(pulses);
 
 		menu->addChild(createIndexSubmenuItem(
 			"Acceleration curve",

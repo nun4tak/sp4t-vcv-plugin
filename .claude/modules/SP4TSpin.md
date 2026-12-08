@@ -100,7 +100,10 @@ Deliberately not spinnable:
   SYNC is on, the rate in Hz or mHz while it is off, "-" in reverse, "STOP"
   while stopped), for the one-row screen the panel may still find room for --
   between the title and the buttons, or between the buttons and FREQ.
-- 4 LEDs: map slots 1 to 4
+- 4 LEDs: map slots 1 to 4. Green from `ParamHandle::module`, not from its
+  `moduleId`: Rack keeps a mapping when the module it points at is removed (an
+  undone delete restores it) and only nulls the pointer, so the id would leave
+  the LED lit over nothing -- which is what the menu already reads.
   - off: slot unmapped
   - blinking blue (`#59C2FF`): slot waiting for a knob to be touched (learn)
   - green (`#AAD94C`): slot mapped
@@ -135,7 +138,12 @@ Deliberately not spinnable:
   - Unmap all, in a group of its own just below the four map slots
   - Frequency range: SLOW or FAST, default FAST. Disabled (greyed out) while SYNC
     is on, where FREQ picks a ratio rather than a rate.
-  - Sync catch-up: instant (jump), one pattern (default) or four patterns
+  - Resync mode: instant (a jump), slewed fast (default) or slewed slow --
+    how far the rate may stray from the clock's own while it comes back in
+    step, half of it or an eighth, which is one pattern or four at worst
+  - External clock PPQN: 1 (default), 2, 4, 8, 12 or 24, for a CLK that
+    sends several pulses per beat (PPQN). Disabled while nothing is patched
+    into CLK; the internal clock is always a tick a beat.
   - Acceleration curve: sine (default), linear or power
   - Internal clock: a BPM slider, 20 to 300, default 120
 
@@ -286,39 +294,52 @@ their encoder or beam gains the same way, so jumps do not click.
 - SYNC off: the phase advances at `rate * sampleTime`, the rate FREQ sets.
 - SYNC on: FREQ picks a ratio of the clock from /8, /6, /4, /3, /2, x2/3, x1,
   x3/2, x2, x3, x4, x6, x8 (negative on the left half of the knob, stopped at
-  the center). The phase advances continuously at `ratio / period` and is
-  realigned on the clock, on the triggers that start a pattern: every
-  `clocks` triggers, `clocks` being the denominator of the ratio (8 for /8, 3
-  for x2/3, 2 for x3/2, 1 for the whole multiplications), so it never drifts.
-- The realignment is a nudge rather than a jump (`SP4TSpin::alignPhase()`):
-  the signed error to the start of the pattern, the short way round, is given
-  back over the next pattern or four of them (menu), as a correction added to
-  the phase step. Notes on it:
+  the center). The ratios are of a *beat*, which is one pulse of the internal
+  clock and `beatPulses` of an external one (the menu setting above): the
+  phase advances continuously at `ratio / beatPeriod` and is realigned at the
+  start of each pattern, every `clocks * beatPulses` pulses, `clocks` being
+  the denominator of the ratio (8 for /8, 3 for x2/3, 2 for x3/2, 1 for the
+  whole multiplications), so it never drifts.
+- The realignment never moves the spin (`SP4TSpin::alignPhase()`): it sets a
+  rate that lands the end of the revolution on the start of a pattern, the
+  signed error to that start -- the short way round, so never more than half a
+  revolution -- spread over `span` patterns as a rate added to the phase step.
+  Notes on it:
+  - `span` is the fewest patterns that keep the correction within
+    `RESYNC_DEVIATION` of the nominal rate,
+    `ceil(|error| / (deviation * patternRevolutions))`. The bounds 0.5 and
+    0.125 therefore take one and four patterns at worst, which is what the
+    menu names them, while a small error takes a single pattern either way.
+  - it is worked out afresh at every pattern and never scheduled ahead, so the
+    period behind it can change underneath -- a tempo that moves, or a guessed
+    period replaced by a measured one -- with nothing left over for the next
+    pattern to undo. The re-planning is self-consistent: what is left of the
+    error asks for one pattern fewer, so the rate holds until the boundary it
+    was aimed at and the landing is exact.
+  - `correctionSamples` bounds a correction to its own pattern, so one cannot
+    outlive a clock that has stopped ticking.
   - the window is the pattern, so it already scales with the ratio: four
-    clocks at /4, one at x1 and above.
-  - an error beyond a quarter revolution is jumped instead. Under that, the
-    correction is always smaller than the spin's own step, so the spin never
-    backs up to catch up (a pattern holds at least one revolution, so the
-    nominal step is at least 1/patternSamples against at most
-    0.25/patternSamples).
-  - a catch-up under way is left to finish rather than re-spread at the next
-    pattern, which the multiplied ratios -- a pattern per clock -- would never
-    come out of; and an error too small to matter starts no catch-up at all,
-    so the next real one is taken in hand straight away.
-  - the glide travels through the phase wrap, so the revolution count a
-    divided map slot reads takes care of itself; only the jump has to finish
-    the revolution it lands in by hand.
+    beats at /4, one at x1 and above.
+  - the deviation is a share of the nominal rate, so the spin never backs up
+    to catch up, and a revolution is always travelled whole -- which is what a
+    map slot on a divided frequency counts to know which of its own
+    revolutions it is in.
+  - the correction travels through the phase wrap, so that revolution count
+    takes care of itself. Only the instant resync mode jumps, and that one has
+    to finish the revolution it lands in by hand.
 - STEP on: the phase it sends out is snapped to the DIV divisions of a
   revolution (see above), whether SYNC is on or not.
 - While SYNC is on the phase is taken back to 0 whenever what it follows
   changes, rather than carrying on out of step: as SYNC is switched on, as the
-  clock cable is patched or unpatched, and as FREQ picks another ratio, so
-  that a synced spin sets off from the knobs and in step with its clock.
+  clock cable is patched or unpatched, as FREQ picks another ratio, and as
+  the pulses per beat change, so that a synced spin sets off from the knobs
+  and in step with its clock.
 - The clock is the one patched into CLK, or an internal clock of
   `internalBpm` beats per minute while nothing is. An external clock is
   measured between its triggers: its first trigger restarts the spin from the
-  knobs and keeps the internal period as a first guess, the second measures
-  the real one. The internal clock runs whether or not it is being followed,
+  knobs and keeps a pulse's share of the internal period as a first guess
+  (`internalPeriod / beatPulses`, which is the real thing when the pulses per
+  beat are set right), the second measures it. The internal clock runs whether or not it is being followed,
   so that it is in step with itself when a cable goes.
 - RESET is a trigger in every mode, also while the spin is stopped, and
   restarts the internal clock with the phase. The RESET button of the panel
