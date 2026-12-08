@@ -19,7 +19,7 @@
     <!-- next to the top screw -->
     <text id="title-prefix" x="14.848" y="3.728" style="font-weight:bold;font-size:3.321px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan sodipodi:role="line" id="title-prefix-tspan" x="14.848" y="3.728">SP<tspan fill="#22a4e6" id="title-accent">4</tspan>T</tspan></text>
     <!-- just under the top screws -->
-    <text id="title" x="10.16" y="10.2" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan sodipodi:role="line" id="title-tspan" x="10.16" y="10.2">XFADE</tspan></text>
+    <text id="title" x="10.16" y="9" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan sodipodi:role="line" id="title-tspan" x="10.16" y="9">XFADE</tspan></text>
     <!-- next to the bottom screw -->
     <text id="brand" x="14.862" y="125.958" style="font-weight:bold;font-size:4px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#3a4049"><tspan sodipodi:role="line" id="brand-tspan" x="14.862" y="125.958">\n.tk\</tspan></text>
     <!-- MIX: large knob, trim, CV input (same positions as Blur Sharp's AMOUNT) -->
