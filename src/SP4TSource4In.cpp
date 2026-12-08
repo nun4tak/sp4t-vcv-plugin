@@ -2,6 +2,7 @@
 #include "components.hpp"
 #include "AmbiEncoder.hpp"
 #include "AmbisonicDisplay.hpp"
+#include "SpinHost.hpp"
 #include "SphericalCoordinates.hpp"
 
 #include <string>
@@ -16,7 +17,7 @@ const NVGcolor SOURCE_COLOR = nvgRGB(0xff, 0xb4, 0x54);
 } // namespace
 
 
-struct SP4TSource4In : Module {
+struct SP4TSource4In : Module, sp4t::SpinHost {
 	enum ParamId {
 		SRC1_AZ_PARAM,
 		SRC2_AZ_PARAM,
@@ -104,6 +105,13 @@ struct SP4TSource4In : Module {
 		// sources whenever one is plugged or unplugged.
 		encoder.setPostScaling(false);
 
+		// The angles SP4T Spin may turn: the four azimuths and the four
+		// elevations.
+		for (int i = 0; i < NUM_SOURCE_INPUTS; i++) {
+			addSpinTarget(SRC1_AZ_PARAM + i);
+			addSpinTarget(SRC1_ELEV_PARAM + i);
+		}
+
 		controlDivider.setDivision(16);
 		updateControls();
 	}
@@ -138,6 +146,12 @@ struct SP4TSource4In : Module {
 			if (inputs[SRC1_ELEV_CV_INPUT + i].isConnected())
 				elevCvInput = i;
 
+			// What SP4T Spin turns this source by, which is 0 for an angle it
+			// has not mapped: the same offset for every channel of the input,
+			// as they share the column's two knobs.
+			float azOffset = getSpinOffset(SRC1_AZ_PARAM + i);
+			float elevOffset = getSpinOffset(SRC1_ELEV_PARAM + i);
+
 			// A point source per channel of the cable patched into this input,
 			// all of them taking that column's two knobs, each its own channel
 			// of the two CV signals in force (channel 1 of a monophonic one,
@@ -147,12 +161,19 @@ struct SP4TSource4In : Module {
 				float azCv = azCvInput < 0 ? 0.f : inputs[SRC1_AZ_CV_INPUT + azCvInput].getPolyVoltage(c);
 				float elevCv = elevCvInput < 0 ? 0.f : inputs[SRC1_ELEV_CV_INPUT + elevCvInput].getPolyVoltage(c);
 
-				// Beyond +/-180 degrees, the azimuth wraps around. The elevation
-				// doesn't go past the poles (the rear is reached with the azimuth).
-				float azimuth = getAngle(SRC1_AZ_PARAM + i, azCv, 180.f);
+				// Beyond +/-180 degrees, the azimuth wraps around. The knob and
+				// the CV do not take the elevation past the poles (the rear is
+				// reached with the azimuth), while Spin carries it on round the
+				// meridian: past +/-90 degrees it is the far side of the sphere
+				// coming back down, which is the direction encoded below.
+				//
+				// Spin's offset is added where the CV is, i.e. before the
+				// azimuth sign option, so that mapping an angle does what
+				// patching Spin's OUT into its CV input would.
+				float azimuth = getAngle(SRC1_AZ_PARAM + i, azCv, 180.f) + azOffset;
 				if (flipAzimuth)
 					azimuth = -azimuth;
-				float elevation = math::clamp(getAngle(SRC1_ELEV_PARAM + i, elevCv, 90.f), -90.f, 90.f);
+				float elevation = math::clamp(getAngle(SRC1_ELEV_PARAM + i, elevCv, 90.f), -90.f, 90.f) + elevOffset;
 
 				Source& source = sources[numSources];
 				source.direction = sp4t::vectorToDirection(sp4t::directionToVector(azimuth, elevation));

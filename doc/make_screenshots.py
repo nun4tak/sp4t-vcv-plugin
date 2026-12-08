@@ -42,6 +42,9 @@ BLANK = "SP4TBlank"
 BLANK_WIDTH_HP = 6
 PANEL_COLOUR = {False: "#d8dbdf", True: "#2a2e35"}
 
+# Buttons with no "on" state of their own to show (SP4TActionButton).
+ACTION_BUTTONS = ("prev-", "next-", "reset-")
+
 # What the radius of a placeholder in the components layer stands for, to the
 # nearest tenth of a millimetre: they are hand-placed, so not all identical. A
 # knob is two pieces, the body and the part that turns.
@@ -206,8 +209,7 @@ def draw(module, dark):
         if kind == "jack":
             kind = ("SP4TAmbiPort",) if "ambi" in name else ("PJ301M",)
         elif kind == "button":
-            # The prev/next buttons are the ones with no "on" state to show.
-            action = name.startswith(("prev-", "next-"))
+            action = name.startswith(ACTION_BUTTONS)
             kind = (f"SP4T{'Action' if action else ''}Button_0",)
         elif kind == "switch":
             # The order switch is the only three-position one.

@@ -316,3 +316,12 @@ struct SP4TSignalLight : app::ModuleLightWidget {
 		nvgFill(args.vg);
 	}
 };
+
+
+/** SP4TSignalLight with a second base colour, for the map slots of SP4T Spin:
+ * the Ayu blue it already emits says the slot is waiting for a knob to be
+ * touched, the green added here that the slot is mapped -- the same green Spin
+ * marks a mapped knob with. */
+struct SP4TSlotLight : SP4TSignalLight {
+	SP4TSlotLight() { addBaseColor(nvgRGB(0xaa, 0xd9, 0x4c)); }
+};

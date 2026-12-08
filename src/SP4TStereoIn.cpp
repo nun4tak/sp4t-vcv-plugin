@@ -2,6 +2,7 @@
 #include "components.hpp"
 #include "AmbiEncoder.hpp"
 #include "AmbisonicDisplay.hpp"
+#include "SpinHost.hpp"
 #include "SphericalCoordinates.hpp"
 
 #include <cmath>
@@ -34,7 +35,7 @@ const NVGcolor SOURCE_RIGHT = nvgRGB(0xf0, 0x71, 0x78);
 } // namespace
 
 
-struct SP4TStereoIn : Module {
+struct SP4TStereoIn : Module, sp4t::SpinHost {
 	enum ParamId {
 		AZIMUTH_PARAM,
 		ELEVATION_PARAM,
@@ -109,6 +110,10 @@ struct SP4TStereoIn : Module {
 		configInput(RIGHT_INPUT, "Right");
 		configOutput(AMBI_OUTPUT, "Ambisonic (ACN/SN3D)");
 
+		// The angles SP4T Spin may turn.
+		addSpinTarget(AZIMUTH_PARAM);
+		addSpinTarget(ELEVATION_PARAM);
+
 		controlDivider.setDivision(16);
 		updateControls();
 	}
@@ -123,22 +128,33 @@ struct SP4TStereoIn : Module {
 
 	/** Knob value plus the CV input scaled by its attenuverter (attenuator for
 	 * the spread), where `fullScaleVoltage` (5 V bipolar, 10 V unipolar) spans
-	 * `range` degrees. */
-	float getAngle(int paramId, int cvParamId, int inputId, float range, float fullScaleVoltage) {
+	 * `range` degrees.
+	 *
+	 * `clampTo` (0: none) holds what the knob and the CV may ask for, which is
+	 * how the elevation stops at the poles. What SP4T Spin adds comes after it
+	 * and before the direction switch, where the CV is added, so a spin can
+	 * still take the elevation over them. */
+	float getAngle(int paramId, int cvParamId, int inputId, float range, float fullScaleVoltage, float clampTo = 0.f) {
 		float cv = inputs[inputId].getVoltage() / fullScaleVoltage;
-		return params[paramId].getValue() + params[cvParamId].getValue() * cv * range;
+		float angle = params[paramId].getValue() + params[cvParamId].getValue() * cv * range;
+		if (clampTo > 0.f)
+			angle = math::clamp(angle, -clampTo, clampTo);
+		return angle + getSpinOffset(paramId);
 	}
 
 	void updateControls() {
 		encoder.setOrder((int) params[ORDER_PARAM].getValue() + 1);
 
-		// Beyond +/-180 degrees, the azimuth wraps around. The elevation doesn't
-		// go past the poles (the rear is reached with the azimuth).
+		// Beyond +/-180 degrees, the azimuth wraps around.
 		float azimuth = getAngle(AZIMUTH_PARAM, AZIMUTH_CV_PARAM, AZIMUTH_CV_INPUT, 180.f, 5.f);
 		if (params[AZIMUTH_CV_SWITCH_PARAM].getValue() > 0.5f)
 			azimuth = -azimuth;
-		float elevation =
-			math::clamp(getAngle(ELEVATION_PARAM, ELEVATION_CV_PARAM, ELEVATION_CV_INPUT, 90.f, 5.f), -90.f, 90.f);
+
+		// The knob and the CV do not take the elevation past the poles (the rear
+		// is reached with the azimuth), while SP4T Spin carries it on round the
+		// meridian: past +/-90 degrees it is the far side of the sphere coming
+		// back down, which is the direction encoded.
+		float elevation = getAngle(ELEVATION_PARAM, ELEVATION_CV_PARAM, ELEVATION_CV_INPUT, 90.f, 5.f, 90.f);
 		float spread = math::clamp(getAngle(SPREAD_PARAM, SPREAD_CV_PARAM, SPREAD_CV_INPUT, 90.f, 10.f), 0.f, 90.f);
 
 		// Stereo as soon as the right input is connected.

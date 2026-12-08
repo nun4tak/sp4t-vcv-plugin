@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T Spin panel, light theme. 4 HP. Units: mm.
+     Prototype, not used by the build. -->
+
+<svg
+   version="1.1"
+   width="20.32mm"
+   height="128.5mm"
+   viewBox="0 0 20.32 128.5"
+   id="svg8"
+   sodipodi:docname="SP4TSpinTest01.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview8"
+     inkscape:document-units="mm"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.9734711"
+     inkscape:cx="27.362954"
+     inkscape:cy="288.0711"
+     inkscape:window-width="1512"
+     inkscape:window-height="916"
+     inkscape:window-x="0"
+     inkscape:window-y="38"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="panel" />
+  <defs
+     id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <linearGradient
+       id="screw-g1"
+       gradientUnits="userSpaceOnUse"
+       x1="219.99944"
+       y1="6477.3999"
+       x2="232.99944"
+       y2="6477.3999"
+       gradientTransform="matrix(6.123234e-17 1 1 -6.123234e-17 -6469.8999 -219)">
+      <stop
+         offset="0"
+         stop-color="#ABA9A9"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#8F8F8F"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="screw-g2"
+       gradientUnits="userSpaceOnUse"
+       x1="220.68697"
+       y1="6477.3999"
+       x2="232.31085"
+       y2="6477.3999"
+       gradientTransform="matrix(6.123234e-17 1 1 -6.123234e-17 -6469.8999 -219)">
+      <stop
+         offset="0.00559"
+         stop-color="#F5F5F5"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#C2C2C2"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="screw-g3"
+       gradientUnits="userSpaceOnUse"
+       x1="221.13403"
+       y1="6477.3999"
+       x2="231.86378"
+       y2="6477.3999"
+       gradientTransform="matrix(6.123234e-17 1 1 -6.123234e-17 -6469.8999 -219)">
+      <stop
+         offset="0.00559"
+         stop-color="#EBEBEB"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#CCCCCC"
+         id="stop6" />
+    </linearGradient>
+    <symbol
+       id="ScrewSilver"
+       viewBox="0 0 15 14.9989">
+      <circle
+         fill="url(#screw-g1)"
+         cx="7.5"
+         cy="7.49944"
+         r="6.5"
+         id="circle6" />
+      <circle
+         fill="url(#screw-g2)"
+         cx="7.5"
+         cy="7.49891"
+         r="5.81194"
+         id="circle7" />
+      <circle
+         fill="url(#screw-g3)"
+         cx="7.5"
+         cy="7.49891"
+         r="5.36487"
+         id="circle8" />
+      <path
+         fill="#8C8C8C"
+         d="M10.96889,6.80997L9.00528,6.57471C8.70384,6.5386,8.46626,6.30092,8.43027,5.99947L8.19598,4.03719c-0.01021-0.08553-0.08276-0.14993-0.1689-0.14993H6.97294c-0.08613,0-0.15867,0.06438-0.16889,0.1499l-0.23484,1.9634C6.53315,6.30204,6.29544,6.5397,5.99394,6.57569L4.03118,6.81003c-0.08554,0.01021-0.14993,0.08276-0.14993,0.1689v1.0542c0,0.08613,0.06438,0.15866,0.1499,0.16889l1.96299,0.2348C6.29557,8.47287,6.5332,8.7105,6.56925,9.01193l0.23479,1.96293c0.01023,0.08552,0.08277,0.1499,0.16889,0.1499h1.0542c0.08612,0,0.15865-0.06436,0.16889-0.14986l0.23521-1.96318c0.03611-0.30139,0.27372-0.53895,0.57512-0.57499l1.96249-0.2347c0.08552-0.01023,0.1499-0.08276,0.1499-0.16889V6.97886C11.11875,6.89275,11.05439,6.82022,10.96889,6.80997z"
+         id="path8" />
+    </symbol>
+    <linearGradient
+       id="jack-g16"
+       gradientUnits="userSpaceOnUse"
+       x1="-602.15857"
+       y1="1785.6912"
+       x2="-578.78363"
+       y2="1785.6912"
+       gradientTransform="matrix(0,1,1,0,-1773.8412,602.39905)">
+      <stop
+         offset="0"
+         stop-color="#828181"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#575757"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="jack-g17"
+       gradientUnits="userSpaceOnUse"
+       x1="1062.069"
+       y1="-4091.6899"
+       x2="1084.2738"
+       y2="-4091.6899"
+       gradientTransform="rotate(90,-1509.3041,-2570.5358)">
+      <stop
+         offset="0.00559"
+         stop-color="#FFFFFF"
+         id="stop10" />
+      <stop
+         offset="1"
+         stop-color="#7A7A7A"
+         id="stop11" />
+    </linearGradient>
+    <linearGradient
+       id="jack-g18"
+       gradientUnits="userSpaceOnUse"
+       x1="58.861809"
+       y1="-54.6409"
+       x2="58.861809"
+       y2="-51.86816"
+       gradientTransform="matrix(1,0,0,-1,-47.00625,-41.32658)">
+      <stop
+         offset="0"
+         stop-color="#FFFBFD"
+         id="stop12" />
+      <stop
+         offset="1"
+         stop-color="#808080"
+         id="stop13" />
+    </linearGradient>
+    <linearGradient
+       id="jack-g19"
+       gradientUnits="userSpaceOnUse"
+       x1="-1240.7925"
+       y1="-381.89734"
+       x2="-1223.3157"
+       y2="-381.89734"
+       gradientTransform="matrix(0,-1,-1,0,-370.04718,-1220.1261)">
+      <stop
+         offset="0"
+         stop-color="#B0AEAE"
+         id="stop14" />
+      <stop
+         offset="1"
+         stop-color="#616161"
+         id="stop15" />
+    </linearGradient>
+    <linearGradient
+       id="jack-g20"
+       gradientUnits="userSpaceOnUse"
+       x1="-1884.8636"
+       y1="21.48288"
+       x2="-1884.8636"
+       y2="6.22048"
+       gradientTransform="rotate(180,-936.50671,12.88983)">
+      <stop
+         offset="0"
+         stop-color="#FFFEFE"
+         id="stop16" />
+      <stop
+         offset="1"
+         stop-color="#545454"
+         id="stop17" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g16"
+       id="linearGradient17"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,1,1,0,-1773.8412,602.39905)"
+       x1="-602.15857"
+       y1="1785.6912"
+       x2="-578.78363"
+       y2="1785.6912" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g17"
+       id="linearGradient18"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="rotate(90,-1509.3041,-2570.5358)"
+       x1="1062.069"
+       y1="-4091.6899"
+       x2="1084.2738"
+       y2="-4091.6899" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g18"
+       id="linearGradient19"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,-1,-47.00625,-41.32658)"
+       x1="58.861809"
+       y1="-54.6409"
+       x2="58.861809"
+       y2="-51.86816" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g19"
+       id="linearGradient20"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,-1,-1,0,-370.04718,-1220.1261)"
+       x1="-1240.7925"
+       y1="-381.89734"
+       x2="-1223.3157"
+       y2="-381.89734" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g20"
+       id="linearGradient21"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="rotate(180,-936.50671,12.88983)"
+       x1="-1884.8636"
+       y1="21.48288"
+       x2="-1884.8636"
+       y2="6.22048" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g16"
+       id="linearGradient104"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,1,1,0,-1773.8412,602.39905)"
+       x1="-602.15857"
+       y1="1785.6912"
+       x2="-578.78363"
+       y2="1785.6912" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g17"
+       id="linearGradient105"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="rotate(90,-1509.3041,-2570.5358)"
+       x1="1062.069"
+       y1="-4091.6899"
+       x2="1084.2738"
+       y2="-4091.6899" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g18"
+       id="linearGradient106"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,-1,-47.00625,-41.32658)"
+       x1="58.861809"
+       y1="-54.6409"
+       x2="58.861809"
+       y2="-51.86816" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g19"
+       id="linearGradient107"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,-1,-1,0,-370.04718,-1220.1261)"
+       x1="-1240.7925"
+       y1="-381.89734"
+       x2="-1223.3157"
+       y2="-381.89734" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#jack-g20"
+       id="linearGradient108"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="rotate(180,-936.50671,12.88983)"
+       x1="-1884.8636"
+       y1="21.48288"
+       x2="-1884.8636"
+       y2="6.22048" />
+    <!-- SP4TAmbiPort.svg (PJ301M with the Ayu-blue outer ring) -->
+    <symbol
+       id="SP4TAmbiPort"
+       viewBox="0 0 23.7 23.7">
+      <path
+         d="m 11.85025,23.61541 c -6.44467,0 -11.68796,-5.24279 -11.68796,-11.68697 0,-6.44517 5.24329,-11.68796 11.68796,-11.68796 6.44467,0 11.68747,5.24279 11.68747,11.68797 0,6.44417 -5.24279,11.68696 -11.68747,11.68696 z"
+         id="path9"
+         style="fill:url(#linearGradient17)" />
+      <circle
+         cx="11.85"
+         cy="11.9397"
+         r="11.1024"
+         id="circle9"
+         style="fill:url(#linearGradient18)" />
+      <circle
+         fill="#22A4E6"
+         cx="11.85"
+         cy="11.9397"
+         r="10.4435"
+         id="circle10" />
+      <path
+         d="M 1.52136,10.54158 1.09168,10.95843 C 0.65175,11.5374 0.6549,12.3395 1.09936,12.915 l 0.39828,0.36948 20.70001,0.02984 0.40244,-0.38429 c 0.45989,-0.57286 0.46323,-1.38741 0.008,-1.96402 L 22.19765,10.565 Z"
+         id="path10"
+         style="fill:url(#linearGradient19)" />
+      <circle
+         cx="11.8501"
+         cy="11.9279"
+         r="8.7384"
+         id="circle11"
+         style="fill:url(#linearGradient20)" />
+      <circle
+         fill="#1f1f1f"
+         cx="11.8501"
+         cy="11.9279"
+         r="8.1666"
+         id="circle12" />
+      <path
+         opacity="0.28"
+         fill="#404040"
+         d="m 11.85015,4.29678 c 4.21318,0 7.62864,3.78218 7.62864,8.44773 0,4.66555 -3.41546,9.28764 -7.62864,9.28764 -4.21318,0 -7.62864,-4.62209 -7.62864,-9.28764 0,-4.66555 3.41546,-8.44773 7.62864,-8.44773 z"
+         id="path12" />
+      <circle
+         cx="11.8501"
+         cy="11.928"
+         r="7.6312"
+         id="circle13"
+         style="fill:url(#linearGradient21)" />
+      <circle
+         fill="#e0e0e0"
+         cx="11.8501"
+         cy="11.928"
+         r="6.8"
+         id="circle14" />
+      <g
+         opacity="0.43"
+         id="g16">
+        <path
+           fill="#404040"
+           d="m 11.85016,4.74578 c 4.17474,0 7.56128,3.25714 7.62286,7.29614 0.00055,-0.03833 0.0057,-0.0755 0.0057,-0.11395 0,-4.2146 -3.41541,-7.63116 -7.6286,-7.63116 -4.21319,0 -7.62866,3.41656 -7.62866,7.63116 0,0.03845 0.00519,0.07562 0.00574,0.11395 0.06158,-4.039 3.44818,-7.29614 7.62292,-7.29614 z"
+           id="path14" />
+        <path
+           opacity="0.28"
+           fill="#404040"
+           d="m 4.22723,12.04192 c -0.00055,0.03723 -0.00574,0.07324 -0.00574,0.1106 0,4.09058 3.41547,7.40668 7.62866,7.40668 -4.17473,-0.00001 -7.56133,-3.35578 -7.62292,-7.51728 z"
+           id="path15" />
+        <path
+           opacity="0.28"
+           fill="#404040"
+           d="m 11.85016,19.55919 c 4.2132,0 7.6286,-3.3161 7.6286,-7.40668 0,-0.03735 -0.0052,-0.07336 -0.0057,-0.1106 -0.06158,4.16151 -3.44812,7.51728 -7.62286,7.51728 z"
+           id="path16" />
+      </g>
+      <circle
+         fill="#000000"
+         cx="11.8501"
+         cy="11.9279"
+         r="4.8673"
+         id="circle16" />
+    </symbol>
+    <!-- SP4TSwitchTwo_0.svg (top position, i.e. value 0) -->
+    <symbol
+       id="SP4TSwitchTwo"
+       viewBox="0 0 13.457 20.6126">
+      <rect
+         id="body-3"
+         x="0"
+         y="0"
+         width="13.457"
+         height="20.6126"
+         rx="1.418"
+         fill="#15181d" />
+      <rect
+         id="slot"
+         x="1.2578"
+         y="1.2164"
+         width="10.9414"
+         height="18.1267"
+         rx="0.6"
+         fill="#0b0d11" />
+      <rect
+         id="handle"
+         x="1.2578"
+         y="1.2164"
+         width="10.9414"
+         height="8.8465"
+         rx="0.6"
+         fill="#6c7380" />
+      <rect
+         id="grip"
+         x="2.6"
+         y="5.201"
+         width="8.257"
+         height="0.8774"
+         fill="#d9d7ce" />
+    </symbol>
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <symbol
+       id="PJ301M"
+       viewBox="0 0 23.7 23.7">
+      <path
+         d="m 11.85025,23.61541 c -6.44467,0 -11.68796,-5.24279 -11.68796,-11.68697 0,-6.44517 5.24329,-11.68796 11.68796,-11.68796 6.44467,0 11.68747,5.24279 11.68747,11.68797 0,6.44417 -5.24279,11.68696 -11.68747,11.68696 z"
+         id="path90"
+         style="fill:url(#linearGradient104)" />
+      <circle
+         cx="11.85"
+         cy="11.9397"
+         r="11.1024"
+         id="circle90-6"
+         style="fill:url(#linearGradient105)" />
+      <circle
+         fill="#e0e0e0"
+         cx="11.85"
+         cy="11.9397"
+         r="10.4435"
+         id="circle91-7" />
+      <path
+         d="M 1.52136,10.54158 1.09168,10.95843 C 0.65175,11.5374 0.6549,12.3395 1.09936,12.915 l 0.39828,0.36948 20.70001,0.02984 0.40244,-0.38429 c 0.45989,-0.57286 0.46323,-1.38741 0.008,-1.96402 L 22.19765,10.565 Z"
+         id="path91-9"
+         style="fill:url(#linearGradient106)" />
+      <circle
+         cx="11.8501"
+         cy="11.9279"
+         r="8.7384"
+         id="circle92"
+         style="fill:url(#linearGradient107)" />
+      <circle
+         fill="#1f1f1f"
+         cx="11.8501"
+         cy="11.9279"
+         r="8.1666"
+         id="circle93-4" />
+      <path
+         opacity="0.28"
+         fill="#404040"
+         d="m 11.85015,4.29678 c 4.21318,0 7.62864,3.78218 7.62864,8.44773 0,4.66555 -3.41546,9.28764 -7.62864,9.28764 -4.21318,0 -7.62864,-4.62209 -7.62864,-9.28764 0,-4.66555 3.41546,-8.44773 7.62864,-8.44773 z"
+         id="path93-1" />
+      <circle
+         cx="11.8501"
+         cy="11.928"
+         r="7.6312"
+         id="circle94"
+         style="fill:url(#linearGradient108)" />
+      <circle
+         fill="#e0e0e0"
+         cx="11.8501"
+         cy="11.928"
+         r="6.8"
+         id="circle95" />
+      <g
+         opacity="0.43"
+         id="g97">
+        <path
+           fill="#404040"
+           d="m 11.85016,4.74578 c 4.17474,0 7.56128,3.25714 7.62286,7.29614 0.00055,-0.03833 0.0057,-0.0755 0.0057,-0.11395 0,-4.2146 -3.41541,-7.63116 -7.6286,-7.63116 -4.21319,0 -7.62866,3.41656 -7.62866,7.63116 0,0.03845 0.00519,0.07562 0.00574,0.11395 0.06158,-4.039 3.44818,-7.29614 7.62292,-7.29614 z"
+           id="path95" />
+        <path
+           opacity="0.28"
+           fill="#404040"
+           d="m 4.22723,12.04192 c -0.00055,0.03723 -0.00574,0.07324 -0.00574,0.1106 0,4.09058 3.41547,7.40668 7.62866,7.40668 -4.17473,-0.00001 -7.56133,-3.35578 -7.62292,-7.51728 z"
+           id="path96" />
+        <path
+           opacity="0.28"
+           fill="#404040"
+           d="m 11.85016,19.55919 c 4.2132,0 7.6286,-3.3161 7.6286,-7.40668 0,-0.03735 -0.0052,-0.07336 -0.0057,-0.1106 -0.06158,4.16151 -3.44812,7.51728 -7.62286,7.51728 z"
+           id="path97" />
+      </g>
+      <circle
+         fill="#000000"
+         cx="11.8501"
+         cy="11.9279"
+         r="4.8673"
+         id="circle97" />
+    </symbol>
+    <!-- SP4TRoundLargeKnob_bg.svg + SP4TRoundLargeKnob.svg (indicator at the default, centered position) -->
+    <symbol
+       id="SP4TRoundLargeKnob"
+       viewBox="0 0 33.167 33.167">
+      <circle
+         fill="#23272e"
+         stroke="#5c6370"
+         stroke-width="1.053"
+         cx="16.5835"
+         cy="16.5835"
+         r="16.052"
+         id="circle105" />
+      <rect
+         fill="#e6e1cf"
+         x="15.647"
+         y="2.808"
+         width="1.872"
+         height="11.934"
+         rx="0.936"
+         id="rect105" />
+    </symbol>
+    <!-- SP4TRoundSmallKnob_bg.svg + SP4TRoundSmallKnob.svg (indicator at the default, centered position) -->
+    <symbol
+       id="SP4TRoundSmallKnob"
+       viewBox="0 0 20 20">
+      <circle
+         fill="#23272e"
+         stroke="#5c6370"
+         stroke-width="0.8"
+         cx="10"
+         cy="10"
+         r="9.6"
+         id="circle65-5" />
+      <rect
+         fill="#e6e1cf"
+         x="9.4"
+         y="1.7"
+         width="1.2"
+         height="7"
+         rx="0.6"
+         id="rect65" />
+    </symbol>
+    <!-- SP4TButton_0.svg (released position) -->
+    <symbol
+       id="SP4TButton"
+       viewBox="0 0 20 20">
+      <circle
+         id="circle122"
+         cx="10"
+         cy="10"
+         r="9.6"
+         fill="#15181d" />
+      <circle
+         id="circle123"
+         cx="10"
+         cy="10"
+         r="6.4"
+         fill="#6C7380" />
+    </symbol>
+  </defs>
+  <g
+     id="panel"
+     inkscape:groupmode="layer"
+     inkscape:label="Panel">
+    <rect
+       id="background"
+       x="0"
+       y="0"
+       width="20.32"
+       height="128.5"
+       fill="#d8dbdf" />
+    <rect
+       style="fill:#bbbfc3;stroke:none"
+       id="output-block"
+       width="8.9"
+       height="18.093"
+       x="10.16"
+       y="102.892"
+       rx="0.809"
+       ry="1.552" />
+    <!-- next to the top screw -->
+    <text
+       id="title-prefix"
+       x="14.848"
+       y="3.728"
+       style="font-weight:bold;font-size:3.321px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan
+         sodipodi:role="line"
+         id="title-prefix-t"
+         x="14.848"
+         y="3.728">SP<tspan
+   fill="#22a4e6"
+   id="title-accent">4</tspan>T</tspan></text>
+    <!-- just under the top screw -->
+    <text
+       id="title"
+       x="10.16"
+       y="9"
+       style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#2b3038"><tspan
+         sodipodi:role="line"
+         id="title-t"
+         x="10.16"
+         y="9">SPIN</tspan></text>
+    <!-- next to the bottom screw -->
+    <text
+       id="brand"
+       x="14.862"
+       y="125.958"
+       style="font-weight:bold;font-size:4px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="brand-t"
+         x="14.862"
+         y="125.958">\n.tk\</tspan></text>
+    <text
+       id="text14"
+       x="5.745"
+       y="75.7"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="text14-t"
+         x="5.845"
+         y="75.7">SYNC</tspan></text>
+    <text
+       id="text15"
+       x="14.574"
+       y="75.7"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="text15-t"
+         x="14.674"
+         y="75.7">STEP</tspan></text>
+    <text
+       id="text2"
+       x="10.16"
+       y="18.357"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         x="10.26"
+         y="18.357"
+         sodipodi:role="line"
+         id="tspan1">FREQ</tspan></text>
+    <path
+       id="arc3"
+       d="m 7.2194,30.959 a 5.775,5.775 0 1 1 5.8813,0"
+       style="fill:none;stroke:#737a83;stroke-width:0.27;stroke-linecap:round" />
+    <path
+       id="line4"
+       style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:butt"
+       d="M 10.16,32.579 L 10.16,35.651" />
+    <path
+       id="arc5"
+       d="m 12.6309,44.255 a 3.816,3.816 0 1 1 3.8862,0"
+       style="fill:none;stroke:#737a83;stroke-width:0.2732;stroke-linecap:round" />
+    <text
+       id="text7"
+       x="5.745"
+       y="60.327"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="text7-t"
+         x="5.845"
+         y="60.327">ACC</tspan></text>
+    <path
+       id="arc8"
+       d="m 3.8019,69.2839 a 3.816,3.816 0 1 1 3.8862,0"
+       style="fill:none;stroke:#737a83;stroke-width:0.2732;stroke-linecap:round" />
+    <text
+       id="text12"
+       x="14.574"
+       y="60.327"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="text12-t"
+         x="14.674"
+         y="60.327">DIV</tspan></text>
+    <path
+       id="arc13"
+       d="m 12.6309,69.2839 a 3.816,3.816 0 1 1 3.8862,0"
+       style="fill:none;stroke:#737a83;stroke-width:0.2732;stroke-linecap:round" />
+    <text
+       id="text9"
+       x="5.7449999"
+       y="107.4"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="text9-t"
+         x="5.8449998"
+         y="107.4">CLK</tspan></text>
+    <text
+       id="text10"
+       x="10.16"
+       y="88.8"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';font-style:normal;font-stretch:normal;font-variant:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
+         sodipodi:role="line"
+         id="tspan3">RESET</tspan></text>
+    <text
+       id="text11"
+       x="14.574"
+       y="107.4"
+       style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#3a4049"><tspan
+         sodipodi:role="line"
+         id="text11-t"
+         x="14.674"
+         y="107.4">OUT</tspan></text>
+    <rect
+       id="freq-screen"
+       x="1.728"
+       y="48.39"
+       width="16.864"
+       height="6.1"
+       rx="0.844"
+       fill="#0d1017" />
+    <path
+       id="reset-link"
+       style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:butt"
+       d="M 10.258,95.4 L 11.428,95.4" />
+    <path
+       id="freq-reverse-arrow"
+       style="fill:#737a83;stroke:none"
+       d="M 1.732,25.989 L 3.232,25.239 L 3.232,26.739 Z" />
+    <path
+       id="freq-forward-arrow"
+       style="fill:#737a83;stroke:none"
+       d="M 18.588,25.989 L 17.088,25.239 L 17.088,26.739 Z" />
+    <path
+       id="path1"
+       style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:butt"
+       d="m 10.16,35.651 -1.6,0.92"
+       sodipodi:nodetypes="cc" />
+    <path
+       id="path2"
+       style="fill:none;stroke:#737a83;stroke-width:0.264583px;stroke-linecap:butt"
+       d="m 10.16,35.651 1.6,0.92"
+       sodipodi:nodetypes="cc" />
+  </g>
+  <g
+     id="components"
+     inkscape:groupmode="layer"
+     inkscape:label="Components">
+    <!-- Rack widgets (positions from the module source); not part of the exported panel. -->
+    <use
+       id="screw-top-left"
+       xlink:href="#ScrewSilver"
+       x="5.08"
+       y="0"
+       width="5.08"
+       height="5.08" />
+    <use
+       id="screw-bottom-left"
+       xlink:href="#ScrewSilver"
+       x="5.08"
+       y="123.42"
+       width="5.08"
+       height="5.08" />
+    <use
+       id="sync-param"
+       xlink:href="#SP4TButton"
+       x="3.099"
+       y="77.654"
+       width="5.292"
+       height="5.292" />
+    <use
+       id="step-param"
+       xlink:href="#SP4TButton"
+       x="11.928"
+       y="77.654"
+       width="5.292"
+       height="5.292" />
+    <use
+       id="freq-param"
+       xlink:href="#SP4TRoundLargeKnob"
+       x="5.1055"
+       y="20.9345"
+       width="10.109"
+       height="10.109" />
+    <use
+       id="freq-cv-param"
+       xlink:href="#SP4TRoundSmallKnob"
+       x="11.4895"
+       y="37.8865"
+       width="6.1690001"
+       height="6.1690001" />
+    <use
+       id="acc-param"
+       xlink:href="#SP4TRoundSmallKnob"
+       x="2.6605"
+       y="62.9155"
+       width="6.169"
+       height="6.169" />
+    <use
+       id="div-param"
+       xlink:href="#SP4TRoundSmallKnob"
+       x="11.4895"
+       y="62.9155"
+       width="6.169"
+       height="6.169" />
+    <use
+       id="clock-input"
+       xlink:href="#PJ301M"
+       x="1.732"
+       y="109.987"
+       width="8.026"
+       height="8.026" />
+    <use
+       id="reset-input"
+       xlink:href="#PJ301M"
+       x="1.732"
+       y="91.387"
+       width="8.026"
+       height="8.026" />
+    <use
+       id="reset-button-param"
+       xlink:href="#SP4TButton"
+       x="11.928"
+       y="92.754"
+       width="5.292"
+       height="5.292" />
+    <use
+       id="phase-output"
+       xlink:href="#PJ301M"
+       x="10.561"
+       y="109.987"
+       width="8.026"
+       height="8.026" />
+    <use
+       id="freq-cv-input"
+       xlink:href="#PJ301M"
+       x="1.732"
+       y="36.958"
+       width="8.026"
+       height="8.026" />
+  </g>
+  <g
+     id="leds"
+     inkscape:groupmode="layer"
+     inkscape:label="LEDs">
+    <circle
+       id="slot1-led"
+       cx="4.446"
+       cy="34.071"
+       r="0.56699997"
+       style="fill:#aad94c;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="slot2-led"
+       cx="7.046"
+       cy="34.071"
+       r="0.56699997"
+       style="fill:#aad94c;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="slot3-led"
+       cx="13.274"
+       cy="34.071"
+       r="0.56699997"
+       style="fill:#59c2ff;stroke:#23272e;stroke-width:0.0271" />
+    <circle
+       id="slot4-led"
+       cx="15.874"
+       cy="34.071"
+       r="0.56699997"
+       style="fill:#23272e;stroke:#23272e;stroke-width:0.0271" />
+  </g>
+</svg>

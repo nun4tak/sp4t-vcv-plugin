@@ -70,7 +70,7 @@ void AmbiRotator::setOrder(int newOrder) {
 
 void AmbiRotator::setAngles(float newYaw, float newPitch, float newRoll) {
 	newYaw = wrapAngle(newYaw);
-	newPitch = std::min(std::max(newPitch, -90.f), 90.f);
+	newPitch = wrapAngle(newPitch);
 	newRoll = wrapAngle(newRoll);
 	if (newYaw == yaw && newPitch == pitch && newRoll == roll)
 		return;
@@ -83,7 +83,7 @@ void AmbiRotator::setAngles(float newYaw, float newPitch, float newRoll) {
 
 void AmbiRotator::rotatedAxes(float yaw, float pitch, float roll, Vector3 axes[3]) {
 	float R[3][3];
-	buildRotation(wrapAngle(yaw), std::min(std::max(pitch, -90.f), 90.f), wrapAngle(roll), R);
+	buildRotation(wrapAngle(yaw), wrapAngle(pitch), wrapAngle(roll), R);
 	// The image of an axis is the matching column of the rotation matrix.
 	for (int j = 0; j < 3; j++)
 		axes[j] = {R[0][j], R[1][j], R[2][j]};

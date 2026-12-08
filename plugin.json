@@ -200,6 +200,16 @@
       ]
     },
     {
+      "slug": "SP4T-Spin",
+      "name": "SP4T Spin",
+      "description": "Ambisonic Angle Spinner",
+      "manualUrl": "https://sp4t.nun4tak.net/modules/spin.html",
+      "tags": [
+        "Utility",
+        "LFO"
+      ]
+    },
+    {
       "slug": "SP4T-Blank",
       "name": "SP4T Blank",
       "description": "Resizable Blank Panel",

@@ -51,9 +51,11 @@ struct AmbiRotator {
 	 * (azimuth +90 for a yaw of +90), pitch takes it downward, and roll takes
 	 * the left side upward.
 	 *
-	 * Yaw and roll are wrapped to [-180, 180] and pitch is clamped to
-	 * [-90, 90]. Wrapping is seamless: an angle and the same angle plus a full
-	 * turn describe the same rotation.
+	 * All three are wrapped to [-180, 180], which is seamless: an angle and
+	 * the same angle plus a full turn describe the same rotation. A pitch past
+	 * +/-90 tumbles the scene over the pole and on round, which is what SP4T
+	 * Spin does with it; holding the pitch to the travel of a knob is left to
+	 * the caller, which is the only one that knows about knobs.
 	 */
 	void setAngles(float yaw, float pitch, float roll);
 

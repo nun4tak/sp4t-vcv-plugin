@@ -90,6 +90,7 @@ target_sources(${RACK_PLUGIN_LIB} PRIVATE
     src/SP4TProbe.cpp
     src/SP4TFocus.cpp
     src/SP4TXFade.cpp
+    src/SP4TSpin.cpp
     src/SP4TBlank.cpp)
 
 target_link_libraries(${RACK_PLUGIN_LIB} PRIVATE saf)

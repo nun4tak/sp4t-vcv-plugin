@@ -31,5 +31,6 @@ void init(Plugin* p) {
 	p->addModel(modelNun4takSP4TProbe);
 	p->addModel(modelNun4takSP4TFocus);
 	p->addModel(modelNun4takSP4TXFade);
+	p->addModel(modelNun4takSP4TSpin);
 	p->addModel(modelNun4takSP4TBlank);
 }

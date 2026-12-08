@@ -6,6 +6,7 @@
 #include "BeamPatternInset.hpp"
 #include "ChannelLayout.hpp"
 #include "ParamChoice.hpp"
+#include "SpinHost.hpp"
 #include "SphericalCoordinates.hpp"
 
 #include <algorithm>
@@ -32,7 +33,7 @@ const float MODE_RAMP_RATE = 1.f / 0.005f;
 } // namespace
 
 
-struct SP4TFocus : Module {
+struct SP4TFocus : Module, sp4t::SpinHost {
 	enum ParamId {
 		AZIMUTH_PARAM,
 		ELEVATION_PARAM,
@@ -141,6 +142,10 @@ struct SP4TFocus : Module {
 		configOutput(AMBI_OUTPUT, "Ambisonic (ACN/SN3D)");
 		configBypass(AMBI_INPUT, AMBI_OUTPUT);
 
+		// The angles SP4T Spin may turn.
+		addSpinTarget(AZIMUTH_PARAM);
+		addSpinTarget(ELEVATION_PARAM);
+
 		controlDivider.setDivision(16);
 		updateControls();
 	}
@@ -157,10 +162,18 @@ struct SP4TFocus : Module {
 
 	/** Knob value plus the CV input scaled by its attenuverter, where 5 V spans
 	 * `range` degrees -- 36 degrees of azimuth and 18 of elevation per volt,
-	 * the scale of Follow's AZ and ELEV outputs. */
-	float getAngle(int paramId, int cvParamId, int inputId, float range) {
+	 * the scale of Follow's AZ and ELEV outputs.
+	 *
+	 * `clampTo` (0: none) holds what the knob and the CV may ask for, which is
+	 * how the elevation stops at the poles. What SP4T Spin adds comes after it
+	 * and before the direction switch, where the CV is added, so a spin can
+	 * still take the elevation over them. */
+	float getAngle(int paramId, int cvParamId, int inputId, float range, float clampTo = 0.f) {
 		float cv = inputs[inputId].getVoltage() / 5.f;
-		return params[paramId].getValue() + params[cvParamId].getValue() * cv * range;
+		float angle = params[paramId].getValue() + params[cvParamId].getValue() * cv * range;
+		if (clampTo > 0.f)
+			angle = math::clamp(angle, -clampTo, clampTo);
+		return angle + getSpinOffset(paramId);
 	}
 
 	/** Reads the controls and the CV inputs into the two kernels. None of this
@@ -185,14 +198,17 @@ struct SP4TFocus : Module {
 		beamformer.setOrder(order > 0 ? std::min(order, inputOrder) : 0);
 		beamformer.setPattern((int) params[PATTERN_PARAM].getValue());
 
-		// Beyond +/-180 degrees, the azimuth wraps around. The elevation doesn't
-		// go past the poles (the rear is reached with the azimuth). The direction
-		// option flips the knob as well as the CV, as Stereo In's switch does.
+		// Beyond +/-180 degrees, the azimuth wraps around. The direction option
+		// flips the knob as well as the CV, as Stereo In's switch does.
 		float azimuth = getAngle(AZIMUTH_PARAM, AZIMUTH_CV_PARAM, AZIMUTH_CV_INPUT, 180.f);
 		if (params[AZIMUTH_CV_SWITCH_PARAM].getValue() > 0.5f)
 			azimuth = -azimuth;
-		float elevation =
-			math::clamp(getAngle(ELEVATION_PARAM, ELEVATION_CV_PARAM, ELEVATION_CV_INPUT, 90.f), -90.f, 90.f);
+
+		// The knob and the CV do not take the elevation past the poles (the rear
+		// is reached with the azimuth), while SP4T Spin carries it on round the
+		// meridian: past +/-90 degrees it is the far side of the sphere coming
+		// back down, which is the direction the beam takes.
+		float elevation = getAngle(ELEVATION_PARAM, ELEVATION_CV_PARAM, ELEVATION_CV_INPUT, 90.f, 90.f);
 		beamformer.setBeamDirection(0, azimuth, elevation);
 
 		// The re-encoding is done at the order of the input, whatever the order

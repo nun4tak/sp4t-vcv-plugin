@@ -158,6 +158,7 @@ probe
 Utility modules to mix whole sound fields, and to split, merge or process
 (groups of) ambisonic channels independently of each other. Some modules
 accept any polyphonic cable (not necessarily carrying an ambisonic signal).
+One of them carries no signal at all: Spin turns the angles of the others.
 
 ```{container} module-cards
 
@@ -185,6 +186,9 @@ accept any polyphonic cable (not necessarily carrying an ambisonic signal).
 - ![SP4T Smear](../images/modules_exported/thumbs/SP4T-Smear.png)
   [**Smear**](smear.md)  
   Decorrelates the channels of a polyphonic signal.
+- ![SP4T Spin](../images/modules_exported/thumbs/SP4T-Spin.png)
+  [**Spin**](spin.md)  
+  Spins the angles of the other modules.
 - ![SP4T Blank](../images/modules_exported/thumbs/SP4T-Blank.png)
   [**Blank**](blank.md)  
   Fills a gap in the rack.
@@ -202,6 +206,7 @@ split-insert
 split
 merge
 smear
+spin
 blank
 ```
 

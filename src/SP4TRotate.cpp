@@ -2,11 +2,12 @@
 #include "components.hpp"
 #include "AmbiRotator.hpp"
 #include "RotationDisplay.hpp"
+#include "SpinHost.hpp"
 
 #include <cmath>
 
 
-struct SP4TRotate : Module {
+struct SP4TRotate : Module, sp4t::SpinHost {
 	enum ParamId {
 		YAW_PARAM,
 		PITCH_PARAM,
@@ -64,6 +65,11 @@ struct SP4TRotate : Module {
 		configOutput(AMBI_OUTPUT, "Ambisonic (ACN/SN3D)");
 		configBypass(AMBI_INPUT, AMBI_OUTPUT);
 
+		// The angles SP4T Spin may turn.
+		addSpinTarget(YAW_PARAM);
+		addSpinTarget(PITCH_PARAM);
+		addSpinTarget(ROLL_PARAM);
+
 		controlDivider.setDivision(16);
 		updateControls();
 	}
@@ -76,9 +82,17 @@ struct SP4TRotate : Module {
 
 	/** Knob plus the attenuverted CV voltage in force, in degrees, negated by
 	 * the +/- switch. The switch applies to the sum, i.e. to the knob as well as
-	 * to the CV. `range` is reached at 5 V with the attenuverter wide open. */
-	float getAngle(int paramId, int cvParamId, float cv, int switchId, float range) {
+	 * to the CV. `range` is reached at 5 V with the attenuverter wide open.
+	 *
+	 * `clampTo` (0: none) holds what the knob and the CV may ask for, which is
+	 * how the pitch stops at the poles. What SP4T Spin adds comes after it and
+	 * before the switch, where the CV is added, so a spin can still take the
+	 * pitch over them. */
+	float getAngle(int paramId, int cvParamId, float cv, int switchId, float range, float clampTo = 0.f) {
 		float angle = params[paramId].getValue() + params[cvParamId].getValue() * cv / 5.f * range;
+		if (clampTo > 0.f)
+			angle = math::clamp(angle, -clampTo, clampTo);
+		angle += getSpinOffset(paramId);
 		return params[switchId].getValue() < 0.5f ? angle : -angle;
 	}
 
@@ -101,10 +115,12 @@ struct SP4TRotate : Module {
 			cv[i] = normalled;
 		}
 
-		// Yaw and roll are left to wrap around and pitch is clamped by the
-		// rotator, which also keeps the screen and the audio path in agreement.
+		// All three angles are left to wrap around, the rotator reading them as
+		// the screen does; what the knob and its CV may ask for is held to the
+		// travel of the knob here, so a pitch past the poles is SP4T Spin
+		// tumbling the scene over the top and on round.
 		yaw = getAngle(YAW_PARAM, YAW_CV_PARAM, cv[0], YAW_CV_SWITCH_PARAM, 180.f);
-		pitch = getAngle(PITCH_PARAM, PITCH_CV_PARAM, cv[1], PITCH_CV_SWITCH_PARAM, 90.f);
+		pitch = getAngle(PITCH_PARAM, PITCH_CV_PARAM, cv[1], PITCH_CV_SWITCH_PARAM, 90.f, 90.f);
 		roll = getAngle(ROLL_PARAM, ROLL_CV_PARAM, cv[2], ROLL_CV_SWITCH_PARAM, 180.f);
 		rotator.setAngles(yaw, pitch, roll);
 	}

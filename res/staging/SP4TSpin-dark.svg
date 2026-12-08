@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- SP4T Spin panel, dark theme. 4 HP. Units: mm.
+     Components layer holds VCV Rack placeholders (see
+     https://vcvrack.com/manual/Panel#Adding-components); it is
+     removed when the production panel is exported. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" version="1.1" width="20.32mm" height="128.5mm" viewBox="0 0 20.32 128.5" id="svg8" sodipodi:docname="SP4TSpinTest01.svg" inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)">
+  <sodipodi:namedview id="namedview8" inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="1.9734711" inkscape:cx="27.362954" inkscape:cy="288.0711" inkscape:window-width="1512" inkscape:window-height="916" inkscape:window-x="0" inkscape:window-y="38" inkscape:window-maximized="1" inkscape:current-layer="panel" />
+  <defs id="component-defs">
+    <!-- ScrewSilver.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TAmbiPort.svg (PJ301M with the Ayu-blue outer ring) -->
+    <!-- SP4TSwitchTwo_0.svg (top position, i.e. value 0) -->
+    <!-- PJ301M.svg (VCV Rack Component Library, CC BY-NC 4.0) -->
+    <!-- SP4TRoundLargeKnob_bg.svg + SP4TRoundLargeKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TRoundSmallKnob_bg.svg + SP4TRoundSmallKnob.svg (indicator at the default, centered position) -->
+    <!-- SP4TButton_0.svg (released position) -->
+  </defs>
+  <g id="panel" inkscape:groupmode="layer" inkscape:label="Panel">
+    <rect id="background" x="0" y="0" width="20.32" height="128.5" fill="#2a2e35" />
+    <rect style="fill:#1A1E25;stroke:none" id="output-block" width="8.9" height="18.093" x="10.16" y="102.892" rx="0.809" ry="1.552" />
+    <!-- next to the top screw -->
+    <text id="title-prefix" x="14.848" y="3.728" style="font-weight:bold;font-size:3.321px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="title-prefix-t" x="14.848" y="3.728">SP<tspan fill="#59c2ff" id="title-accent">4</tspan>T</tspan></text>
+    <!-- just under the top screw -->
+    <text id="title" x="10.16" y="9" style="font-weight:bold;font-size:4.1px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#e6e1cf"><tspan sodipodi:role="line" id="title-t" x="10.16" y="9">SPIN</tspan></text>
+    <!-- next to the bottom screw -->
+    <text id="brand" x="14.862" y="125.958" style="font-weight:bold;font-size:4px;font-family:'Rounded Mplus 1c', 'Arial Rounded MT Bold', sans-serif;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="brand-t" x="14.862" y="125.958">\n.tk\</tspan></text>
+    <text id="text14" x="5.745" y="75.7" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="text14-t" x="5.845" y="75.7">SYNC</tspan></text>
+    <text id="text15" x="14.574" y="75.7" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="text15-t" x="14.674" y="75.7">STEP</tspan></text>
+    <text id="text2" x="10.16" y="18.357" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan x="10.26" y="18.357" sodipodi:role="line" id="tspan1">FREQ</tspan></text>
+    <path id="arc3" d="m 7.2194,30.959 a 5.775,5.775 0 1 1 5.8813,0" style="fill:none;stroke:#61676f;stroke-width:0.27;stroke-linecap:round" />
+    <path id="line4" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt" d="M 10.16,32.579 L 10.16,35.651" />
+    <path id="arc5" d="m 12.6309,44.255 a 3.816,3.816 0 1 1 3.8862,0" style="fill:none;stroke:#61676f;stroke-width:0.2732;stroke-linecap:round" />
+    <text id="text7" x="5.745" y="60.327" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="text7-t" x="5.845" y="60.327">ACC</tspan></text>
+    <path id="arc8" d="m 3.8019,69.2839 a 3.816,3.816 0 1 1 3.8862,0" style="fill:none;stroke:#61676f;stroke-width:0.2732;stroke-linecap:round" />
+    <text id="text12" x="14.574" y="60.327" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="text12-t" x="14.674" y="60.327">DIV</tspan></text>
+    <path id="arc13" d="m 12.6309,69.2839 a 3.816,3.816 0 1 1 3.8862,0" style="fill:none;stroke:#61676f;stroke-width:0.2732;stroke-linecap:round" />
+    <text id="text9" x="5.745" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="text9-t" x="5.845" y="107.4">CLK</tspan></text>
+    <text id="text10" x="10.16" y="88.8" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6;-inkscape-font-specification:'Barlow Condensed, Arial Narrow, sans-serif, Semi-Bold';font-style:normal;font-stretch:normal;font-variant:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan sodipodi:role="line" id="tspan3">RESET</tspan></text>
+    <text id="text11" x="14.574" y="107.4" style="font-weight:600;font-size:3.3px;font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:0.2;text-anchor:middle;fill:#bfbdb6"><tspan sodipodi:role="line" id="text11-t" x="14.674" y="107.4">OUT</tspan></text>
+    <rect id="freq-screen" x="1.728" y="48.39" width="16.864" height="6.1" rx="0.844" fill="#0d1017" />
+    <path id="reset-link" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt" d="M 10.258,95.4 L 11.428,95.4" />
+    <path id="freq-reverse-arrow" style="fill:#61676f;stroke:none" d="M 1.732,25.989 L 3.232,25.239 L 3.232,26.739 Z" />
+    <path id="freq-forward-arrow" style="fill:#61676f;stroke:none" d="M 18.588,25.989 L 17.088,25.239 L 17.088,26.739 Z" />
+    <path id="path1" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt" d="m 10.16,35.651 -1.6,0.92" sodipodi:nodetypes="cc" />
+    <path id="path2" style="fill:none;stroke:#61676f;stroke-width:0.264583px;stroke-linecap:butt" d="m 10.16,35.651 1.6,0.92" sodipodi:nodetypes="cc" />
+  </g>
+  <g id="components" inkscape:groupmode="layer" inkscape:label="components" style="display:none">
+    <circle id="sync-param" inkscape:label="sync-param" cx="5.745" cy="80.3" r="2.646" fill="#ff0000" />
+    <circle id="step-param" inkscape:label="step-param" cx="14.574" cy="80.3" r="2.646" fill="#ff0000" />
+    <circle id="freq-param" inkscape:label="freq-param" cx="10.16" cy="25.989" r="5.055" fill="#ff0000" />
+    <circle id="freq-cv-param" inkscape:label="freq-cv-param" cx="14.574" cy="40.971" r="3.085" fill="#ff0000" />
+    <circle id="acc-param" inkscape:label="acc-param" cx="5.745" cy="66" r="3.084" fill="#ff0000" />
+    <circle id="div-param" inkscape:label="div-param" cx="14.574" cy="66" r="3.085" fill="#ff0000" />
+    <circle id="clock-input" inkscape:label="clock-input" cx="5.745" cy="114" r="4.013" fill="#00ff00" />
+    <circle id="reset-input" inkscape:label="reset-input" cx="5.745" cy="95.4" r="4.013" fill="#00ff00" />
+    <circle id="reset-button-param" inkscape:label="reset-button-param" cx="14.574" cy="95.4" r="2.646" fill="#ff0000" />
+    <circle id="phase-output" inkscape:label="phase-output" cx="14.574" cy="114" r="4.013" fill="#0000ff" />
+    <circle id="freq-cv-input" inkscape:label="freq-cv-input" cx="5.745" cy="40.971" r="4.013" fill="#00ff00" />
+    <circle id="slot1-led" inkscape:label="slot1-led" cx="4.446" cy="34.071" r="0.567" fill="#ff00ff" />
+    <circle id="slot2-led" inkscape:label="slot2-led" cx="7.046" cy="34.071" r="0.567" fill="#ff00ff" />
+    <circle id="slot3-led" inkscape:label="slot3-led" cx="13.274" cy="34.071" r="0.567" fill="#ff00ff" />
+    <circle id="slot4-led" inkscape:label="slot4-led" cx="15.874" cy="34.071" r="0.567" fill="#ff00ff" />
+  </g>
+</svg>
