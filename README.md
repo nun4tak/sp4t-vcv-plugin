@@ -37,14 +37,16 @@ Documentation on this plugin can be found here:
 
 https://sp4t.nun4tak.net
 
-It contains the [modules
-manual](https://sp4t.nun4tak.net/modules/index.html), an [introduction to
-Ambisonics](https://sp4t.nun4tak.net/ambisonics.html), a page that [relates
-common ambisonic operations to their counterpart in ordinary audio
-processing](https://sp4t.nun4tak.net/coming-from-ordinary-audio.html), and a
-page dedicated to [patching tips and
-ideas](https://sp4t.nun4tak.net/patching-tips-and-ideas.html) (forthcoming,
-contributions welcome).
+It contains:
+
+- an [introduction to Ambisonics](https://sp4t.nun4tak.net/ambisonics.html)
+- the [modules manual](https://sp4t.nun4tak.net/modules/index.html)
+- an [ambisonic operations vs. ordinary audio
+  processing](https://sp4t.nun4tak.net/coming-from-ordinary-audio.html) helper
+  guide
+- [patching tips and
+  ideas](https://sp4t.nun4tak.net/patching-tips-and-ideas.html) (forthcoming,
+  contributions welcome)
 
 ## Plugin Modules
 
