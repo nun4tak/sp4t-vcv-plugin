@@ -93,13 +93,26 @@ the two modes are a whole signal apart.
 Levels follow the usual convention: a source at 5 V in the target direction
 comes out at 5 V on **BEAM**.
 
-- **Width**: 10 HP
-- **In**: AMB, AZ CV, ELEV CV, DRY/WET CV, LEVEL — **Out**: BEAM (audio), AMB
-- **Knobs**: AZ (±180°, default 0°), ELEV (±90°, default 0°) and DRY/WET (0 to
-  100%, default 100%), each with an attenuverter and a CV input
-- **Switch**: KEEP / CUT
-- **Displays**: ORDER (AUTO, 1, 2, 3), PATTERN (cardioid, hypercardioid,
-  max-rE), each opening its list when clicked
-- **Menu**: azimuth direction, beam order, beam pattern, 3D view mode, label
-  scale
+## Technical specifications
 
+- **Width**: 10 HP
+- **Inputs**:
+  - AMB
+  - AZ CV, ELEV CV, DRY/WET CV
+  - LEVEL
+- **Outputs**:
+  - BEAM (audio)
+  - AMB
+- **Parameters**:
+  - AZ (±180°, default 0°), ELEV (±90°, default 0°) and DRY/WET (0 to 100%,
+    default 100%) knobs, each with an attenuverter
+  - KEEP / CUT switch
+  - azimuth direction switch
+  - ORDER (AUTO, 1, 2, 3) and PATTERN (cardioid, hypercardioid, max-rE)
+    displays, each opening its list when clicked
+- **Context menu**:
+  - Azimuth direction
+  - Beam order
+  - Beam pattern
+  - 3D view mode
+  - Source label size

@@ -31,9 +31,14 @@ The **SLOPE** control is used only when blurring; it sets how wide the fade
 between HOA channels is, from nearly step-like muting to a soft progression. It
 also has no effect on a 1st-order ambisonic signal.
 
-- **Width**: 4 HP
-- **In**: AMB, AMOUNT CV, SLOPE CV — **Out**: AMB
-- **Knobs**: AMOUNT (−100% blur to +100% sharpen, default 0), with a CV input
-  and an attenuverter; SLOPE (0.25 to the order of the input, default 1), with
-  a unipolar CV input
+## Technical specifications
 
+- **Width**: 4 HP
+- **Inputs**:
+  - AMB
+  - AMOUNT CV, SLOPE CV (unipolar)
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - AMOUNT knob (−100% blur to +100% sharpen, default 0), with an attenuverter
+  - SLOPE knob (0.25 to the order of the input, default 1)

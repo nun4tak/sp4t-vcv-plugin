@@ -18,9 +18,20 @@ Each loop has a gain before and after the effect, and a delay compensation in
 samples: set it to the latency of the effect in that loop, and both the dry
 signal and the other loop are held back to match.
 
-- **Width**: 10 HP
-- **In**: AMB, two returns — **Out**: AMB, two sends
-- **Knobs** per loop: PRE gain (0–2x, with a CV input), POST gain (0–2x),
-  DELAY (0–4096 samples)
-- **Knob**: DRY/WET, with a CV input and an attenuverter
+## Technical specifications
 
+- **Width**: 10 HP
+- **Inputs**:
+  - AMB
+  - two returns, one per loop
+  - PRE CV per loop
+  - DRY/WET CV
+- **Outputs**:
+  - AMB
+  - two sends, one per loop
+- **Parameters**:
+  - per loop: PRE gain (0–2x), POST gain (0–2x) and DELAY (0–4096 samples)
+    knobs
+  - DRY/WET knob, with an attenuverter
+- **Context menu**:
+  - reports the latency of the insert chain

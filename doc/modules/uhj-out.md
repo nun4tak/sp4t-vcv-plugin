@@ -45,6 +45,10 @@ source within half a decibel of what Stereo Out decodes the same source to.
 Being identical on L and R, it leaves the UHJ relationship between them
 untouched.
 
-- **Width**: 4 HP
-- **In**: AMB — **Out**: L, R
+## Technical specifications
 
+- **Width**: 4 HP
+- **Inputs**:
+  - AMB
+- **Outputs**:
+  - L, R

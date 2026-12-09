@@ -12,6 +12,12 @@ The counterpart of [Split](split.md), equivalent to VCV's
 The switch sets the order of the output (1, 2, 3). Inputs with nothing patched
 are 0 V and inputs beyond the chosen order are ignored.
 
-- **Width**: 6 HP
-- **In**: 16 single channels — **Out**: AMB
+## Technical specifications
 
+- **Width**: 6 HP
+- **Inputs**:
+  - 16 single channels
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - ambisonic order switch (1, 2, 3)

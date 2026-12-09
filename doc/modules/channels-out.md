@@ -117,7 +117,29 @@ every channel, whatever the layout and order.
 For a rig of more than 16 channels, or for bass management and distance
 compensation, decode outside of VCV Rack with dedicated tools instead.
 
-- **Width**: 14 HP
-- **In**: AMB — **Out**: 1 to 16, POLY
-- **Buttons**: previous / next layout, previous / next table page
+## Technical specifications
 
+- **Width**: 14 HP
+- **Inputs**:
+  - AMB
+- **Outputs**:
+  - 1 to 16, one per channel of the layout
+  - POLY, the whole layout on one polyphonic cable
+- **Parameters**:
+  - LAYOUT display, opening its list when clicked
+  - the azimuth, the elevation and the on/off state of each channel, edited in
+    the table
+- **Context menu**:
+  - Layout
+  - Decoding method
+  - Max-rE weighting
+  - Dual-band decoding
+  - Crossover frequency
+  - Low band max-rE
+  - High band max-rE
+  - Low band order
+  - High band order
+  - LFE feed
+  - 3D view mode
+  - Show current page only
+  - Source label size

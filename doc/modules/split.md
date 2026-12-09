@@ -12,6 +12,10 @@ a panel laid out for ambisonics: the 16 ACN channels as a grid, from top-left to
 bottom-right. The output channels that are not covered by the input signal
 (order 1 or 2) stay at 0 V.
 
-- **Width**: 6 HP
-- **In**: AMB — **Out**: 16 single channels
+## Technical specifications
 
+- **Width**: 6 HP
+- **Inputs**:
+  - AMB
+- **Outputs**:
+  - 16 single channels

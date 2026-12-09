@@ -36,7 +36,19 @@ polyphonic cable also has its channel in the label: `3|2` is the second channel
 of input 3. Different view modes are available via the right-click menu,
 which also scales the source labels.
 
-- **Width**: 10 HP
-- **In**: 4 sources (polyphonic, up to 16 channels each), OMNI — **Out**: AMB
-- **Knobs**: AZ (±180°) and ELEV (±90°) per source, each with a CV input
+## Technical specifications
 
+- **Width**: 10 HP
+- **Inputs**:
+  - 4 sources (polyphonic, up to 16 channels each)
+  - OMNI
+  - AZ CV and ELEV CV per source
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - AZ (±180°) and ELEV (±90°) knobs per source
+  - ambisonic order switch (1, 2, 3)
+- **Context menu**:
+  - 3D view mode
+  - Flip azimuth sign
+  - Source label size

@@ -78,11 +78,20 @@ The context menu of the module provides a few options to fine tune the analysis:
   field before performing the directivity analysis. This may be useful for
   isolating the dominant sound source to analyse.
 
-- **Width**: 8 HP
-- **In**: AMB, AZ CV, ELEV CV, Q CV — **Out**: D/T, ON AXIS (CV)
-- **Knobs**: AZ (±180°, default 0°) and ELEV (±90°, default 0°), each with an
-  attenuverter and a CV input, plus a direction switch on AZ; Q (60° to 17°,
-  default 60°) with a CV input
-- **Menu**: analysis order, analysis time, and the high-pass and low-pass of
-  the analysis band, both Off by default
+## Technical specifications
 
+- **Width**: 8 HP
+- **Inputs**:
+  - AMB
+  - AZ CV, ELEV CV, Q CV
+- **Outputs**:
+  - D/T, ON AXIS (CV)
+- **Parameters**:
+  - AZ (±180°, default 0°) and ELEV (±90°, default 0°) knobs, each with an
+    attenuverter
+  - azimuth direction switch, on AZ
+  - Q knob (60° to 17°, default 60°)
+- **Context menu**:
+  - Analysis order
+  - Analysis time
+  - Analysis band (the high-pass and low-pass sliders, both Off by default)

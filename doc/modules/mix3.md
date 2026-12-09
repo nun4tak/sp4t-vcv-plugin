@@ -41,8 +41,16 @@ the bars are grouped:
 - **Group by ambisonic input** gives each input a row of 16 bars, introduced by
   its number.
 
-- **Width**: 8 HP
-- **In**: AMB 1-3, LEVEL CV 1-3 — **Out**: AMB
-- **Knobs**: LEVEL per input (0 to 1x, default 1x), each with a CV input and a
-  trim (0 to 100%, default 100%)
+## Technical specifications
 
+- **Width**: 8 HP
+- **Inputs**:
+  - AMB 1-3
+  - LEVEL CV 1-3
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - LEVEL knob per input (0 to 1x, default 1x), each with a trim (0 to 100%,
+    default 100%)
+- **Context menu**:
+  - Display mode

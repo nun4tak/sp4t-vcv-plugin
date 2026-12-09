@@ -113,9 +113,23 @@ the array.
 Levels follow the usual convention: a source at 5 V in the direction of a beam
 comes out at 5 V on that beam, whatever the order and the pattern.
 
-- **Width**: 14 HP
-- **In**: AMB — **Out**: 1 to 16, POLY
-- **Buttons**: previous / next layout, previous / next table page
-- **Displays**: LAYOUT, ORDER (AUTO, 1, 2, 3), PATTERN (cardioid,
-  hypercardioid, max-rE), each opening its list when clicked
+## Technical specifications
 
+- **Width**: 14 HP
+- **Inputs**:
+  - AMB
+- **Outputs**:
+  - 1 to 16, one per beam
+  - POLY, every beam on one polyphonic cable
+- **Parameters**:
+  - LAYOUT, ORDER (AUTO, 1, 2, 3) and PATTERN (cardioid, hypercardioid, max-rE)
+    displays, each opening its list when clicked
+  - the azimuth, the elevation and the on/off state of each beam, edited in the
+    table
+- **Context menu**:
+  - Layout
+  - Beam order
+  - Beam pattern
+  - 3D view mode
+  - Show current page only
+  - Source label size

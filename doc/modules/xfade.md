@@ -28,8 +28,14 @@ an attenuverter:
 The switch on the panel allows choosing the crossfade curve between equal
 power and linear.
 
-- **Width**: 4 HP
-- **In**: AMB A, AMB B, MIX CV — **Out**: AMB
-- **Knob**: MIX (A to B), with a CV input and an attenuverter
-- **Switch**: equal power / linear
+## Technical specifications
 
+- **Width**: 4 HP
+- **Inputs**:
+  - AMB A, AMB B
+  - MIX CV
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - MIX knob (A to B), with an attenuverter
+  - curve switch: equal power or linear

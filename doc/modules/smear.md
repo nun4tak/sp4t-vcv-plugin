@@ -22,7 +22,18 @@ For the velvet noise algorithm, a frequency threshold can be set via the
 right-click menu: the bass frequencies below that threshold are left
 untouched.
 
-- **Width**: 4 HP
-- **In**: polyphonic, AMOUNT CV — **Out**: polyphonic
-- **Knob**: AMOUNT (0–1, default 0.5), with a CV input and a trim
+## Technical specifications
 
+- **Width**: 4 HP
+- **Inputs**:
+  - polyphonic
+  - AMOUNT CV
+- **Outputs**:
+  - polyphonic
+- **Parameters**:
+  - AMOUNT knob (0–1, default 0.5), with a trim
+- **Context menu**:
+  - Decorrelator
+  - Bass split
+  - Bypass transients
+  - Compensate level

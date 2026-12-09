@@ -16,7 +16,15 @@ The switch selects the behaviour of the buttons and CV inputs: MOM
 This module is mostly for convenience and for experimentation. Changing single
 channels is not a spatially meaningful operation in general.
 
-- **Width**: 10 HP
-- **In**: AMB, one gate/trigger CV per channel — **Out**: AMB
-- **Buttons**: 16 mutes
+## Technical specifications
 
+- **Width**: 10 HP
+- **Inputs**:
+  - AMB
+  - one gate/trigger CV per channel
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - 16 mute buttons
+  - trigger mode switch: MOM (momentary / gate) or LATCH (latching / trigger,
+    the default)

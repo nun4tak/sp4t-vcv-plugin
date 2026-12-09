@@ -13,8 +13,14 @@ bottom-right (ACN order), each with its own gain.
 This module is mostly for convenience and for experimentation. Changing single
 channels is not a spatially meaningful operation in general.
 
-- **Width**: 10 HP
-- **In**: AMB, one CV per channel — **Out**: AMB
-- **Knobs**: 16 gains (0–2x). Each CV input is normalled to 5 V, so the gain is
-  the knob's own with nothing patched
+## Technical specifications
 
+- **Width**: 10 HP
+- **Inputs**:
+  - AMB
+  - one CV per channel, each normalled to 5 V so that the gain is the knob's
+    own with nothing patched
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - 16 gain knobs (0–2x)

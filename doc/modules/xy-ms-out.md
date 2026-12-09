@@ -83,9 +83,17 @@ For separate M/S processing downstream, use M/S mode at **SPREAD** 45° and any
 M/S encoder after the L and R outputs: their sum and difference give back the
 mid and side signals at equal level.
 
-- **Width**: 8 HP
-- **In**: AMB, PATTERN CV, SPREAD CV — **Out**: L, R
-- **Knobs**: PATTERN (0–1, default 0.5 = cardioid), SPREAD (0–90°, default
-  45°), each with a CV input and a trim
-- **Switch**: X/Y or M/S
+## Technical specifications
 
+- **Width**: 8 HP
+- **Inputs**:
+  - AMB
+  - PATTERN CV, SPREAD CV
+- **Outputs**:
+  - L, R
+- **Parameters**:
+  - PATTERN (0–1, default 0.5 = cardioid) and SPREAD (0–90°, default 45°)
+    knobs, each with a trim
+  - X/Y or M/S switch
+- **Context menu**:
+  - Diffuse-field level compensation

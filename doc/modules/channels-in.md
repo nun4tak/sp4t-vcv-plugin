@@ -39,8 +39,22 @@ right-click menu can **ignore** it instead. Every channel encodes at unity, as
 the sources of Source4 In do: nothing is attenuated to make room, so mind the
 levels when many channels carry loud material at once.
 
-- **Width**: 14 HP
-- **In**: 1 to 16, POLY — **Out**: AMB
-- **Switch**: ambisonic order (1, 2, 3)
-- **Buttons**: previous / next layout, previous / next table page
+## Technical specifications
 
+- **Width**: 14 HP
+- **Inputs**:
+  - 1 to 16, one per channel of the layout
+  - POLY, the whole layout on one polyphonic cable
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - ambisonic order switch (1, 2, 3)
+  - LAYOUT display, opening its list when clicked
+  - the azimuth, the elevation and the on/off state of each channel, edited in
+    the table
+- **Context menu**:
+  - Layout
+  - LFE channels
+  - 3D view mode
+  - Show current page only
+  - Source label size

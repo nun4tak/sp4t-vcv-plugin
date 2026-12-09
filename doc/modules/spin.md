@@ -225,15 +225,29 @@ the spin runs forward and falls when it runs in reverse. Spin also works
 with nothing mapped at all, which makes OUT a ramp LFO that can drive anything
 else.
 
+## Technical specifications
+
 - **Width**: 4 HP
-- **In**: FREQ CV, CLK, RESET — **Out**: OUT (phase)
-- **Knobs**: FREQ, with a CV input and an attenuverter, ACC (−1 to 1, default
-  0) and DIV (2 to 32 divisions, default 8)
-- **Buttons**: SYNC and STEP, each lit while it is on, and RESET
-- **Screen**: what FREQ asks for, a rate or a ratio
-- **LEDs**: one per map slot, under FREQ — off unmapped, blinking blue while
-  learning, green once mapped, and off again while the module it points at is
-  not in the patch
-- **Menu**: a submenu per map slot (learn, unmap, its own frequency and
-  direction), unmap all, frequency range, resync mode, external clock PPQN,
-  acceleration curve, internal clock BPM
+- **Inputs**:
+  - FREQ CV
+  - CLK, RESET
+- **Outputs**:
+  - OUT (phase)
+- **Parameters**:
+  - FREQ knob, with an attenuverter
+  - ACC (−1 to 1, default 0) and DIV (2 to 32 divisions, default 8) knobs
+  - SYNC and STEP buttons, each lit while it is on, and RESET
+- **Screen**:
+  - what FREQ asks for, a rate or a ratio
+- **LEDs**:
+  - one per map slot, under FREQ — off unmapped, blinking blue while learning,
+    green once mapped, and off again while the module it points at is not in
+    the patch
+- **Context menu**:
+  - a submenu per map slot (learn, unmap, its own frequency and direction)
+  - Unmap all
+  - Frequency range
+  - Resync mode
+  - External clock PPQN
+  - Acceleration curve
+  - Internal clock

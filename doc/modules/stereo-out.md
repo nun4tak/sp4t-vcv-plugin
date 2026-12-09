@@ -60,9 +60,17 @@ order rises — the same trade the other decoders of the plugin make. A
 1st-order input sounds the same either way, and so does switching the max-rE
 weighting: with compensation on, only the image changes, not the level.
 
-- **Width**: 4 HP
-- **In**: AMB, SPREAD CV — **Out**: L, R
-- **Knob**: SPREAD (0–90°, default 45°), with a CV input and a trim
-- **Menu**: decoding order (auto, 1st — the default, 1st Mid/Side), max-rE
-  weighting (on), diffuse-field level compensation (on)
+## Technical specifications
 
+- **Width**: 4 HP
+- **Inputs**:
+  - AMB
+  - SPREAD CV
+- **Outputs**:
+  - L, R
+- **Parameters**:
+  - SPREAD knob (0–90°, default 45°), with a trim
+- **Context menu**:
+  - Decoding order (auto, 1st — the default, 1st Mid/Side)
+  - Max-rE weighting (on)
+  - Diffuse-field level compensation (on)

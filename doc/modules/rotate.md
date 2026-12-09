@@ -22,8 +22,13 @@ three angles, each through its own attenuverter and `+`/`-` direction switch.
 The screen shows the original X,Y,Z axes (grey) and the rotated X',Y',Z' axes
 (orange).
 
-- **Width**: 8 HP
-- **In**: AMB — **Out**: AMB
-- **Knobs**: YAW, PITCH, ROLL, each with a CV input, a trim and a direction
-  switch
+## Technical specifications
 
+- **Width**: 8 HP
+- **Inputs**:
+  - AMB
+  - YAW CV, PITCH CV, ROLL CV
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - YAW, PITCH and ROLL knobs, each with a trim and a direction switch

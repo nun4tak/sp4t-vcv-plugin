@@ -148,12 +148,29 @@ Worth knowing when reading a map:
   nothing patched it shows the empty graticule, and a silent field leaves the
   map blank.
 
-- **Width**: 18 HP
-- **In**: AMB, FREEZE CV — **Out**: AMB
-- **Knobs**: RANGE (10 to 60 dB, default 35 dB), TIME (5 ms to 2 s
-  logarithmic, default 100 ms), both centred on their default
-- **Displays**: VIEW (cartesian, Hammer, circles), METHOD (PWD, MVDR, MUSIC,
-  min-norm), each opening its list when clicked
-- **Button**: FREEZE, with a MOM/LATCH switch
-- **LEDs**: 16, one per ambisonic channel of the input
+## Technical specifications
 
+- **Width**: 18 HP
+- **Inputs**:
+  - AMB
+  - FREEZE CV
+- **Outputs**:
+  - AMB, the input passed through unchanged
+- **Parameters**:
+  - RANGE (10 to 60 dB, default 35 dB) and TIME (5 ms to 2 s logarithmic,
+    default 100 ms) knobs, both centred on their default
+  - VIEW (cartesian, Hammer, circles) and METHOD (PWD, MVDR, MUSIC, min-norm)
+    displays, each opening its list when clicked
+  - FREEZE button, with a MOM / LATCH switch
+- **LEDs**:
+  - 16, one per ambisonic channel of the input
+- **Context menu**:
+  - View
+  - Method
+  - Analysis order
+  - Number of sources (MUSIC / min-norm)
+  - High-pass
+  - Low-pass
+  - Scale
+  - Colour map
+  - Show map labels

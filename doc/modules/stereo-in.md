@@ -42,8 +42,19 @@ The screen shows the position(s) — direction(s) — of the source(s).
 Different view modes are available via the right-click menu, which also sizes
 the source labels: 60, 80, 100 or 120% of their standard size.
 
-- **Width**: 10 HP
-- **In**: L (mono), R — **Out**: AMB
-- **Knobs**: AZ (±180°), ELEV (±90°), SPREAD (0–90°, default 45°), each with a
-  CV input and a trim
+## Technical specifications
 
+- **Width**: 10 HP
+- **Inputs**:
+  - L (mono), R
+  - AZ CV, ELEV CV, SPREAD CV
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - AZ (±180°), ELEV (±90°) and SPREAD (0–90°, default 45°) knobs, each with a
+    trim
+  - ambisonic order switch (1, 2, 3)
+  - azimuth sign switch (`+` or `−`), below the AZ knob
+- **Context menu**:
+  - 3D view mode
+  - Source label size

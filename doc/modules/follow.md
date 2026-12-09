@@ -13,9 +13,8 @@ returned via the bipolar CV outputs **X**, **Y**, **Z** (unit vector) and
 **AZ**, **ELEV** (direction angles) after applying **SLEW**.
 
 ```{note}
-To better understand how this module behaves, please refer to the notes below
-explaining the broadband method used here to estimate DoA and to what exactly
-the latter corresponds. There are some caveats!
+Read the [section below](DoA-estimation) to better understand how this module
+behaves and to what exactly DoA corresponds, there are some caveats!
 
 Here is a short and practical summary: FOLLOW performs reliably when the input
 sound field is clearly dominated by a single source / plane wave (e.g., a mono
@@ -59,12 +58,13 @@ and **ELEV** equal 0). When the input becomes silent, it stays at the last
 estimated DoA and **D/T** falls back to 0.
 
 **FREEZE** holds the slew direction and its CV outputs, while the analysis is
-still running (note: **D/T** output is not frozen). Note that a frozen direction
-stays frozen when pulling the **AMB** cable (no reset). The default behaviour of
+still running (note: **D/T** output is not frozen). A frozen direction stays
+frozen even when pulling the **AMB** cable (no reset). The default behaviour of
 the **FREEZE** button (CV) is latching (trigger) and can be changed to momentary
 (gate) via the context menu.
 
-Some notes below on how DoA estimation works, and some important caveats.
+(DoA-estimation)=
+## How DoA estimation works and some important caveats
 
 DoA is the direction of an intensity vector, which represents the net direction
 of active acoustic energy flow, derived from sound pressure and particle
@@ -114,11 +114,20 @@ The *analysis time* can also be changed with the context menu. By default it is
 short (20 ms), which works well with single source input sound fields. A longer
 time may work better with several sources or diffuse fields.
 
-- **Width**: 8 HP
-- **In**: AMB, SLEW CV, FREEZE CV — **Out**: X, Y, Z, AZ, ELEV, D/T (CV)
-- **Knob**: SLEW (1 ms to 10 s logarithmic, default 100 ms, with a CV input
-  and a linear/exponential switch, linear by default)
-- **Button**: FREEZE, with a CV input, latching or momentary from the menu
-- **Menu sliders**: the high-pass and low-pass of the analysis band, both Off
-  by default
+## Technical specifications
 
+- **Width**: 8 HP
+- **Inputs**:
+  - AMB
+  - SLEW CV, FREEZE CV
+- **Outputs**:
+  - X, Y, Z, AZ, ELEV, D/T (CV)
+- **Parameters**:
+  - SLEW knob (1 ms to 10 s logarithmic, default 100 ms)
+  - linear / exponential switch, linear by default
+  - FREEZE button
+- **Context menu**:
+  - Analysis order
+  - Analysis time
+  - Freeze button and CV
+  - Analysis band (the high-pass and low-pass sliders, both Off by default)

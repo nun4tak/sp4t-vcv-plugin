@@ -38,6 +38,16 @@ results or may have more latency.
 The last line of the context menu reports the latency of the decoder (for
 informational purposes).
 
-- **Width**: 4 HP
-- **In**: AMB — **Out**: L, R
+## Technical specifications
 
+- **Width**: 4 HP
+- **Inputs**:
+  - AMB
+- **Outputs**:
+  - L, R
+- **Context menu**:
+  - Decoding method
+  - Max-rE weighting
+  - Diffuse-field covariance matching
+  - Truncation EQ
+  - the latency of the decoder, reported on the last line

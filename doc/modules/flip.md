@@ -15,8 +15,18 @@ first switch selects.
 The second switch selects the behaviour of the buttons and CV inputs: MOM
 (momentary / gate) or LATCH (latching / trigger, the default).
 
-- **Width**: 6 HP
-- **In**: AMB, one gate/trigger CV per axis — **Out**: AMB
-- **Buttons**: X, Y, Z
-- **Knob**: DRY/WET, with a CV input and an attenuverter
+## Technical specifications
 
+- **Width**: 6 HP
+- **Inputs**:
+  - AMB
+  - one gate/trigger CV per axis (X, Y, Z)
+  - DRY/WET CV
+- **Outputs**:
+  - AMB
+- **Parameters**:
+  - X, Y and Z buttons
+  - DRY/WET knob, with an attenuverter
+  - crossfade switch: equal-power or through-zero
+  - trigger mode switch: MOM (momentary / gate) or LATCH (latching / trigger,
+    the default)
