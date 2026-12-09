@@ -3,8 +3,8 @@
 The modules are grouped below by what they do to a signal: encode it into a
 sound field, decode it back for monitoring or further patching, process it as a
 whole, measure it, or work on it channel by channel. If most of your patching
-so far has been in ordinary stereo, [Coming from ordinary
-audio](../coming-from-ordinary-audio.md) maps the usual effects onto the
+so far has been in ordinary stereo, [Coming From Ordinary
+Audio](../coming-from-ordinary-audio.md) maps the usual effects onto the
 modules here.
 
 ```{admonition} Ambisonic signals carried over polyphonic cables

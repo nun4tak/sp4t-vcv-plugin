@@ -1,4 +1,4 @@
-# Coming from ordinary audio
+# Coming From Ordinary Audio
 
 Most of what these modules do has a counterpart in ordinary audio processing,
 and one idea covers most of it: **the ambisonic order plays the part that
