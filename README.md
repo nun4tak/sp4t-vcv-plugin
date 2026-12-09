@@ -4,7 +4,7 @@ Nun4tak SP4T (pronounced "Nunatak Spat") is a [VCV Rack](https://vcvrack.com/)
 plugin providing [ambisonic](https://en.wikipedia.org/wiki/Ambisonics) 3D
 spatial audio modules.
 
-SP4T modules also work as stereo effects, typically by encoding one or more
+SP4T modules also work as **stereo effects**, typically by encoding one or more
 sources into a sound field, processing it by direction, then decoding it back to
 L/R channels (binaural or as a pair of virtual speakers or microphones). This
 can move and shape a signal in ways that go far beyond simple panning and
@@ -12,7 +12,7 @@ can move and shape a signal in ways that go far beyond simple panning and
 processing](https://sp4t.nun4tak.net/ambisonics.html#generalization-of-mid-side-encoding),
 especially when that movement uses all three dimensions.
 
-A whole sound field is carried over a single polyphonic cable, so it can be
+A whole sound field is carried over **a single polyphonic cable**, so it can be
 patched (almost) as freely as anything else in Rack: decoded to directional
 channels, treated with any other modules, then encoded back. This collection of
 modules provides all the basic functionality needed to create and manipulate a
