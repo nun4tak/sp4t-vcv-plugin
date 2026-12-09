@@ -3,6 +3,8 @@
 This page guides users who are already familiar with mono/stereo processing; it
 helps them work out which SP4T module to choose for processing a sound field.
 
+## Audio frequencies vs. sound field directions
+
 Most of what the [SP4T modules](modules/index.md) do with
 [Ambisonics](ambisonics.md) has a counterpart in ordinary audio processing. Both
 have similar mathematical representations (harmonic expansion) and it is easy to
@@ -12,16 +14,16 @@ parallel between the "low" vs. "high" frequencies of an audio signal and the
 "broad" vs. "fine" spatial details of an ambisonic signal (i.e., the "low" vs.
 "high" order ambisonic channels).
 
-```{admonition} Mid/Side effect chain extended to Ambisonics
-:class: note
+## Mid/Side vs. ambisonic effect chains
 
-There is also a easy parallel between the whole ambisonic workflow illustrated
+There is also an easy parallel between the whole ambisonic workflow illustrated
 in {ref}`this figure <fig:wk>` and a Mid/Side effect chain in stereo processing.
 In Ambisonics, such a chain is achieved by patching one of the SP4T
 [encoders](modules/index.md#encoders) to one or more
 [processors](modules/index.md#processors) and finally to one of the
 [decoders](modules/index.md#decoders).
-```
+
+## Which module for which operation
 
 The table below compares typical operations on mono/stereo signals with their
 counterpart operation in Ambisonics, together with the corresponding SP4T

@@ -49,7 +49,7 @@ article h1::after {
     content: "";
     flex: 1 1 auto;
     height: 1px;
-    margin-top: 0.14em;
+    margin-top: 0.05em;
     margin-left: 1.25rem;
     background: var(--color-background-border);
 }
@@ -94,11 +94,11 @@ footer,
 }
 
 article h2 {
-    padding-top: 1.5rem;
+    padding-top: 0.5rem;
 }
 
 article h3 {
-    padding-top: 1.25rem;
+    padding-top: 0.5rem;
 }
 
 article section > section:first-of-type > h3 {
