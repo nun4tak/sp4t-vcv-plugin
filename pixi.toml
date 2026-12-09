@@ -51,6 +51,10 @@ furo = "*"
 cmd = "sphinx-build -b html -d doc/_build/doctrees doc doc/_build/html"
 description = "Build the HTML documentation into doc/_build/html"
 
+[feature.doc.tasks.doc-clean]
+cmd = "rm -rf doc/_build && sphinx-build -b html -d doc/_build/doctrees doc doc/_build/html"
+description = "Build the documentation from scratch: the incremental build leaves a stale navigation menu behind when a page is moved, renamed or deleted"
+
 [feature.doc.tasks.doc-strict]
 cmd = "sphinx-build -b html --fail-on-warning -d doc/_build/doctrees doc doc/_build/html"
 description = "Build the documentation the way CI does: any Sphinx warning fails the build"

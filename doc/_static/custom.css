@@ -1,13 +1,8 @@
 body {
     --font-stack: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-stack--headings: "Quicksand", var(--font-stack);
-    /* Furo sets both of these to 0.8125rem, which reads as fine print next to
-       the body text. An admonition carries a note worth reading, so it is set
-       in the same size as everything else (100% of its parent). Furo keeps
-       these in variables on `body`, and this stylesheet is loaded after its
-       own; only the colours have to go through `html_theme_options`. */
-    --admonition-font-size: var(--font-size--normal);
-    --admonition-title-font-size: var(--font-size--normal);
+    --admonition-font-size: 0.85rem;
+    --admonition-title-font-size: 1rem;
     font-size: 1.0rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -134,6 +129,14 @@ article section > ol {
     article h3 {
         padding-top: 1rem;
     }
+}
+
+/* Furo gives an admonition `margin: 1rem auto`, which leaves it tight against
+   the text above and below; only the vertical half is widened here, so that
+   the `auto` keeps centring the box. */
+.admonition,
+.topic {
+    margin-block: 1.5rem;
 }
 
 .custom-figure-spacing {
