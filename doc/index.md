@@ -20,8 +20,9 @@ focus), and a few utilities besides (sound field visualizer, directional
 follower, spinner, insert effect).
 
 In the spirit of modular synthesis, each module of this collection has a
-well-defined purpose and exposes its main controls as CV inputs or outputs.
-These modules are designed together for flexible and creative patching.
+well-defined purpose with a carefully designed panel interface and
+CV-controllable parameters. These modules are designed together for flexible
+and creative patching.
 
 ```{image} images/sp4t-modules-20261208-indexed.png
 :alt: SP4T modules
