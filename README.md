@@ -6,8 +6,9 @@ spatial audio modules.
 
 SP4T modules also work as stereo effects, typically by encoding one or more
 sources into a sound field, processing it by direction, then decoding it back to
-L/R channels (binaural or as a pair of virtual speakers or microphones). This can
-move and shape a signal in ways that go far beyond simple panning and [Mid/Side
+L/R channels (binaural or as a pair of virtual speakers or microphones). This
+can move and shape a signal in ways that go far beyond simple panning and
+[Mid/Side
 processing](https://sp4t.nun4tak.net/ambisonics.html#generalization-of-mid-side-encoding),
 especially when that movement uses all three dimensions.
 
@@ -26,14 +27,24 @@ These modules are designed together for flexible and creative patching.
 
 <img src="doc/images/sp4t-modules-20261208-indexed.png" alt="SP4T modules" width="100%">
 
-Ambisonic input/output signals use the ACN channel ordering and SN3D normalization
-conventions (ambiX), unless otherwise specified. One cable carries 4 channels
-for 1st order, 9 for 2nd, 16 for 3rd.
+Ambisonic input/output signals use the ACN channel ordering and SN3D
+normalization conventions (ambiX), unless otherwise specified. One cable carries
+4 channels for 1st order, 9 for 2nd, 16 for 3rd.
 
 ## Documentation
 
-Documentation on the modules of this plugin can be found here:
-https://sp4t.nun4tak.net. It also contains an introduction to Ambisonics.
+Documentation on this plugin can be found here:
+
+https://sp4t.nun4tak.net
+
+It contains the [modules
+manual](https://sp4t.nun4tak.net/modules/index.html), an [introduction to
+Ambisonics](https://sp4t.nun4tak.net/ambisonics.html), a page that [relates
+common ambisonic operations to their counterpart in ordinary audio
+processing](https://sp4t.nun4tak.net/coming-from-ordinary-audio.html), and a
+page dedicated to [patching tips and
+ideas](https://sp4t.nun4tak.net/patching-tips-and-ideas.html) (forthcoming,
+contributions welcome).
 
 ## Plugin Modules
 
@@ -51,7 +62,8 @@ https://sp4t.nun4tak.net. It also contains an introduction to Ambisonics.
 - **SP4T Ears Out** — Decodes the sound field to headphones (binaural).
 - **SP4T XY-MS Out** — Decodes the sound field to stereo with a pair of virtual
   coincident microphones (X/Y or M/S).
-- **SP4T UHJ Out** — Decodes (transcodes) the sound field to two-channel UHJ stereo.
+- **SP4T UHJ Out** — Decodes (transcodes) the sound field to two-channel UHJ
+  stereo.
 - **SP4T Channels Out** — Decodes the sound field to a layout of up to 16
   output channels (speakers, virtual microphones, LFE).
 - **SP4T Beams Out** — Decodes the sound field with up to 16 virtual
@@ -67,8 +79,10 @@ https://sp4t.nun4tak.net. It also contains an introduction to Ambisonics.
 ### Analyzers
 
 - **SP4T Power Map** — Ambisonic sound field visualizer.
-- **SP4T Follow** — Tracks the Direction-of-Arrival (DoA) of a source in the sound field.
-- **SP4T Probe** — Performs directivity analysis of the sound field at a given direction.
+- **SP4T Follow** — Tracks the Direction-of-Arrival (DoA) of a source in the
+  sound field.
+- **SP4T Probe** — Performs directivity analysis of the sound field at a given
+  direction.
 
 ### Utilities
 
@@ -76,7 +90,8 @@ https://sp4t.nun4tak.net. It also contains an introduction to Ambisonics.
 - **SP4T XFade** — Crossfades between two ambisonic signals.
 - **SP4T Gain** — A gain per ambisonic channel.
 - **SP4T Mute** — A mute per ambisonic channel.
-- **SP4T Split Insert** — Two effect inserts, one for the omni part of the field and one for the rest.
+- **SP4T Split Insert** — Two effect inserts, one for the omni part of the field
+  and one for the rest.
 - **SP4T Split** — Splits an ambisonic signal into its separate channels.
 - **SP4T Merge** — Builds an ambisonic signal from separate channels.
 - **SP4T Smear** — Decorrelates the channels of a polyphonic signal.
@@ -135,10 +150,9 @@ pixi run export-panel SP4TGain   # res/staging/SP4TGain[-dark].svg -> res/
 The exported files in `res/` are generated: edit the staging files instead. The
 task runs `res/staging/export-panel.sh`, which also drops the panel's
 `components` layer (a positioning aid: Rack draws those widgets from
-`res/components/`).
-Fonts used by the panels but not installed by default (e.g., M PLUS Rounded 1c, SIL OFL)
-are shipped in `res/staging/fonts/`, which the script makes available to
-Inkscape via `res/staging/fonts/fonts.conf`.
+`res/components/`). Fonts used by the panels but not installed by default (e.g.,
+M PLUS Rounded 1c, SIL OFL) are shipped in `res/staging/fonts/`, which the
+script makes available to Inkscape via `res/staging/fonts/fonts.conf`.
 
 ## Build output
 
