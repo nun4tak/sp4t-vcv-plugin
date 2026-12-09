@@ -59,6 +59,11 @@ under the GNU General Public License v3. Bugs, questions and ideas are welcome
 in the [issue
 tracker](https://github.com/nun4tak/sp4t-vcv-plugin/issues).
 
+## Release notes
+
+Notes for each version can be found on the [releases
+page](https://github.com/nun4tak/sp4t-vcv-plugin/releases) of the repository.
+
 ## Acknowledgement
 
 Most of the ambisonic DSP in these modules relies on the [Spatial Audio

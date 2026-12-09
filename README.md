@@ -101,6 +101,11 @@ It contains:
 - **SP4T Spin** — Spins the angles of the other modules.
 - **SP4T Blank** — A resizable blank panel.
 
+## Release notes
+
+Notes for each version can be found on the [releases
+page](https://github.com/nun4tak/sp4t-vcv-plugin/releases) of this repository.
+
 ## Requirements
 
 - [VCV Rack SDK](https://vcvrack.com/Rack#sdk) 2.6.6, unpacked as
