@@ -37,6 +37,9 @@ html_css_files = [
 # because Furo writes them into the document after every stylesheet, so a
 # stylesheet cannot override them anyway.
 html_theme_options = {
+    "light_logo": "logo.svg",
+    "dark_logo": "logo-dark.svg",
+    "sidebar_hide_name": True,
     "light_css_variables": {
         "color-brand-primary": "#A2600D",
         "color-brand-content": "#A2600D",

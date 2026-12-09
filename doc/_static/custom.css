@@ -1,7 +1,7 @@
 body {
     --font-stack: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-stack--headings: "Quicksand", var(--font-stack);
-    --admonition-font-size: 0.85rem;
+    --admonition-font-size: 0.95rem;
     --admonition-title-font-size: 1rem;
     font-size: 1.0rem;
     -webkit-font-smoothing: antialiased;
@@ -54,10 +54,8 @@ article h1::after {
     background: var(--color-background-border);
 }
 
-.sidebar-brand-text {
-    font-family: var(--font-stack--headings);
-    font-weight: 600;
-    letter-spacing: 0.06em;
+.sidebar-logo {
+    width: 6.5rem;
 }
 
 .toc-title {
