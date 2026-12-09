@@ -36,9 +36,9 @@ also has no effect on a 1st-order ambisonic signal.
 - **Width**: 4 HP
 - **Inputs**:
   - AMB
-  - AMOUNT CV, SLOPE CV (unipolar)
+  - CVs: AMOUNT (bipolar), SLOPE (unipolar)
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - AMOUNT knob (−100% blur to +100% sharpen, default 0), with an attenuverter
-  - SLOPE knob (0.25 to the order of the input, default 1)
+  - AMOUNT (−100% blur to +100% sharpen, default 0) knob, with an attenuverter
+  - SLOPE (0.25 to the order of the input, default 1) knob

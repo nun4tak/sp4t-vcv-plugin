@@ -27,8 +27,8 @@ The screen shows the original X,Y,Z axes (grey) and the rotated X',Y',Z' axes
 - **Width**: 8 HP
 - **Inputs**:
   - AMB
-  - YAW CV, PITCH CV, ROLL CV
+  - CVs: YAW, PITCH and ROLL (bipolar)
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - YAW, PITCH and ROLL knobs, each with a trim and a direction switch
+  - YAW, PITCH and ROLL knobs, each with a trim and sign switch

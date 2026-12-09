@@ -26,14 +26,16 @@ untouched.
 
 - **Width**: 4 HP
 - **Inputs**:
-  - polyphonic
-  - AMOUNT CV
+  - POLY (any polyphonic signal)
+  - CV: AMOUNT (unipolar)
 - **Outputs**:
-  - polyphonic
+  - POLY
 - **Parameters**:
-  - AMOUNT knob (0–1, default 0.5), with a trim
+  - AMOUNT (0–1, default 0.5) knob, with a trim
 - **Context menu**:
-  - Decorrelator
-  - Bass split
-  - Bypass transients
-  - Compensate level
+  - Decorrelator (`velvet noise` — the default, `time-frequency`)
+  - Bass split (off, 100 Hz, 200 Hz — the default, 400 Hz, 800 Hz), for
+    `velvet noise` only
+  - Bypass transients (off by default), for the `time-frequency`
+    decorrelator only
+  - Compensate level (off by default)

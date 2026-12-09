@@ -40,15 +40,15 @@ which also scales the source labels.
 
 - **Width**: 10 HP
 - **Inputs**:
-  - 4 sources (polyphonic, up to 16 channels each)
-  - OMNI
-  - AZ CV and ELEV CV per source
+  - 4 directional sources (polyphonic, up to 16 channels each)
+  - OMNI (omni-directional source)
+  - CVs: AZ and ELEV per source (bipolar)
 - **Outputs**:
   - AMB
 - **Parameters**:
   - AZ (±180°) and ELEV (±90°) knobs per source
-  - ambisonic order switch (1, 2, 3)
+  - Ambisonic order switch (1, 2, 3)
 - **Context menu**:
-  - 3D view mode
-  - Flip azimuth sign
-  - Source label size
+  - Display options: 3D view mode (`XY/Z projections` by default), source label
+    size (100% by default)
+  - Flip azimuth sign (off by default)

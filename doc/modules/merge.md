@@ -16,8 +16,8 @@ are 0 V and inputs beyond the chosen order are ignored.
 
 - **Width**: 6 HP
 - **Inputs**:
-  - 16 single channels
+  - 1 to 16, one per ambisonic channel
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - ambisonic order switch (1, 2, 3)
+  - Ambisonic order switch (1, 2, 3)

@@ -45,12 +45,13 @@ the bars are grouped:
 
 - **Width**: 8 HP
 - **Inputs**:
-  - AMB 1-3
-  - LEVEL CV 1-3
+  - AMB 1 to 3
+  - CVs: LEVEL per input (unipolar, each normalled to +10 V)
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - LEVEL knob per input (0 to 1x, default 1x), each with a trim (0 to 100%,
+  - LEVEL (0 to 1x, default 1x) knob per input, each with a trim (0 to 100%,
     default 100%)
 - **Context menu**:
-  - Display mode
+  - Display mode (`group by ambisonic channel` — the default,
+    `group by ambisonic input`)

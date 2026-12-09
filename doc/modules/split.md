@@ -18,4 +18,4 @@ bottom-right. The output channels that are not covered by the input signal
 - **Inputs**:
   - AMB
 - **Outputs**:
-  - 16 single channels
+  - 1 to 16, one per ambisonic channel

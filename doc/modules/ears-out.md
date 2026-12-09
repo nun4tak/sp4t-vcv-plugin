@@ -46,8 +46,10 @@ informational purposes).
 - **Outputs**:
   - L, R
 - **Context menu**:
-  - Decoding method
-  - Max-rE weighting
-  - Diffuse-field covariance matching
-  - Truncation EQ
-  - the latency of the decoder, reported on the last line
+  - Decoding method (`least-squares` — the default,
+    `least-squares + diffuse-field EQ`, `spatial resampling`,
+    `time-alignment`, `magnitude least-squares`)
+  - Max-rE weighting (on by default)
+  - Diffuse-field covariance matching (off by default)
+  - Truncation EQ (on by default, for the `least-squares` method only)
+  - Decoder latency, reported on the last line

@@ -33,9 +33,9 @@ power and linear.
 - **Width**: 4 HP
 - **Inputs**:
   - AMB A, AMB B
-  - MIX CV
+  - CV: MIX (unipolar)
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - MIX knob (A to B), with an attenuverter
-  - curve switch: equal power or linear
+  - MIX (A to B) knob, with an attenuverter
+  - Crossfade curve switch (equal power or linear)

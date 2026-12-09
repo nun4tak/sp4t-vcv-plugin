@@ -119,15 +119,16 @@ time may work better with several sources or diffuse fields.
 - **Width**: 8 HP
 - **Inputs**:
   - AMB
-  - SLEW CV, FREEZE CV
+  - CVs: SLEW (bipolar), FREEZE (gate or trigger)
 - **Outputs**:
-  - X, Y, Z, AZ, ELEV, D/T (CV)
+  - CVs: X, Y, Z, AZ and ELEV (bipolar), D/T (unipolar)
 - **Parameters**:
-  - SLEW knob (1 ms to 10 s logarithmic, default 100 ms)
-  - linear / exponential switch, linear by default
+  - SLEW (1 ms to 10 s logarithmic, default 100 ms) knob
+  - Slew mode switch (linear, the default, or exponential)
   - FREEZE button
 - **Context menu**:
-  - Analysis order
-  - Analysis time
-  - Freeze button and CV
-  - Analysis band (the high-pass and low-pass sliders, both Off by default)
+  - Analysis order (`auto` — the default, `1st`, `2nd`, `3rd`)
+  - Analysis time (10 ms, 20 ms — the default, 50 ms, 100 ms)
+  - Analysis band: high-pass, low-pass (both off by default)
+  - Freeze button and CV (`momentary / gate`, `latching / trigger` — the
+    default)

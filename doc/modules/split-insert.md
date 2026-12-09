@@ -23,15 +23,13 @@ signal and the other loop are held back to match.
 - **Width**: 10 HP
 - **Inputs**:
   - AMB
-  - two returns, one per loop
-  - PRE CV per loop
-  - DRY/WET CV
+  - RETURN 1 and 2, one per insert
+  - CVs: PRE 1 and 2 (unipolar, each normalled to +5 V), DRY/WET (unipolar)
 - **Outputs**:
   - AMB
-  - two sends, one per loop
+  - SEND 1 and 2, one per insert
 - **Parameters**:
-  - per loop: PRE gain (0–2x), POST gain (0–2x) and DELAY (0–4096 samples)
-    knobs
+  - PRE (0–2x), POST (0–2x) and DELAY (0–4096 samples) knobs per insert
   - DRY/WET knob, with an attenuverter
 - **Context menu**:
-  - reports the latency of the insert chain
+  - Insert chain latency, reported on the last line

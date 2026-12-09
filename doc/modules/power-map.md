@@ -153,24 +153,24 @@ Worth knowing when reading a map:
 - **Width**: 18 HP
 - **Inputs**:
   - AMB
-  - FREEZE CV
+  - CV: FREEZE (gate or trigger)
 - **Outputs**:
   - AMB, the input passed through unchanged
 - **Parameters**:
   - RANGE (10 to 60 dB, default 35 dB) and TIME (5 ms to 2 s logarithmic,
     default 100 ms) knobs, both centred on their default
-  - VIEW (cartesian, Hammer, circles) and METHOD (PWD, MVDR, MUSIC, min-norm)
-    displays, each opening its list when clicked
+  - VIEW (cartesian, Hammer, circles) and METHOD (PWD, MVDR,
+    MUSIC, min-norm) displays (dropdowns)
   - FREEZE button, with a MOM / LATCH switch
 - **LEDs**:
   - 16, one per ambisonic channel of the input
 - **Context menu**:
-  - View
-  - Method
-  - Analysis order
-  - Number of sources (MUSIC / min-norm)
-  - High-pass
-  - Low-pass
-  - Scale
-  - Colour map
-  - Show map labels
+  - Display options: scale (`absolute`, 0 dB = 5 V RMS — the default,
+    `relative to the peak of the map`), colour map (`Inferno` — the default,
+    `Ayu`), show map labels (on by default)
+  - View (`cartesian`, `Hammer` — the default, `circles`)
+  - Method (`PWD` — the default, `MVDR`, `MUSIC`, `min-norm`)
+  - Analysis order (`auto` — the default, `1st`, `2nd`, `3rd`)
+  - Number of sources (MUSIC / min-norm) (1 to 8, 1 by default)
+  - Analysis band: high-pass (off — the default, 100 Hz, 200 Hz,
+    500 Hz), low-pass (off — the default, 2 kHz, 4 kHz, 8 kHz)

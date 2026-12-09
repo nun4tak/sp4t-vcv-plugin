@@ -83,15 +83,15 @@ The context menu of the module provides a few options to fine tune the analysis:
 - **Width**: 8 HP
 - **Inputs**:
   - AMB
-  - AZ CV, ELEV CV, Q CV
+  - CVs: AZ and ELEV (bipolar), Q (unipolar)
 - **Outputs**:
-  - D/T, ON AXIS (CV)
+  - CVs: D/T and ON AXIS (unipolar)
 - **Parameters**:
   - AZ (±180°, default 0°) and ELEV (±90°, default 0°) knobs, each with an
     attenuverter
-  - azimuth direction switch, on AZ
-  - Q knob (60° to 17°, default 60°)
+  - Azimuth sign switch
+  - Q (60° to 17°, default 60°) knob
 - **Context menu**:
-  - Analysis order
-  - Analysis time
-  - Analysis band (the high-pass and low-pass sliders, both Off by default)
+  - Analysis order (`auto` — the default, `1st`, `2nd`, `3rd`)
+  - Analysis time (10 ms, 20 ms — the default, 50 ms, 100 ms)
+  - Analysis band: high-pass, low-pass (both off by default)

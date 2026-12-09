@@ -122,14 +122,12 @@ comes out at 5 V on that beam, whatever the order and the pattern.
   - 1 to 16, one per beam
   - POLY, every beam on one polyphonic cable
 - **Parameters**:
-  - LAYOUT, ORDER (AUTO, 1, 2, 3) and PATTERN (cardioid, hypercardioid, max-rE)
-    displays, each opening its list when clicked
-  - the azimuth, the elevation and the on/off state of each beam, edited in the
-    table
+  - LAYOUT, ORDER (AUTO, 1, 2, 3) and PATTERN (cardioid,
+    hypercardioid, max-rE) displays (dropdowns)
+  - Table with BEAM, AZ, ELEV columns, one row per beam (4 pages of 4 rows)
 - **Context menu**:
-  - Layout
-  - Beam order
-  - Beam pattern
-  - 3D view mode
-  - Show current page only
-  - Source label size
+  - Display options: show current page only (off by default), 3D view mode
+    (`XY/Z projections` by default), source label size (100% by default)
+  - Layout (`tetrahedral` by default)
+  - Beam order (`auto` — the default, `1st`, `2nd`, `3rd`)
+  - Beam pattern (`cardioid` — the default, `hypercardioid`, `max-rE`)

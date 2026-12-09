@@ -18,9 +18,9 @@ channels is not a spatially meaningful operation in general.
 - **Width**: 10 HP
 - **Inputs**:
   - AMB
-  - one CV per channel, each normalled to 5 V so that the gain is the knob's
-    own with nothing patched
+  - CVs: one per ambisonic channel (unipolar), each normalled to +5 V so
+    that the gain is the knob's own with nothing patched
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - 16 gain knobs (0–2x)
+  - 16 gain knobs (0–2x), one per ambisonic channel

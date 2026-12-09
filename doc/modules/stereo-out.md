@@ -65,12 +65,12 @@ weighting: with compensation on, only the image changes, not the level.
 - **Width**: 4 HP
 - **Inputs**:
   - AMB
-  - SPREAD CV
+  - CV: SPREAD (unipolar)
 - **Outputs**:
   - L, R
 - **Parameters**:
-  - SPREAD knob (0–90°, default 45°), with a trim
+  - SPREAD (0–90°, default 45°) knob, with a trim
 - **Context menu**:
-  - Decoding order (auto, 1st — the default, 1st Mid/Side)
-  - Max-rE weighting (on)
-  - Diffuse-field level compensation (on)
+  - Decoding order (`auto`, `1st` — the default, `1st Mid/Side`)
+  - Max-rE weighting (on by default)
+  - Diffuse-field level compensation (on by default)

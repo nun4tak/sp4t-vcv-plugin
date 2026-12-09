@@ -229,25 +229,25 @@ else.
 
 - **Width**: 4 HP
 - **Inputs**:
-  - FREQ CV
-  - CLK, RESET
+  - CLK, RESET (clock and reset triggers)
+  - CV: FREQ (bipolar)
 - **Outputs**:
-  - OUT (phase)
+  - CV: OUT (unipolar)
 - **Parameters**:
   - FREQ knob, with an attenuverter
   - ACC (−1 to 1, default 0) and DIV (2 to 32 divisions, default 8) knobs
-  - SYNC and STEP buttons, each lit while it is on, and RESET
-- **Screen**:
-  - what FREQ asks for, a rate or a ratio
+  - SYNC and STEP buttons, each lit while it is on
+  - RESET button
 - **LEDs**:
   - one per map slot, under FREQ — off unmapped, blinking blue while learning,
     green once mapped, and off again while the module it points at is not in
     the patch
 - **Context menu**:
-  - a submenu per map slot (learn, unmap, its own frequency and direction)
+  - Map slots: learn, unmap, and a frequency and direction of its own per slot
   - Unmap all
-  - Frequency range
-  - Resync mode
-  - External clock PPQN
-  - Acceleration curve
-  - Internal clock
+  - Frequency range (`slow`, 4 min to 40 ms per revolution, `fast`, 10 s to
+    2.5 ms — the default)
+  - Resync mode (`instant`, `slewed (fast)` — the default, `slewed (slow)`)
+  - External clock PPQN (1, a tick a beat — the default, 2, 4, 8, 12, 24)
+  - Acceleration curve (`sine` — the default, `linear`, `power`)
+  - Internal clock (20 to 300 BPM, 120 BPM by default)

@@ -13,4 +13,3 @@ narrower.
 ## Technical specifications
 
 - **Width**: 6 HP, resizable
-- No inputs, outputs or parameters

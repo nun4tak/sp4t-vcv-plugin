@@ -126,20 +126,15 @@ compensation, decode outside of VCV Rack with dedicated tools instead.
   - 1 to 16, one per channel of the layout
   - POLY, the whole layout on one polyphonic cable
 - **Parameters**:
-  - LAYOUT display, opening its list when clicked
-  - the azimuth, the elevation and the on/off state of each channel, edited in
-    the table
+  - LAYOUT display (dropdown)
+  - Table with CH, AZ, ELEV, LFE columns, one row per channel (4 pages of 4
+    rows)
 - **Context menu**:
-  - Layout
-  - Decoding method
-  - Max-rE weighting
-  - Dual-band decoding
-  - Crossover frequency
-  - Low band max-rE
-  - High band max-rE
-  - Low band order
-  - High band order
-  - LFE feed
-  - 3D view mode
-  - Show current page only
-  - Source label size
+  - Display options: show current page only (off by default), 3D view mode
+    (`XY/Z projections` by default), source label size (100% by default)
+  - Layout (`quad` by default)
+  - Decoding method (`AllRAD` — the default, `EPAD`, `SAD`)
+  - Max-rE weighting (on by default)
+  - Dual-band decoding (off by default): crossover frequency (800 Hz), low and
+    high band order (3rd), low and high band max-rE (both on)
+  - LFE feed (`silent` — the default, `omni (W) below 120 Hz`)

@@ -48,13 +48,12 @@ levels when many channels carry loud material at once.
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - ambisonic order switch (1, 2, 3)
-  - LAYOUT display, opening its list when clicked
-  - the azimuth, the elevation and the on/off state of each channel, edited in
-    the table
+  - Ambisonic order switch (1, 2, 3)
+  - LAYOUT display (dropdown)
+  - Table with CH, AZ, ELEV, LFE columns, one row per source
+    (4 pages of 4 rows)
 - **Context menu**:
-  - Layout
-  - LFE channels
-  - 3D view mode
-  - Show current page only
-  - Source label size
+  - Display options: show current page only (off by default), 3D view mode
+    (`XY/Z projections` by default), source label size (100% by default)
+  - Layout (`quad` by default)
+  - LFE channels (`added to omni (W)` — the default, `ignored`)

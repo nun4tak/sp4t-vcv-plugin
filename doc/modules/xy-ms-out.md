@@ -88,12 +88,12 @@ mid and side signals at equal level.
 - **Width**: 8 HP
 - **Inputs**:
   - AMB
-  - PATTERN CV, SPREAD CV
+  - CVs: PATTERN and SPREAD (both unipolar)
 - **Outputs**:
   - L, R
 - **Parameters**:
   - PATTERN (0–1, default 0.5 = cardioid) and SPREAD (0–90°, default 45°)
     knobs, each with a trim
-  - X/Y or M/S switch
+  - X/Y or M/S mode switch
 - **Context menu**:
-  - Diffuse-field level compensation
+  - Diffuse-field level compensation (off by default)

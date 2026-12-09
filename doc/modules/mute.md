@@ -21,10 +21,9 @@ channels is not a spatially meaningful operation in general.
 - **Width**: 10 HP
 - **Inputs**:
   - AMB
-  - one gate/trigger CV per channel
+  - CVs: one per ambisonic channel (gate or trigger)
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - 16 mute buttons
-  - trigger mode switch: MOM (momentary / gate) or LATCH (latching / trigger,
-    the default)
+  - 16 mute buttons, one per ambisonic channel
+  - Trigger mode switch (MOM or LATCH, the default)

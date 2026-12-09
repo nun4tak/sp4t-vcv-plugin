@@ -98,8 +98,8 @@ comes out at 5 V on **BEAM**.
 - **Width**: 10 HP
 - **Inputs**:
   - AMB
-  - AZ CV, ELEV CV, DRY/WET CV
-  - LEVEL
+  - CVs: AZ and ELEV (bipolar), DRY/WET (unipolar), LEVEL (unipolar, a VCA
+    on the beam: 0 to +10 V for a gain of 0 to 1, normalled to +10 V)
 - **Outputs**:
   - BEAM (audio)
   - AMB
@@ -107,12 +107,12 @@ comes out at 5 V on **BEAM**.
   - AZ (±180°, default 0°), ELEV (±90°, default 0°) and DRY/WET (0 to 100%,
     default 100%) knobs, each with an attenuverter
   - KEEP / CUT switch
-  - azimuth direction switch
-  - ORDER (AUTO, 1, 2, 3) and PATTERN (cardioid, hypercardioid, max-rE)
-    displays, each opening its list when clicked
+  - ORDER (AUTO, 1, 2, 3) and PATTERN (cardioid, hypercardioid,
+    max-rE) displays (dropdowns)
 - **Context menu**:
-  - Azimuth direction
-  - Beam order
-  - Beam pattern
-  - 3D view mode
-  - Source label size
+  - Display options: 3D view mode (`XY/Z projections` by default), source label
+    size (100% by default)
+  - Azimuth direction (`positive = left`, the ambisonic convention — the
+    default, `positive = right`)
+  - Beam order (`auto` — the default, `1st`, `2nd`, `3rd`)
+  - Beam pattern (`cardioid` — the default, `hypercardioid`, `max-rE`)

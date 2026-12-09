@@ -47,14 +47,14 @@ the source labels: 60, 80, 100 or 120% of their standard size.
 - **Width**: 10 HP
 - **Inputs**:
   - L (mono), R
-  - AZ CV, ELEV CV, SPREAD CV
+  - CVs: AZ and ELEV (bipolar), SPREAD (unipolar)
 - **Outputs**:
   - AMB
 - **Parameters**:
   - AZ (±180°), ELEV (±90°) and SPREAD (0–90°, default 45°) knobs, each with a
     trim
-  - ambisonic order switch (1, 2, 3)
-  - azimuth sign switch (`+` or `−`), below the AZ knob
+  - Azimuth sign switch
+  - Ambisonic order switch (1, 2, 3)
 - **Context menu**:
-  - 3D view mode
-  - Source label size
+  - Display options: 3D view mode (`XY/Z projections` by default), source label
+    size (100% by default)
