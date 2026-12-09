@@ -59,5 +59,9 @@ description = "Build the documentation from scratch: the incremental build leave
 cmd = "sphinx-build -b html --fail-on-warning -d doc/_build/doctrees doc doc/_build/html"
 description = "Build the documentation the way CI does: any Sphinx warning fails the build"
 
-[environments]
-doc = { features = ["doc"], no-default-feature = true }
+[environments.doc]
+features = ["doc"]
+no-default-feature = true
+
+[environments.doc.dependencies]
+sphinx-togglebutton = ">=0.3.2,<0.4"

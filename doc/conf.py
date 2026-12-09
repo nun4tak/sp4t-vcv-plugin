@@ -4,7 +4,7 @@ project = "Nun4tak SP4T"
 author = "Benoit Bovy"
 copyright = "Benoit Bovy"
 
-extensions = ["myst_parser"]
+extensions = ["myst_parser", "sphinx_togglebutton"]
 
 myst_enable_extensions = ["html_image"]
 myst_heading_anchors = 3

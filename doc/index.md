@@ -34,6 +34,10 @@ normalization conventions (ambiX), unless otherwise specified. One cable carries
 
 ## Contents
 
+This documentation contains an introduction to Ambisonics, the manual of each
+SP4T module, an ambisonic operations vs. ordinary audio processing helper guide,
+as well as patching tips and ideas (forthcoming, contributions welcome).
+
 ```{toctree}
 :maxdepth: 3
 :includehidden:

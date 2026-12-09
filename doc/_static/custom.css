@@ -131,6 +131,32 @@ article section > ol {
     }
 }
 
+/* The dropdown admonitions, which sphinx-togglebutton turns into a clickable
+   title plus a button holding the arrow and the "click to show" hint. Its own
+   stylesheet positions that button absolutely with no vertical anchor and with
+   `align-self` alone, which does nothing outside a flex box, and leaves its
+   colour to the browser -- a button paints its text in the system colour,
+   white under a dark OS appearance even on a light page. Both are set here. */
+.admonition.toggle button.toggle-button {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    /* The title's own top padding and line box, so the hint and the arrow sit
+       on the title text. */
+    top: 0.4rem;
+    height: 1.3em;
+    color: var(--color-foreground-secondary);
+}
+
+/* A hidden dropdown zeroes the height and the margins of everything under the
+   title, but not the padding, and an element that scrolls keeps its scrollbar:
+   the table of the FOA note then left an empty block under the title. */
+.admonition.toggle-hidden .admonition-title ~ * {
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+}
+
 /* Furo gives an admonition `margin: 1rem auto`, which leaves it tight against
    the text above and below; only the vertical half is widened here, so that
    the `auto` keeps centring the box. */

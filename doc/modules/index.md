@@ -2,17 +2,15 @@
 
 The modules are grouped below by what they do to a signal: encode it into a
 sound field, decode it back for monitoring or further patching, process it as a
-whole, measure it, or work on it channel by channel. If most of your patching
-so far has been in ordinary stereo, [Coming From Ordinary
-Audio](../coming-from-ordinary-audio.md) maps the usual effects onto the
-modules here.
+whole, measure it, or work on it channel by channel.
 
-```{admonition} Ambisonic signals carried over polyphonic cables
-:class: note
+```{admonition} Note on ambisonic signals carried over polyphonic cables
+:class: note, dropdown
 
 Every jack labelled **AMB** carries a whole ambisonic signal over a polyphonic
 cable with as many channels as the order it was encoded at (1st order = 4, 2nd
-order = 9, 3rd order = 16).
+order = 9, 3rd order = 16). The AmbiX convention is used by default across all
+modules, unless otherwise specified.
 
 Encoder modules have a switch control next to their **AMB** output to select
 the ambisonic order.
@@ -105,8 +103,8 @@ the processed channels into a new sound field, process it, decode it, and so
 on...
 
 (FOA-decoders)=
-```{admonition} First-Order Ambisonics decoders
-:class: note
+```{admonition} Note on First-Order Ambisonics decoders
+:class: note, dropdown
 
 The decoder modules in the table below may internally truncate a Higher-Order
 Ambisonics (HOA) input signal into a First-Order Ambisonics (FOA) signal before
@@ -134,8 +132,8 @@ the resolution of the spatial information encoded in HOA. Two exceptions:
 ```
 
 (HOA-decoders)=
-```{admonition} Higher-Order Ambisonics decoders
-:class: note
+```{admonition} Note on Higher-Order Ambisonics decoders
+:class: note, dropdown
 
 The decoder modules that support Higher-Order Ambisonics have to deal with how
 narrower directional patterns (formed by decoding HOA-encoded sound fields)
