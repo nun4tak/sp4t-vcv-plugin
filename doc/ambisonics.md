@@ -38,9 +38,9 @@ If you are familiar with the concept of using an expansion of simple sine waves
 grasp the core principle of Ambisonics: using a **spherical harmonic
 expansion** to represent any complex 3D sound field ({numref}`fig:sh`).
 
-Each ambisonic channel carries the time-varying weight---sampled at the audio
-rate---of a specific harmonic function representing either the acoustic pressure
-or one of its spatial derivatives at the listening point.
+Each ambisonic channel carries the time-dependent coefficient---sampled at the
+audio rate---of a specific harmonic function representing either the acoustic
+pressure or one of its spatial derivatives at the listening point.
 
 ```{figure} ../res/misc/spherical_functions.svg
 :scale: 100 %

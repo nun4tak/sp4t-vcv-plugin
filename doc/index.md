@@ -1,32 +1,52 @@
 # Nun4tak SP4T
 
-A [VCV Rack](https://vcvrack.com/) plugin providing
-[ambisonic](https://en.wikipedia.org/wiki/Ambisonics) 3D spatial audio modules.
+A [VCV Rack](https://vcvrack.com/) plugin providing [ambisonic](ambisonics.md)
+3D spatial audio modules.
 
 SP4T modules also work as stereo effects, typically by encoding one or more
 sources into a sound field, processing it by direction, then decoding it back to
-L/R channels. This can move and shape a signal in ways simple panning and
-[Mid/Side processing](ambisonics.md#generalization-of-midside-encoding) cannot,
-especially when that movement uses all three dimensions.
+L/R channels (binaural or as a pair of virtual speakers or microphones). This can
+move and shape a signal in ways that go far beyond simple panning and [Mid/Side
+processing](ambisonics.md#generalization-of-midside-encoding), especially when
+that movement uses all three dimensions.
 
-A whole sound field travels on a single polyphonic cable, so it can be patched
-as freely as anything else in Rack: decoded to directional channels, treated
-with any other modules, then encoded back. This collection of modules covers
-what handling a sound field needs: encoding one or many moving sources, round
-tripping to and from directional channels, processing the field as a whole
-(rotate, flip, blur, sharpen, focus), and a few utilities besides (sound field
-visualizer, directional follower, spinner).
+A whole sound field is carried over a single polyphonic cable, so it can be
+patched (almost) as freely as anything else in Rack: decoded to directional
+channels, treated with any other modules, then encoded back. This collection of
+modules provides all the basic functionality needed to create and manipulate a
+sound field: encode one or many moving sources, round trip to and from
+directional channels, process the field as a whole (rotate, flip, blur, sharpen,
+focus), and a few utilities besides (sound field visualizer, directional
+follower, spinner, insert effect).
+
+In the spirit of modular synthesis, each module of this collection has a
+well-defined purpose and exposes its main controls as CV inputs or outputs.
+These modules are designed together for flexible and creative patching.
+
+```{image} images/sp4t-modules-20261208-indexed.png
+:alt: SP4T modules
+```
 
 Ambisonic input/output signals use the ACN channel ordering and SN3D
 normalization conventions (ambiX), unless otherwise specified. One cable carries
 4 channels for 1st order, 9 for 2nd, 16 for 3rd.
 
+## Contents
+
 ```{toctree}
 :maxdepth: 3
+:includehidden:
 
 ambisonics
 modules/index
 ```
+
+## Discussion Forum
+
+Feel free to join the discussion about this plugin in the VCV Community forum: 
+
+- [Announcements thread](https://community.vcvrack.com/t/nun4tak-sp4t-releases/26348)
+- [Development thread](https://community.vcvrack.com/t/nun4tak-sp4t-development/26247)
 
 ## Code repository
 

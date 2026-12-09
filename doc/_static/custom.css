@@ -1,6 +1,13 @@
 body {
     --font-stack: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-stack--headings: "Quicksand", var(--font-stack);
+    /* Furo sets both of these to 0.8125rem, which reads as fine print next to
+       the body text. An admonition carries a note worth reading, so it is set
+       in the same size as everything else (100% of its parent). Furo keeps
+       these in variables on `body`, and this stylesheet is loaded after its
+       own; only the colours have to go through `html_theme_options`. */
+    --admonition-font-size: var(--font-size--normal);
+    --admonition-title-font-size: var(--font-size--normal);
     font-size: 1.0rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

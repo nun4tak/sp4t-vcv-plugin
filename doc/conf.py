@@ -127,13 +127,21 @@ html_theme_options = {
 # per category, and those groups are what a reader navigates by, so the tree is
 # rebuilt with sections included -- through Furo's own helper, which is what
 # adds the arrows that fold each branch away.
+#
+# `maxdepth` counts from the root of that tree, sections included: 1 is the
+# titles of the two pages the root toctree names, 2 their own sections (the
+# module categories among them), 3 the module pages under a category and the
+# subsections of the Ambisonics page. Stopping there keeps a module page's own
+# sections out of the menu, which the right-hand "On this page" already lists;
+# the `:maxdepth:` of the toctree directive governs only the list the index
+# page draws in its body, as this overrides it here.
 def _navigation_with_sections(app, pagename, templatename, context, doctree):
     if "toctree" not in context:
         return
     from furo.navigation import get_navigation_tree
 
     context["furo_navigation_tree"] = get_navigation_tree(
-        context["toctree"](collapse=False, titles_only=False, maxdepth=-1, includehidden=True)
+        context["toctree"](collapse=False, titles_only=False, maxdepth=3, includehidden=True)
     )
 
 

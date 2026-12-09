@@ -307,9 +307,19 @@ index with its hash). `html_extra_path` copies it into the site; nothing links
 to it. Drop it, `doc/_extra/` and that `conf.py` line once the release with
 the new URLs has been out long enough.
 
-`doc/ambisonics.md`
-is generated from the first three sections of the README, verbatim apart from
-the figure paths, so edit the README and copy it over rather than the reverse.
+`doc/ambisonics.md` is the only home of the introduction to Ambisonics: the
+README carried a copy of it until 2026-12-04 and no longer does, so edit that
+page directly.
+
+What the README and `doc/index.md` do share is the opening paragraphs
+introducing the plugin, which are meant to stay the same text -- port an edit
+of either to the other in the same turn. The deliberate differences: the
+README's two links out (to Wikipedia for "ambisonic", and to the published
+`sp4t.nun4tak.net/ambisonics.html#generalization-of-mid-side-encoding`, the
+docutils id) against `doc/index.md`'s own (`ambisonics.md`, and the myst slug
+`#generalization-of-midside-encoding`, which drops the slash); the modules
+picture as an `<img>` against an `{image}` directive; and `doc/index.md`'s
+`## Contents` heading over the toctree.
 
 The module pictures in the manual are the PNGs Rack renders (see
 `export-all-panels-vcv` below). A second set is kept beside them, which is not
