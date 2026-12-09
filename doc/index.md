@@ -26,17 +26,29 @@ and creative patching.
 
 ```{image} images/sp4t-modules-20261208-indexed.png
 :alt: SP4T modules
+:class: custom-figure-spacing
 ```
 
 Ambisonic input/output signals use the ACN channel ordering and SN3D
 normalization conventions (ambiX), unless otherwise specified. One cable carries
 4 channels for 1st order, 9 for 2nd, 16 for 3rd.
 
-## Contents
+## Getting Started
 
-This documentation contains an introduction to Ambisonics, the manual of each
-SP4T module, an ambisonic operations vs. ordinary audio processing helper guide,
-as well as patching tips and ideas (forthcoming, contributions welcome).
+```{container} start-cards
+
+- [Introduction on Ambisonics](ambisonics.md)  
+  For those who are not familiar with Ambisonics yet...
+- [](coming-from-ordinary-audio.md)  
+  For those who are familiar with mono/stereo processing and want to know what
+  to use for doing similar processing on a sound field...
+- [SP4T Modules Manual](modules/index.md)  
+  For those who just want to read the manual...
+- [](patching-tips-and-ideas.md)  
+  For those who don't know how to start patching with SP4T modules...
+```
+
+## Contents
 
 ```{toctree}
 :maxdepth: 3

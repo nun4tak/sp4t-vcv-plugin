@@ -205,7 +205,11 @@ article section > ol {
     margin: 0;
 }
 
+/* As on the Getting Started cards: the gap under the title is a margin on the
+   link, which has to be an inline block to take one. */
 .module-cards li a {
+    display: inline-block;
+    margin-bottom: 0.35rem;
     font-size: 1.07em;
     text-decoration: none;
     background: none;
@@ -219,6 +223,64 @@ article section > ol {
 }
 
 .module-cards li a strong {
+    font-weight: 600;
+}
+
+/* The cards of the Getting Started section: the same grid and card as the
+   module index, without a thumbnail, and two to a row rather than as many as
+   fit -- there are four of them and each carries a question. */
+.start-cards ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+    padding-left: 0;
+    list-style: none;
+}
+
+.start-cards li {
+    position: relative;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-background-border);
+    border-radius: 0.5rem;
+    background: var(--color-background-secondary);
+    font-size: 0.875em;
+    line-height: 1.45;
+    color: var(--color-foreground-muted);
+    transition: border-color 150ms, background 150ms;
+}
+
+.start-cards li:hover {
+    border-color: var(--color-brand-primary);
+    background: var(--color-background-hover);
+}
+
+.start-cards li > p {
+    margin: 0;
+}
+
+/* The link is the page's own title and stands as the card's heading, so the
+   weight is set here rather than with bold in the source. A line break is all
+   that separates it from the text below, so the space between the two is a
+   margin on the link itself -- which an inline box would ignore. */
+.start-cards li a {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 1.07em;
+    font-weight: 600;
+    text-decoration: none;
+    background: none;
+}
+
+.start-cards li a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.start-cards li a strong {
     font-weight: 600;
 }
 

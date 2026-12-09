@@ -139,8 +139,8 @@ The decoder modules that support Higher-Order Ambisonics have to deal with how
 narrower directional patterns (formed by decoding HOA-encoded sound fields)
 affect the levels of the output decoded audio channels.
 
-Output levels with respect to the order of the input ambisonic signal are
-handled in one of two ways:
+Output levels---with respect to the order of the input ambisonic signal---are
+handled in two different ways:
 
 - **Preserve the level of the whole sound field.** [Stereo Out](stereo-out.md),
   [Ears Out](ears-out.md) and [Channels Out](channels-out.md) feed their output

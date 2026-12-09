@@ -12,11 +12,22 @@ parallel between the "low" vs. "high" frequencies of an audio signal and the
 "broad" vs. "fine" spatial details of an ambisonic signal (i.e., the "low" vs.
 "high" order ambisonic channels).
 
+```{admonition} Mid/Side effect chain extended to Ambisonics
+:class: note
+
+There is also a easy parallel between the whole ambisonic workflow illustrated
+in {ref}`this figure <fig:wk>` and a Mid/Side effect chain in stereo processing.
+In Ambisonics, such a chain is achieved by patching one of the SP4T
+[encoders](modules/index.md#encoders) to one or more
+[processors](modules/index.md#processors) and finally to one of the
+[decoders](modules/index.md#decoders).
+```
+
 The table below compares typical operations on mono/stereo signals with their
 counterpart operation in Ambisonics, together with the corresponding SP4T
 modules.
 
-| Mono/Stereo | Ambisonics | SP4T Module |
+| Mono/Stereo | Ambisonics | SP4T Module(s) |
 |---|---|---|
 | panning a source | encoding a source at an azimuth and an elevation | [Stereo In](modules/stereo-in.md), [Source4 In](modules/source4-in.md) |
 | a low-pass filter | spatial blurring: keep low order channels and roll the high order ones off | [Blur Sharp](modules/blur-sharp.md) |
@@ -31,6 +42,7 @@ modules.
 | a band-pass filter | keeping the sound that arrives from one direction and attenuating the rest | [Focus](modules/focus.md) |
 | a band-reject filter, or a notch | removing the sound that arrives from one direction and keeping the rest | [Focus](modules/focus.md) |
 | a filter bank | a bank of beams (virtual microphones), one output per direction | [Beams Out](modules/beams-out.md), [Channels Out](modules/channels-out.md) (SAD decoder) |
+| a multi-band effect chain | decoding an ambisonic signal into directional channels, processing them as regular audio channels and re-encoding them back into an ambisonic signal | [Channels Out](modules/channels-out.md) (SAD decoder), [Channels In](modules/channels-in.md) |
 | a spectrum analyser | monitoring signal energy by direction (instead of by frequency) | [Power Map](modules/power-map.md) |
 | an envelope follower | following where the field has maximum energy, with slew | [Follow](modules/follow.md) |
 | a pitch tracker | tracking the direction of maximum energy in a sound field | [Follow](modules/follow.md) |
