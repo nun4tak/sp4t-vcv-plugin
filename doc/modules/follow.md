@@ -20,7 +20,7 @@ single source / plane wave (e.g., a mono point source encoded with [Stereo
 In](stereo-in.md), or a single voice that is clearly distinct from the diffuse
 ambience it has been recorded in). Otherwise, the behaviour of this module may
 appear erratic, depending on the input sound field. A higher-order ambisonic
-sound field (and higher *analysis order* settings) can mitigate this... unless
+sound field (and higher analysis order settings) can mitigate this... unless
 that erratic behaviour is the desired effect!
 
 Read the [sections below](DoA-estimation) for more details.
@@ -29,7 +29,7 @@ Read the [sections below](DoA-estimation) for more details.
 The module screen shows two dynamic arrows:
 
 - grey-ish arrow: the *analysis* direction ("instantaneous" reaction, bounded by
-  the *analysis time*).
+  the analysis time).
 - green arrow: the *slew* direction (equal or slower reaction time), which is
   the one returned via the CV outputs.
 
@@ -67,8 +67,8 @@ the **FREEZE** button (CV) is latching (trigger) and can be changed to momentary
 
 DoA is the direction of an intensity vector, which represents the net direction
 of active acoustic energy flow, derived from sound pressure and particle
-velocity and measured over a given time interval (i.e., the *analysis time*).
-The computation of that vector depends on the *analysis order*:
+velocity and measured over a given time interval (i.e., the analysis time).
+The computation of that vector depends on the analysis order:
 
 - At 1st order, the pseudo-intensity vector (PIV) is computed directly from the
   full-sphere sound field.
@@ -99,21 +99,21 @@ complex sound fields, it may have different meanings, e.g.,
 
 ## Fine-tuning DoA estimation
 
-In the first two cases above it is recommended to set *analysis order* to 2, 3
+In the first two cases above it is recommended to set analysis order to 2, 3
 or **AUTO** (via the context menu), since estimating the intensity vectors
 independently per sector reduces the risk of interference caused by those
 multiple sound sources. In the third case (diffuse field), however, higher order
 analysis will raise the value of **D/T** (computed from the retained sector,
 here providing a directional value), which may not be what you expect. Note that
-*analysis order* is capped by the order of the input ambisonic field.
+analysis order is capped by the order of the input ambisonic field.
 
 Another way to improve the quality of tracking in complex sound fields is to
-adjust the low and high frequencies of the *analysis band* (via the context menu
+adjust the low and high frequencies of the analysis band (via the context menu
 as well) in order to better isolate the source to track from the rest of the
 sound field. Those frequencies are used to filter the input field before it is
 passed to the DoA estimator.
 
-The *analysis time* can also be changed via the context menu. By default it is
+The analysis time can also be changed via the context menu. By default it is
 short (20 ms), which works well with single source input sound fields. A longer
 time may work better with several sources or diffuse fields.
 
