@@ -16,12 +16,22 @@ The analysis is similar to the one done in [Follow](follow.md), here taking
 the target direction as a given constraint (input) rather than a free variable
 (output).
 
-```{note}
+```{admonition} Patch idea
+:class: tip, dropdown
+
+Connect [Follow](follow.md)'s **AZ** and **ELEV** CV outputs into PROBE's
+corresponding CV inputs (knobs at their default position, attenuverters fully
+clockwise, azimuth sign on `+`) to refine the analysis at the tracked DoA.
+```
+
+```{admonition} Module behavior with single vs. multi-source sound fields
+:class: warning, dropdown
+
+This module performs reliably when the input sound field is clearly dominated
+by a single source (single plane wave), not always otherwise.
+
 Please refer to the documentation of the [Follow](follow.md) module for details
 on the analysis method and its caveats.
-
-In short: this module performs reliably when the input sound field is clearly
-dominated by a single source (single plane wave), not always otherwise.
 ```
 
 It computes two CV output values:
@@ -32,7 +42,9 @@ once.
 - **ON AXIS** is proportional to the part of that energy which is coming from
 the target direction.
 
-```{note}
+```{admonition} Note on **D/T** and higher-order analysis
+:class: note, dropdown
+
 Regarding **D/T**, at *analysis order* > 1 both parts of the energy ratio are
 biased towards the target direction. This is done on purpose to refine the
 analysis there, like a probe steered towards that direction.
@@ -43,19 +55,24 @@ the sphere sector with the greatest measured energy.
 ```
 
 When the sound field is dominated by a single coherent source, **D/T** has a
-high value (10 V). If that source matches the target direction, **ON AXIS**
-reaches a peak 10 V value as well, otherwise **ON AXIS** value decreases
-gradually as the source moves away: 5 V at 60° off target, and 0 V at 90° and
-beyond. Dialing up **Q** makes that fall-off steeper: 5 V - 60° fully
-anticlockwise becomes 5 V - 33° at twelve o'clock and 5 V - 17° fully clockwise.
+high value (+10 V). If that source matches the target direction, **ON AXIS**
+reaches a peak +10 V value as well, otherwise **ON AXIS** value decreases
+gradually as the source moves away: +5 V at 60° off target, and 0 V at 90° and
+beyond. Dialling up **Q** makes that fall-off steeper: the +5 V point moves
+from 60° off target fully anticlockwise to 33° at twelve o'clock and 17° fully
+clockwise.
+
+```{admonition} Patch idea
+:class: tip, dropdown
 
 **ON AXIS** may be patched directly to a VCA, for example to expand or duck
 an audio signal as the source gets closer to the target direction. Patched
 into [Focus](focus.md)'s **LEVEL** input it does the same to that module's
 beam, i.e. it opens the filter only while something is sounding at the target
-direction. Coupled with a comparator module, the **ON AXIS**
-CV output may be converted as a gate that stays open as long as the sound source
-stays close to the target direction.
+direction. Coupled with a comparator module, the **ON AXIS** CV output may be
+converted into a gate that stays open as long as the sound source stays close
+to the target direction.
+```
 
 The module screen shows two dynamic arrows:
 
@@ -64,6 +81,8 @@ to **D/T**)
 - purple arrow: the target direction (the size of the cap drawn around it
 decreases as **Q** increases, and the cap is highlighted according to the **ON
 AXIS** output value).
+
+## Fine-tuning the analysis
 
 The context menu of the module provides a few options to fine tune the analysis:
 

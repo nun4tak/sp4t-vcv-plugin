@@ -12,18 +12,18 @@ the input **AMB** field arrives -- i.e., its **Direction of Arrival** (DoA) --
 returned via the bipolar CV outputs **X**, **Y**, **Z** (unit vector) and
 **AZ**, **ELEV** (direction angles) after applying **SLEW**.
 
-```{note}
-Read the [section below](DoA-estimation) to better understand how this module
-behaves and to what exactly DoA corresponds, there are some caveats!
+```{admonition} Module behavior with single vs. multi-source sound fields
+:class: warning, dropdown
 
-Here is a short and practical summary: FOLLOW performs reliably when the input
-sound field is clearly dominated by a single source / plane wave (e.g., a mono
-point source encoded with [Stereo In](stereo-in.md), or a single voice that
-is clearly distinct from the diffuse ambience it has been recorded in).
-Otherwise, the behaviour of this module may appear erratic, depending on the
-input sound field. A higher-order ambisonic sound field (and higher
-*analysis order* settings) can mitigate this... unless that
-erratic behaviour is the desired effect!
+FOLLOW performs reliably when the input sound field is clearly dominated by a
+single source / plane wave (e.g., a mono point source encoded with [Stereo
+In](stereo-in.md), or a single voice that is clearly distinct from the diffuse
+ambience it has been recorded in). Otherwise, the behaviour of this module may
+appear erratic, depending on the input sound field. A higher-order ambisonic
+sound field (and higher *analysis order* settings) can mitigate this... unless
+that erratic behaviour is the desired effect!
+
+Read the [sections below](DoA-estimation) for more details.
 ```
 
 The module screen shows two dynamic arrows:
@@ -36,8 +36,7 @@ The module screen shows two dynamic arrows:
 The slew arrow catches up with the analysis arrow by travelling along great
 circles on the sphere (shortest path), such that **X**, **Y**, **Z** always
 represent a unit vector. The overall travelling time is set via **SLEW** and the
-switch selects how the angle left to travel decreases over time, as drawn by the
-two icons beside it:
+switch selects the slew angular speed curve:
 
 - linear: constant angular speed
 - exponential: fast at first, then levelling off
@@ -64,7 +63,7 @@ the **FREEZE** button (CV) is latching (trigger) and can be changed to momentary
 (gate) via the context menu.
 
 (DoA-estimation)=
-## How DoA estimation works and some important caveats
+## How DoA estimation works
 
 DoA is the direction of an intensity vector, which represents the net direction
 of active acoustic energy flow, derived from sound pressure and particle
@@ -78,6 +77,8 @@ The computation of that vector depends on the *analysis order*:
   3). An intensity vector is then computed in each of those sectors and the one
   with the maximum energy is finally retained. This technique is called
   Spatially Localized Active Intensity (SLAI).
+
+## What DoA represents
 
 The computed intensity vector doesn't always point to a real sound source. In
 complex sound fields, it may have different meanings, e.g.,
@@ -96,12 +97,14 @@ complex sound fields, it may have different meanings, e.g.,
   out over time. PIV's length and **D/T** both approach zero in a diffuse field
   regardless of how loud the diffuse energy is.
 
+## Fine-tuning DoA estimation
+
 In the first two cases above it is recommended to set *analysis order* to 2, 3
 or **AUTO** (via the context menu), since estimating the intensity vectors
 independently per sector reduces the risk of interference caused by those
-multiple sound sources. In the third case (diffuse field), higher order analysis
-will raise the value of **D/T** (computed from the retained sector, here
-providing a directional value), which may not be what you expect. Note that
+multiple sound sources. In the third case (diffuse field), however, higher order
+analysis will raise the value of **D/T** (computed from the retained sector,
+here providing a directional value), which may not be what you expect. Note that
 *analysis order* is capped by the order of the input ambisonic field.
 
 Another way to improve the quality of tracking in complex sound fields is to
@@ -110,7 +113,7 @@ as well) in order to better isolate the source to track from the rest of the
 sound field. Those frequencies are used to filter the input field before it is
 passed to the DoA estimator.
 
-The *analysis time* can also be changed with the context menu. By default it is
+The *analysis time* can also be changed via the context menu. By default it is
 short (20 ms), which works well with single source input sound fields. A longer
 time may work better with several sources or diffuse fields.
 

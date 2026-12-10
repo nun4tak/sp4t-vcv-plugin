@@ -82,10 +82,10 @@ It contains:
 ### Analyzers
 
 - **SP4T Power Map** — Ambisonic sound field visualizer.
-- **SP4T Follow** — Tracks the Direction-of-Arrival (DoA) of a source in the
+- **SP4T Follow** — Tracks the Direction of Arrival (DoA) of a source in the
   sound field.
-- **SP4T Probe** — Performs directivity analysis of the sound field at a given
-  direction.
+- **SP4T Probe** — Analyses how much energy of the sound field is concentrated
+  around a given direction.
 
 ### Utilities
 
