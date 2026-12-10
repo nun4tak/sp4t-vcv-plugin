@@ -5,36 +5,57 @@
 :class: module-panel
 ```
 
-*Ambisonic encoder for up to four point sources, or 64 with polyphonic cables.*
+*Encodes up to four moving point sources, or 64 with polyphonic cables.*
 
-One column per source (input at the bottom), each with its own **AZ** and
-**ELEV** knobs and CV inputs. In addition, the **OMNI** input can be used to add
-an omni-directional source (sound coming from everywhere in 3D space).
+This module can encode four directional source inputs, one per column on the
+panel, each with its own **AZ** and **ELEV** knobs and bipolar CV inputs. In
+addition, the **OMNI** input can be used to add an omni-directional source
+(sound coming from everywhere in 3D space).
 
-A source input also takes a polyphonic cable (up to 16 sources per column, 64 in
-total). The **AZ** and **ELEV** CV inputs are read channel per channel, so a
-polyphonic CV spreads the channels of a column over as many directions, while a
-monophonic one — or the knob on its own — sends them all to the same place.
-Channels past the end of a shorter CV stay on the knob direction.
+The **AZ** and **ELEV** CV rows are each normalled from left to right: a jack
+with nothing patched reads the signal of the nearest patched jack on its left.
 
-Each CV row is normalled from left to right: a jack with nothing patched takes
-the signal of the nearest patched jack on its left.
+**AZ** and **ELEV** have finite ranges of ±180° and ±90° respectively, although
+spinning the sources is still possible with [Spin](spin.md) or by patching a
+ramp LFO to their CV input.
 
-The switch next to the **AMB** output selects the order (1, 2, 3) of the encoded
-ambisonic signal. Increasing the order encodes the sound field at a higher
+**AMB** is the output encoded ambisonic signal. The switch next to it selects
+its order (1, 2, 3). Increasing the order encodes the sound field at a higher
 spatial resolution, which results in more channels (4, 9, 16) carried by the
 output polyphonic cable.
 
-The sign of the azimuth angle can be flipped for both the knobs and input CVs
-via the right-click menu: the default sign follows the ambisonic convention (a
-positive angle turns the source to the left) while the flipped sign may be more
-intuitive (turning the knob right moves the source to the right).
+The screen on the panel shows the directions of the sources being encoded,
+labelled by input slot (a source carried by a polyphonic cable also has its
+channel in the label, e.g., `3|2`). Different view modes (projections) are
+available via the context menu.
 
-The screen shows the positions — directions — of the sources being encoded,
-labelled with the number of the input they come from. A source carried by a
-polyphonic cable also has its channel in the label: `3|2` is the second channel
-of input 3. Different view modes are available via the right-click menu,
-which also scales the source labels.
+## Polyphonic inputs and CV broadcasting
+
+Each source input jack can also take a polyphonic cable (up to 16 sources
+per input jack, 64 sources in total).
+
+The **AZ** and **ELEV** CV inputs also accept polyphonic cables. Their channels
+are read one per source channel of the same input slot. Monophonic CV signals
+are broadcast to all source channels of that slot. If the polyphonic CV signal
+has fewer channels, the remaining source channels receive no CV (0 V) and their
+direction is given by the knobs alone.
+
+Normalled CV inputs work with polyphonic cables as well: a jack with nothing
+patched reads the whole signal of the nearest patched jack on its left,
+channel per channel in the same way.
+
+## Azimuth sign (Ambisonics conventions)
+
+By default, the sign of the azimuth angle is positive and follows the ambisonic
+convention, i.e., a positive angle turns the source to the left. The sign can be
+flipped for both the knobs and CV inputs via the context menu for a more
+intuitive behaviour (turning the knob right moves the source to the right).
+
+## Channel levels
+
+Every channel is encoded at unity gain: nothing is attenuated to make room for
+the other channels. The levels of the input channels therefore have to be set
+before this module, as many loud channels sum to a loud sound field.
 
 ## Technical specifications
 

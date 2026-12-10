@@ -7,37 +7,71 @@
 
 *Encodes up to 16 channels of a layout into one ambisonic sound field.*
 
-The counterpart of [Channels Out](channels-out.md), and its mirror image on
-the panel: 16 input jacks down the left, numbered 1 to 16, and the ambisonic
-output at the bottom right. Each channel is given a direction, and the module
-encodes whatever arrives on it as a source coming from there — so a surround
-mix, a set of microphone feeds or any bundle of channels whose directions you
-know becomes a sound field you can rotate, process and decode again.
+This module encodes up to 16 input channels, each with a direction given by
+**AZ** (azimuth) and **ELEV** (elevation) angles. All those angles are defined
+in a table (4 pages of 4 channel rows on the panel), corresponding to either a
+predefined or custom **LAYOUT** (see [Channels Out](channels-out.md) for the
+description of the predefined layouts).
 
-The **POLY** input takes all the channels on one cable. A channel reads its own
-jack when something is patched into it and falls back to the matching channel
-of the polyphonic cable otherwise, so the two can be mixed freely — patch
-POLY for the bulk and override single channels as needed.
+The source directions can be edited directly in the table on the panel. Those
+directions are not meant to be modulated here. For encoding moving sources, use
+the [Stereo In](stereo-in.md) or [Source4 In](source4-in.md) encoders, which
+both expose CV-controllable **AZ** and **ELEV**.
 
-The layout is the same table, with the same presets, as Channels Out: **LAYOUT**
-and its buttons step through them, **PAGE** turns the four rows of the table,
-and each row holds the channel's **AZ**, **ELEV** and **LFE**. The rules for
-editing it are described [there](channels-out.md) and are identical here, as
-are the screen options of the right-click menu; the 3D screen shows where each
-channel is taken to be, rather than where it is sent.
+Each of the 16 channels has its own input jack on the left of the panel,
+numbered 1 to 16. The **POLY** input takes all the channels on one polyphonic
+cable (single input jacks take precedence over their corresponding channel in
+**POLY**).
 
-The switch next to the output selects the order (1, 2, 3) of the encoded
-signal, as on [Source4 In](source4-in.md): a higher order carries the
-layout more sharply and costs more channels on the cable (4, 9, 16). Note that
-it does not default to the highest — a 7.1.4 layout encoded at 1st order
-throws most of its detail away, so set it to suit.
+**AMB** is the output encoded ambisonic signal. The switch next to it selects
+its order (1, 2, 3). Increasing the order encodes the sound field at a higher
+spatial resolution, which results in more channels (4, 9, 16) carried by the
+output polyphonic cable.
 
-An LFE channel has no direction to be encoded from. By default it is **added
-to the omni (W) channel**, which is where a non-directional signal belongs and
-exactly what Channels Out's own "omni (W)" LFE feed takes back out; the
-right-click menu can **ignore** it instead. Every channel encodes at unity, as
-the sources of Source4 In do: nothing is attenuated to make room, so mind the
-levels when many channels carry loud material at once.
+```{admonition} Output ambisonic order is fixed and user-defined
+:class: warning, dropdown
+
+The order of the output ambisonic signal is always specified by the switch
+next to **AMB**, regardless of the **LAYOUT** of input directional channels.
+
+Check that the order matches the layout. For example, a 7.1.4 layout encoded
+at 1st order keeps little of its spatial detail.
+```
+
+The screen on the panel shows the directions of the channels being encoded,
+labelled by channel number. Different view modes (projections) are available via
+the context menu, where it is also possible to configure which channels are
+displayed (all channels or only the ones of the current page).
+
+```{admonition} Patch ideas
+:class: tip, dropdown
+
+This module can be used to encode common stereo or surround mixes into an
+ambisonic signal. A set of microphone feeds could be encoded as well, although
+encoding audio streams captured by real microphone setups usually requires some
+correction.
+
+One interesting use case for this module is to patch it together with its
+[Channels Out](channels-out.md) counterpart, i.e., first decode an ambisonic
+signal into directional audio channels with Channels Out (SAD decoder), patch
+those channels as desired (with third-party modules), then encode them back
+with Channels In, using the same layout.
+```
+
+## Low-Frequency Effects (LFE) channels
+
+A channel marked as "LFE" in the table has no direction and is not encoded as a
+directional source. By default, the LFE channels are summed and added to the
+omni-directional (W) channel of the output ambisonic signal, which is also
+where [Channels Out](channels-out.md) takes its own LFE feed from.
+Alternatively they can be ignored (via the context menu).
+
+## Channel levels
+
+Every channel is encoded at unity gain, as the sources of
+[Source4 In](source4-in.md) are: nothing is attenuated to make room for the
+other channels. The levels of the input channels therefore have to be set
+before this module, as many loud channels sum to a loud sound field.
 
 ## Technical specifications
 

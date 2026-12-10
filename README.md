@@ -54,8 +54,8 @@ It contains:
 ### Encoders
 
 - **SP4T Stereo In** — Encodes one panned mono or stereo point source.
-- **SP4T Source4 In** — Ambisonic encoder for up to four point sources, or 64
-  with polyphonic cables.
+- **SP4T Source4 In** — Encodes up to four moving point sources, or 64 with
+  polyphonic cables.
 - **SP4T Channels In** — Encodes up to 16 channels of a speaker or microphone
   layout into a sound field.
 

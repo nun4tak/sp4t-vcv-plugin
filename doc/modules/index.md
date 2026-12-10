@@ -41,7 +41,7 @@ Modules that turn ordinary audio streams into a sound field.
   Encodes one panned mono or stereo point source.
 - ![SP4T Source4 In](../images/modules_exported/thumbs/SP4T-Source4-In.png)
   [**Source4 In**](source4-in.md)  
-  Ambisonic encoder for up to four point sources, or 64 with polyphonic cables.
+  Encodes up to four moving point sources, or 64 with polyphonic cables.
 - ![SP4T Channels In](../images/modules_exported/thumbs/SP4T-Channels-In.png)
   [**Channels In**](channels-in.md)  
   Encodes up to 16 channels of a layout into one ambisonic sound field.

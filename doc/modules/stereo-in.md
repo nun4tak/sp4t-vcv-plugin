@@ -19,10 +19,20 @@ through an attenuator for **SPREAD**. **AZ** and **ELEV** have finite ranges of
 ±180° and ±90° respectively, although spinning the sources is still possible
 with [Spin](spin.md) or by patching a ramp LFO to their CV input.
 
-```{admonition} Stereo source: **AZ** and **ELEV** point at the "mono" direction
-:class: warning, dropdown
+**AMB** is the output encoded ambisonic signal. The switch next to it selects
+its order (1, 2, 3). Increasing the order encodes the sound field at a higher
+spatial resolution, which results in more channels (4, 9, 16) carried by the
+output polyphonic cable.
 
-This affects the elevation that the stereo pair actually reaches.
+The screen on the panel shows the direction(s) of the input source(s). Different
+view modes (projections) are available via the context menu.
+
+## Stereo source and its elevation
+
+When a stereo source is patched, both **AZ** and **ELEV** point at the "mono"
+(midpoint) direction, and the directions of the L and R sources are each at
+**SPREAD** degrees from it, on opposite sides. This affects the elevation that
+the stereo pair actually reaches.
 
 The wider **SPREAD** is, the lower the elevation that the stereo sources can
 reach, even when **ELEV** is set higher. At the default spread of 45° their
@@ -36,20 +46,14 @@ Both L and R are at the same elevation given by
 To put the two sources at different elevations, tilt the whole field with
 [Rotate](rotate.md) after Stereo In, or place each source with
 [Source4 In](source4-in.md).
-```
 
-The switch below the **AZ** knob flips the sign of the azimuth angle for both
-the knob and input CV: `+` follows the ambisonic convention (a
-positive angle turns the source to the left) while `-` may be more intuitive
-(turning the knob right moves the source to the right).
+## Azimuth sign (Ambisonics conventions)
 
-The switch next to the **AMB** output selects the order (1, 2, 3) of the encoded
-ambisonic signal. Increasing the order encodes the sound field at a higher
-spatial resolution, which results in more channels (4, 9, 16) carried by the
-output polyphonic cable.
-
-The screen shows the direction(s) of the source(s). Different view modes
-(projections) are available via the context menu.
+By default, the sign of the azimuth angle is positive and follows the ambisonic
+convention, i.e., a positive angle turns the source to the left. The sign can be
+flipped for both the knob and CV input with the switch below the **AZ** knob for
+a more intuitive behaviour (turning the knob right moves the source to the
+right).
 
 ## Technical specifications
 
