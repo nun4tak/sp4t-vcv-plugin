@@ -65,3 +65,4 @@ no-default-feature = true
 
 [environments.doc.dependencies]
 sphinx-togglebutton = ">=0.3.2,<0.4"
+sphinx-design = ">=0.8.0,<0.9"

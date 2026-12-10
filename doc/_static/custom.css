@@ -77,12 +77,20 @@ article a.headerlink {
     color: var(--color-brand-primary);
 }
 
+/* The panel at the top of a module page. The pictures are opaque rectangles
+   with square corners, so the edge and the shadow are the box's own; the near
+   shadow draws the panel's thickness and the far one its distance from the
+   page. The outline is drawn outside the box and so never eats into the
+   picture. */
 img.module-panel {
     float: left;
     height: 20.8rem;
     width: auto;
     max-width: none;
     margin: 0.25rem 1.75rem 1.25rem 0;
+    outline: 1px solid var(--color-panel-outline);
+    box-shadow: 0 1px 2px var(--color-panel-shadow),
+                0 6px 18px var(--color-panel-shadow);
 }
 
 article h1,
@@ -291,4 +299,8 @@ article section > ol {
     width: auto;
     max-width: none;
     margin: 0.1rem 0.7rem 0.2rem 0;
+    outline: 1px solid var(--color-panel-outline);
+    /* A thumbnail sits in a card of its own and is a quarter of the height of
+       the picture on a module page, so it takes the near shadow only. */
+    box-shadow: 0 1px 3px var(--color-panel-shadow);
 }

@@ -4,7 +4,7 @@ project = "Nun4tak SP4T"
 author = "Benoit Bovy"
 copyright = "Benoit Bovy"
 
-extensions = ["myst_parser", "sphinx_togglebutton"]
+extensions = ["myst_parser", "sphinx_design", "sphinx_togglebutton"]
 
 myst_enable_extensions = ["html_image"]
 myst_heading_anchors = 3
@@ -69,6 +69,12 @@ html_theme_options = {
         "color-highlight-on-target": "#FBF0D8",
         "color-table-header-background": "#F2F3F4",
         "color-table-border": "#E7EAED",
+        # The panel pictures: a shadow that lifts them off the page and a
+        # hairline around them. Both are translucent black or white rather
+        # than a colour of the palette, so that they sit on whatever is
+        # behind them.
+        "color-panel-shadow": "rgba(0, 0, 0, 0.16)",
+        "color-panel-outline": "rgba(0, 0, 0, 0.12)",
         "color-sidebar-caption-text": "#787E85",
         "color-sidebar-link-text": "#5C6166",
         "color-sidebar-link-text--top-level": "#4A4F55",
@@ -106,6 +112,8 @@ html_theme_options = {
         "color-highlight-on-target": "#2A2416",
         "color-table-header-background": "#161B26",
         "color-table-border": "#232834",
+        "color-panel-shadow": "rgba(0, 0, 0, 0.55)",
+        "color-panel-outline": "rgba(255, 255, 255, 0.12)",
         "color-sidebar-background": "#0B0E14",
         "color-sidebar-background-border": "#232834",
         "color-sidebar-brand-text": "#BFBDB6",
