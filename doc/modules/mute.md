@@ -5,7 +5,7 @@
 :class: module-panel
 ```
 
-*A mute per ambisonic channel.*
+*Mutes or unmutes ambisonic channels.*
 
 The same grid as [Gain](gain.md), with one button per channel instead (muting
 fades very quickly, avoiding clicks).
@@ -13,8 +13,17 @@ fades very quickly, avoiding clicks).
 The switch selects the behaviour of the buttons and CV inputs: MOM
 (momentary / gate) or LATCH (latching / trigger, the default).
 
-This module is mostly for convenience and for experimentation. Changing single
-channels is not a spatially meaningful operation in general.
+```{admonition} For experimental purposes only
+:class: warning
+
+Ambisonic channels are not like regular "speaker" audio channels! Muting single
+channels here affects the spatial image of the sound field.
+
+To mute the sound field in arbitrary directions, first decode the ambisonic
+signal into directional audio channels with
+[Channels Out](channels-out.md) (SAD decoder), mute some of those and then
+encode them back with [Channels In](channels-in.md), using the same layout.
+```
 
 ## Technical specifications
 

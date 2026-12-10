@@ -53,7 +53,7 @@ It contains:
 
 ### Encoders
 
-- **SP4T Stereo In** — Ambisonic encoder for one panned mono or stereo source.
+- **SP4T Stereo In** — Encodes one panned mono or stereo point source.
 - **SP4T Source4 In** — Ambisonic encoder for up to four point sources, or 64
   with polyphonic cables.
 - **SP4T Channels In** — Encodes up to 16 channels of a speaker or microphone
@@ -91,8 +91,8 @@ It contains:
 
 - **SP4T Mix3** — Mixes up to three ambisonic signals into one.
 - **SP4T XFade** — Crossfades between two ambisonic signals.
-- **SP4T Gain** — A gain per ambisonic channel.
-- **SP4T Mute** — A mute per ambisonic channel.
+- **SP4T Gain** — Sets the gain of each ambisonic channel.
+- **SP4T Mute** — Mutes or unmutes ambisonic channels.
 - **SP4T Split Insert** — Two effect inserts, one for the omni part of the field
   and one for the rest.
 - **SP4T Split** — Splits an ambisonic signal into its separate channels.

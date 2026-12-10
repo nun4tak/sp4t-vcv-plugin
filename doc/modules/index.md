@@ -38,7 +38,7 @@ Modules that turn ordinary audio streams into a sound field.
 
 - ![SP4T Stereo In](../images/modules_exported/thumbs/SP4T-Stereo-In.png)
   [**Stereo In**](stereo-in.md)  
-  Ambisonic encoder for one panned mono or stereo source.
+  Encodes one panned mono or stereo point source.
 - ![SP4T Source4 In](../images/modules_exported/thumbs/SP4T-Source4-In.png)
   [**Source4 In**](source4-in.md)  
   Ambisonic encoder for up to four point sources, or 64 with polyphonic cables.
@@ -235,10 +235,10 @@ signal).
   Crossfades between two sound fields.
 - ![SP4T Gain](../images/modules_exported/thumbs/SP4T-Gain.png)
   [**Gain**](gain.md)  
-  A gain per ambisonic channel.
+  Sets the gain of each ambisonic channel.
 - ![SP4T Mute](../images/modules_exported/thumbs/SP4T-Mute.png)
   [**Mute**](mute.md)  
-  A mute per ambisonic channel.
+  Mutes or unmutes ambisonic channels.
 - ![SP4T Split Insert](../images/modules_exported/thumbs/SP4T-Split-Insert.png)
   [**Split Insert**](split-insert.md)  
   Two effect inserts, one for the omni part of the field and one for the rest.

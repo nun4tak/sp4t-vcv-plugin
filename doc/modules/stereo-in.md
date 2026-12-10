@@ -5,42 +5,51 @@
 :class: module-panel
 ```
 
-*Ambisonic encoder for one panned mono or stereo source.*
+*Encodes one panned mono or stereo point source.*
 
-Places either a mono point source or a pair of L/R stereo point sources in 3D
-space with the **AZ** (azimuth) and **ELEV** (elevation) knobs. The source is
-mono when only the left input is patched, and stereo when both are. In the
-latter case, **SPREAD** sets the angle between each of the two L/R sources and
-the "mono" direction that the knobs point at.
+Point either a mono source or a pair of L/R stereo sources in a direction given
+by **AZ** (azimuth) and **ELEV** (elevation). The source is mono when only the
+left input is patched, and stereo when both are. In the latter case, **SPREAD**
+sets the 0–90° angle between each of the two L/R sources and the "mono"
+(midpoint) direction.
 
-With both inputs patched, AZ and ELEV point at that mono direction — the
-midpoint of the pair — and not at either of the two sources, which straddle it
-horizontally. Two things follow from that, worth knowing when elevating a
-stereo source:
+Those three angles each have their knob, trim and CV input on the panel: a
+bipolar CV through an attenuverter for **AZ** and **ELEV**, a unipolar one
+through an attenuator for **SPREAD**. **AZ** and **ELEV** have finite ranges of
+±180° and ±90° respectively, although spinning the sources is still possible
+with [Spin](spin.md) or by patching a ramp LFO to their CV input.
 
-- The pair is always at one elevation: L and R are never one above the other.
-- The wider SPREAD is, the less of ELEV the pair takes. Their elevation is
-  `asin(cos(SPREAD) × sin(ELEV))`, so at the default spread of 45° an ELEV of
-  90° places them at 45°, and at a spread of 90° they stay in the horizontal
-  plane whatever ELEV says.
+```{admonition} Stereo source: **AZ** and **ELEV** point at the "mono" direction
+:class: warning, dropdown
+
+This affects the elevation that the stereo pair actually reaches.
+
+The wider **SPREAD** is, the lower the elevation that the stereo sources can
+reach, even when **ELEV** is set higher. At the default spread of 45° their
+elevation does not exceed 45°, and at a spread of 90° they remain in the
+horizontal plane for any **ELEV**.
+
+Both L and R are at the same elevation given by
+
+`z = asin(cos(SPREAD) × sin(ELEV))`
 
 To put the two sources at different elevations, tilt the whole field with
-[Rotate](rotate.md) after Stereo In, or place each source yourself with
+[Rotate](rotate.md) after Stereo In, or place each source with
 [Source4 In](source4-in.md).
-
-The switch next to the **AMB** output selects the order (1, 2, 3) of the encoded
-ambisonic signal. Increasing the order encodes the sound field at a higher
-spatial resolution, which results in more channels (4, 9, 16) carried by the
-output polyphonic cable.
+```
 
 The switch below the **AZ** knob flips the sign of the azimuth angle for both
 the knob and input CV: `+` follows the ambisonic convention (a
 positive angle turns the source to the left) while `-` may be more intuitive
 (turning the knob right moves the source to the right).
 
-The screen shows the position(s) — direction(s) — of the source(s).
-Different view modes are available via the right-click menu, which also sizes
-the source labels: 60, 80, 100 or 120% of their standard size.
+The switch next to the **AMB** output selects the order (1, 2, 3) of the encoded
+ambisonic signal. Increasing the order encodes the sound field at a higher
+spatial resolution, which results in more channels (4, 9, 16) carried by the
+output polyphonic cable.
+
+The screen shows the direction(s) of the source(s). Different view modes
+(projections) are available via the context menu.
 
 ## Technical specifications
 
@@ -51,8 +60,8 @@ the source labels: 60, 80, 100 or 120% of their standard size.
 - **Outputs**:
   - AMB
 - **Parameters**:
-  - AZ (±180°), ELEV (±90°) and SPREAD (0–90°, default 45°) knobs, each with a
-    trim
+  - AZ (±180°), ELEV (±90°) and SPREAD (0–90°, default 45°) knobs, each with an
+    attenuverter for its CV input (an attenuator for SPREAD)
   - Azimuth sign switch
   - Ambisonic order switch (1, 2, 3)
 - **Context menu**:
