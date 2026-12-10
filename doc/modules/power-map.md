@@ -13,13 +13,11 @@ sphere, as a colour map. It only looks: the input is passed through to the
 a patch, in line with the signal it watches. There is no CV output — this is a
 display; [Follow](follow.md) is the module that tracks a direction.
 
-The idea is SPARTA's PowerMap, built on the same
-[Spatial Audio Framework](https://github.com/leomccormack/Spatial_Audio_Framework)
-maps, with one difference: the map is computed from a single broadband
-covariance matrix instead of one per frequency band. No filterbank and no frame
-means no latency and very little work on the audio thread, which only
-accumulates that matrix. The maps themselves are computed on a thread of their
-own, about sixty a second, and only while the screen is on show.
+The map is computed from a single broadband covariance matrix rather than one
+per frequency band. No filterbank and no frame means no latency and very
+little work on the audio thread, which only accumulates that matrix. The maps
+themselves are computed on a thread of their own, about sixty a second, and
+only while the screen is on show.
 
 **VIEW** picks the projection, either from the display (click it) or from the
 right-click menu:
@@ -129,8 +127,8 @@ Worth knowing when reading a map:
 - It shows directions, not distances — like ambisonics itself.
 - How sharp it can get depends on the order of the input. At 1st order every
   method is blurry, and PWD shows little more than the main direction.
-- PWD steers a **max-rE** beam rather than the maximum-directivity
-  hypercardioid SPARTA uses. Its main lobe is a little wider, but its side and
+- PWD steers a **max-rE** beam rather than a maximum-directivity
+  hypercardioid. Its main lobe is a little wider, but its side and
   rear lobes are far smaller — and squaring a beam into a power shrinks them
   again — so a loud source no longer leaves a ghost of itself on the far side
   of the map. The levels it reports are unaffected.

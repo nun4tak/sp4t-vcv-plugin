@@ -51,11 +51,13 @@ convention, i.e., a positive angle turns the source to the left. The sign can be
 flipped for both the knobs and CV inputs via the context menu for a more
 intuitive behaviour (turning the knob right moves the source to the right).
 
-## Channel levels
+## Source levels
 
-Every channel is encoded at unity gain: nothing is attenuated to make room for
-the other channels. The levels of the input channels therefore have to be set
-before this module, as many loud channels sum to a loud sound field.
+Every source is encoded at unity gain: nothing is attenuated to make room for
+the other sources. The levels of the input sources therefore have to be set
+before this module, as many loud sources sum to a loud sound field. The
+**OMNI** input is added to the omni channel at that same gain, with all the
+channels of a polyphonic cable summed.
 
 ## Technical specifications
 

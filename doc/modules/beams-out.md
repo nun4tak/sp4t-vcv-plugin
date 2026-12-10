@@ -14,10 +14,8 @@ microphone would pick up. Each beam has its own jack, numbered 1 to 16, and
 all of them are on the **POLY** output as well, in the same order — that one
 carries as many channels as the highest beam in use.
 
-This is the same idea as SPARTA's Beamformer and is built on the same
-[Spatial Audio Framework](https://github.com/leomccormack/Spatial_Audio_Framework)
-beam weights, with at most 16 beams and no latency: the beams are applied
-sample by sample in the time domain.
+The beams are applied sample by sample in the time domain, so this module adds
+no latency.
 
 The beam directions are typed in, not modulated: there is no CV over them. To
 steer the beams, turn the whole field with [Rotate](rotate.md) before this
