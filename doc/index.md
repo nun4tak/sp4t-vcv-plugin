@@ -35,6 +35,9 @@ normalization conventions (ambiX), unless otherwise specified. One cable carries
 
 ## Getting Started
 
+Pick one of the following pages depending on what you already know about
+Ambisonics and on what you want to do with the plugin.
+
 ```{container} start-cards
 
 - [Introduction on Ambisonics](ambisonics.md)  
@@ -54,6 +57,7 @@ normalization conventions (ambiX), unless otherwise specified. One cable carries
 :maxdepth: 3
 :includehidden:
 
+getting-started
 ambisonics
 modules/index
 coming-from-ordinary-audio
