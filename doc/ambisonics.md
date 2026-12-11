@@ -13,6 +13,7 @@ Ambisonics is a full-sphere, speaker-independent spatial audio format.
 Although proposed several decades ago, it remained mostly overlooked until
 recently. Today, it is primarily used in VR audio applications.
 
+(Ambisonics-ms-encoding)=
 ### Generalization of mid/side encoding
 
 If you are familiar with Mid/Side (M/S) stereo processing, First-Order

@@ -176,6 +176,13 @@ article section > ol {
     margin-bottom: 1.5rem;
 }
 
+/* A caption reads as a caption, a notch below the body text. Furo leaves
+   figcaption at the body size; its own `.caption-text` rules are scoped to the
+   sidebar and the toctrees, so nothing here fights them. */
+figcaption {
+    font-size: var(--font-size--small);
+}
+
 /* The module index: one card per module, under each category. The markup is an
    ordinary bullet list of links, so Sphinx still resolves them; the card is
    made clickable as a whole by stretching its link over it. */

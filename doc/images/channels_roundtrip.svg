@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 205" width="920" height="205" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+  <style>
+    .card { fill: #E7EAED; stroke: #C5CAD2; stroke-width: 1.5; }
+    .box { fill: #C5CAD2; stroke: #8A9199; stroke-width: 1.5; }
+    .ftitle { fill: #1F2328; font-size: 18px; font-weight: bold; }
+    .fsub { fill: #2D3238; font-size: 15px; }
+    .lab { fill: #787E85; font-size: 15px; }
+    .rowlab { fill: #787E85; font-size: 16px; font-weight: bold; }
+    .geo { fill: none; stroke: #8A9199; stroke-width: 1.5; }
+    .geothin { fill: none; stroke: #8A9199; stroke-width: 1.2; }
+    .amb { fill: none; stroke: #399EE6; stroke-width: 2.5; }
+    .ambwire { fill: none; stroke: #399EE6; stroke-width: 5; }
+    .chn { fill: none; stroke: #E6B450; stroke-width: 2; }
+    .resp { fill: none; stroke: #5C6166; stroke-width: 2; }
+  </style>
+    <marker id="headBlue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#399EE6"/>
+    </marker>
+    <marker id="tailBlue" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#399EE6"/>
+    </marker>
+    <marker id="headYellow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E6B450"/>
+    </marker>
+  </defs>
+
+  <!-- the round trip -->
+  <rect class="box" x="150" y="68" width="200" height="90" rx="8"/>
+  <text class="ftitle" text-anchor="middle" x="250.0" y="108">Channels Out</text>
+  <text class="fsub" text-anchor="middle" x="250.0" y="130">(SAD decoder)</text>
+  <rect class="box" x="400" y="68" width="200" height="90" rx="8"/>
+  <text class="ftitle" text-anchor="middle" x="500.0" y="108">Audio modules</text>
+  <text class="fsub" text-anchor="middle" x="500.0" y="130">(EQ, delay, reverb…)</text>
+  <rect class="box" x="650" y="68" width="200" height="90" rx="8"/>
+  <text class="ftitle" text-anchor="middle" x="750.0" y="108">Channels In</text>
+  <text class="fsub" text-anchor="middle" x="750.0" y="130">(same layout)</text>
+  <line class="ambwire" x1="30" y1="113" x2="148" y2="113" marker-end="url(#headBlue)"/>
+  <line class="ambwire" x1="852" y1="113" x2="895" y2="113" marker-end="url(#headBlue)"/>
+  <line class="chn" x1="352" y1="89" x2="396" y2="89" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="602" y1="89" x2="646" y2="89" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="352" y1="101" x2="396" y2="101" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="602" y1="101" x2="646" y2="101" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="352" y1="113" x2="396" y2="113" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="602" y1="113" x2="646" y2="113" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="352" y1="125" x2="396" y2="125" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="602" y1="125" x2="646" y2="125" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="352" y1="137" x2="396" y2="137" marker-end="url(#headYellow)"/>
+  <line class="chn" x1="602" y1="137" x2="646" y2="137" marker-end="url(#headYellow)"/>
+  <text class="lab" text-anchor="middle" x="89" y="101">AMB</text>
+  <text class="lab" text-anchor="middle" x="873" y="101">AMB</text>
+  <text class="lab" text-anchor="middle" x="374" y="50">up to 16 directional channels</text>
+  <text class="lab" text-anchor="middle" x="500" y="192">one cable per channel, or all of them on the POLY jacks</text>
+</svg>
