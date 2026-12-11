@@ -24,9 +24,13 @@ well-defined purpose with a carefully designed panel interface and
 CV-controllable parameters. These modules are designed together for flexible
 and creative patching.
 
-```{image} images/sp4t-modules-20261208-indexed.png
-:alt: SP4T modules
+```{figure} images/sp4t-modules-20261208-indexed.png
+:scale: 100%
+:name: fig:all-modules
+:alt: All SP4T modules
 :class: custom-figure-spacing
+
+All modules of the SP4T plugin.
 ```
 
 [^1]: Ambisonic input/output signals use the ACN channel ordering and SN3D
@@ -45,7 +49,7 @@ Ambisonics and on what you want to do with the plugin.
 - [](coming-from-ordinary-audio.md)  
   For those who are familiar with mono/stereo processing and want to know what
   to use for doing similar processing on a sound field...
-- [SP4T Modules Manual](modules/index.md)  
+- [SP4T Module Reference](modules/index.md)  
   For those who just want to read the manual...
 - [](patching-tips-and-ideas.md)  
   For those who don't know how to start patching with SP4T modules...
@@ -59,8 +63,8 @@ Ambisonics and on what you want to do with the plugin.
 
 getting-started
 ambisonics
-modules/index
 coming-from-ordinary-audio
+modules/index
 patching-tips-and-ideas
 ```
 

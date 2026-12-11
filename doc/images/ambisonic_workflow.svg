@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 200" width="920" height="200" font-family="Helvetica, Arial, sans-serif">
   <defs>
   <style>
-    .box { fill: #C5CAD2; stroke: #8A9199; stroke-width: 1.5; }
-    .ftitle { fill: #1F2328; font-size: 18px; font-weight: bold; }
-    .fsub { fill: #2D3238; font-size: 15px; }
+    .box { fill: #EDEFF2; stroke: #8A9199; stroke-width: 1.5; }
+    .ftitle { fill: #5C6166; font-size: 18px; font-weight: bold; }
+    .fsub { fill: #5C6166; font-size: 15px; }
     .amb { stroke: #399EE6; stroke-width: 2; }
     .chn { stroke: #E6B450; stroke-width: 2; }
   </style>

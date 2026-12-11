@@ -95,8 +95,15 @@ html_theme_options = {
         "color-foreground-primary": "#BFBDB6",
         "color-foreground-secondary": "#A6ACB9",
         # The site writes its text a shade below its headings; custom.css puts
-        # the headings back on the brighter foreground.
+        # the headings back on the brighter foreground. On the dark page that
+        # one shade is not enough to set a heading apart from the paragraph
+        # under it (on the light page the weight and size do it on their own),
+        # so the headings get a tone of their own: a warm sand leaning
+        # towards the amber the page already wears on its links, a clear step
+        # above the cool grey of the body text at the same brightness as a
+        # plain lighter grey, so it separates by hue rather than by glare.
         "color-content-foreground": "#A6ACB9",
+        "color-content-heading": "#D6CCB6",
         "color-foreground-muted": "#8A9199",
         "color-foreground-border": "#232834",
         "color-link": "#E6B450",

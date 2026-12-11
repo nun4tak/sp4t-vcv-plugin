@@ -1,4 +1,4 @@
-# SP4T Modules
+# SP4T Module Reference
 
 The modules are grouped below by what they do to a signal: encode it into a
 sound field, decode it back for monitoring or further patching, process it as a

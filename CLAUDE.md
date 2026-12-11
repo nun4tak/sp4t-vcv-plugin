@@ -318,8 +318,23 @@ README's two links out (to Wikipedia for "ambisonic", and to the published
 `sp4t.nun4tak.net/ambisonics.html#generalization-of-mid-side-encoding`, the
 docutils id) against `doc/index.md`'s own (`ambisonics.md`, and the myst slug
 `#generalization-of-midside-encoding`, which drops the slash); the modules
-picture as an `<img>` against an `{image}` directive; and `doc/index.md`'s
-`## Contents` heading over the toctree.
+picture as an `<img>` against a `{figure}` with a caption, which numbers it
+(Fig. 1, which is why every other figure of the manual counts from 2); the
+ambiX note as a plain paragraph under that picture against a footnote `[^1]`
+on the shared paragraph, which Sphinx then prints at the foot of the page
+(deliberate, and the only mark the shared text does not have in common); and
+`doc/index.md`'s `## Contents` heading over the toctree.
+
+The figures of the manual (`doc/images/*.svg`, plus the spherical harmonics
+in `res/misc/`) are drawn for the light page and have a dark twin each in
+`doc/_static/figures/`, which `doc/_static/custom.css` swaps in wherever the
+page is dark -- `content: url()` keyed on the file the page asks for, since
+Sphinx puts a figure's `:class:` on its image and gives no way to name a
+second file. The twins are not drawn: `doc/make_dark_figures.py` derives them
+by mapping the figure's palette, one value per role, so edit the light figure
+and re-run it rather than touching a twin. It refuses a drawn figure that
+uses a colour outside that palette, which is what keeps the two sets in step.
+Both sets are committed; the script is not part of the Sphinx build.
 
 The module pictures in the manual are the PNGs Rack renders (see
 `export-all-panels-vcv` below). A second set is kept beside them, which is not

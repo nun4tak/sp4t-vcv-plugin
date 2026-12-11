@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" font-family="Helvetica, Arial, sans-serif">
   <defs>
   <style>
-    .card { fill: #E7EAED; stroke: #C5CAD2; stroke-width: 1.5; }
-    .box { fill: #C5CAD2; stroke: #8A9199; stroke-width: 1.5; }
-    .ftitle { fill: #1F2328; font-size: 18px; font-weight: bold; }
-    .fsub { fill: #2D3238; font-size: 15px; }
+    .card { fill: #EDEFF2; stroke: #D3D8DE; stroke-width: 1.5; }
+    .box { fill: #EDEFF2; stroke: #8A9199; stroke-width: 1.5; }
+    .ftitle { fill: #5C6166; font-size: 18px; font-weight: bold; }
+    .fsub { fill: #5C6166; font-size: 15px; }
     .lab { fill: #787E85; font-size: 15px; }
     .rowlab { fill: #787E85; font-size: 16px; font-weight: bold; }
     .geo { fill: none; stroke: #8A9199; stroke-width: 1.5; }
@@ -12,7 +12,8 @@
     .amb { fill: none; stroke: #399EE6; stroke-width: 2.5; }
     .ambwire { fill: none; stroke: #399EE6; stroke-width: 5; }
     .chn { fill: none; stroke: #E6B450; stroke-width: 2; }
-    .resp { fill: none; stroke: #5C6166; stroke-width: 2; }
+    .resp { fill: none; stroke: #4A4F55; stroke-width: 2.5; stroke-linecap: round; }
+    .tick { stroke: #8A9199; stroke-width: 1.2; }
   </style>
     <marker id="headBlue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#399EE6"/>

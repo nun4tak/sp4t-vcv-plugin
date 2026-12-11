@@ -24,12 +24,14 @@ article h2 {
     font-size: 1.5em;
     letter-spacing: 0.01em;
     line-height: 1.25;
+    margin-bottom: 0.75rem;
 }
 
 article h3 {
     font-size: 1.25em;
     letter-spacing: 0.01em;
     line-height: 1.25;
+    margin-bottom: 0.75rem;
 }
 
 article h4 {
@@ -37,12 +39,16 @@ article h4 {
     letter-spacing: 0.01em;
 }
 
+/* Furo gives the paragraph after a heading no top margin, so a heading's own
+   bottom margin is the whole gap under it; these are a notch above its
+   0.5rem, to set a title apart from the text it opens. */
 article h1 {
     display: flex;
     align-items: center;
     font-weight: 500;
     letter-spacing: 0.01em;
     line-height: 1.1;
+    margin-bottom: 1.25rem;
 }
 
 article h1::after {
@@ -64,13 +70,15 @@ article h1::after {
     letter-spacing: 0.16em;
 }
 
+/* Headings take their own colour where the theme defines one (the dark page,
+   see conf.py) and the main foreground everywhere else. */
 article h1,
 article h2,
 article h3,
 article h4,
 article h5,
 article h6 {
-    color: var(--color-foreground-primary);
+    color: var(--color-content-heading, var(--color-foreground-primary));
 }
 
 article a.headerlink {
@@ -174,6 +182,49 @@ article section > ol {
 .custom-figure-spacing {
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
+}
+
+/* A caption needs more air under it than the picture needs above it, so that
+   it reads with the figure rather than with the text that follows. The space
+   is put on that text and not under the figure, so that a heading never gets
+   it: a heading brings its own space above it, and the top padding given to
+   h2 and h3 below does not collapse with a margin, so the two would add up.
+   In the generated HTML a heading is the first child of the next <section>,
+   which is what the figure's next sibling then is -- so these selectors match
+   running text only. The class above cannot carry this: Sphinx puts the
+   `:class:` of a figure on its image, never on the <figure> itself, and Furo
+   leaves the <figure> with no margin of its own. */
+article figure + p,
+article figure + ul,
+article figure + ol {
+    margin-top: 2rem;
+}
+
+/* The hand-drawn figures come in two files: the one the page names, drawn for
+   the light page, and a dark twin in _static/figures that `make_dark_figures.py`
+   derives from it. Sphinx puts a figure's `:class:` on its image and gives us
+   no way to name a second file, so each twin is named here, keyed on the file
+   the page asks for, and swapped in wherever the page is dark -- both when the
+   reader has chosen dark and when the choice is left to the system.
+
+   A figure with no twin (the panel picture of the index page) leaves
+   `--dark-figure` undefined, which makes `content` invalid at computed-value
+   time; it then falls back to `normal`, i.e. the image itself, so the rule
+   costs those nothing. */
+article img[src$="spherical_functions.svg"]   { --dark-figure: url("figures/spherical_functions-dark.svg"); }
+article img[src$="ambisonic_workflow.svg"]    { --dark-figure: url("figures/ambisonic_workflow-dark.svg"); }
+article img[src$="ms_vs_ambisonic_chain.svg"] { --dark-figure: url("figures/ms_vs_ambisonic_chain-dark.svg"); }
+article img[src$="channels_roundtrip.svg"]    { --dark-figure: url("figures/channels_roundtrip-dark.svg"); }
+article img[src$="frequency_vs_order.svg"]    { --dark-figure: url("figures/frequency_vs_order-dark.svg"); }
+
+body[data-theme="dark"] article img.custom-figure-spacing {
+    content: var(--dark-figure);
+}
+
+@media (prefers-color-scheme: dark) {
+    body:not([data-theme="light"]) article img.custom-figure-spacing {
+        content: var(--dark-figure);
+    }
 }
 
 /* A caption reads as a caption, a notch below the body text. Furo leaves

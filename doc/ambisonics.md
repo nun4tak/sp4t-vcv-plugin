@@ -1,4 +1,4 @@
-# Ambisonics
+# Introduction to Ambisonics
 
 ```{image} images/AmbisonicLogo.svg
 :width: 150px
@@ -49,9 +49,9 @@ pressure or one of its spatial derivatives at the listening point.
 :alt: spherical harmonics
 :class: custom-figure-spacing
 
-Representation of spherical harmonic functions up to order 3. You can think these
-function shapes as (virtual) microphone polar patterns, where the bright vs. dark
-colors represent positive vs. inverted polarity.
+Representation of spherical harmonic functions up to order 3. You can think of
+these function shapes as (virtual) microphone polar patterns, where amber vs.
+blue represents positive vs. inverted polarity.
 ```
 
 As illustrated in {numref}`fig:sh`, spherical harmonics are organized as
@@ -153,8 +153,7 @@ A First-Order Ambisonic (FOA) signal has 4 channels W, X, Y, Z
 encoding raw microphone signals (*A-format*).
 
 ```{table} First-Order Ambisonic channels, following the ACN channel ordering convention.
-:widths: auto
-:align: center
+:width: 100%
 :name: tbl:foa-channels
 
 | Channel (ACN) | Order | Axis | Direction | Plot |
