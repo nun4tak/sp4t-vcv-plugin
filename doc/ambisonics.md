@@ -158,10 +158,10 @@ encoding raw microphone signals (*A-format*).
 
 | Channel (ACN) | Order | Axis | Direction | Plot |
 |---|---|---|---|---|
-| 0 | 0th | (W) | isotropic / omnidirectional | <img src="../res/misc/b_format_W.svg" width="50px"> |
-| 1 | 1st | Y   | left–right | <img src="../res/misc/b_format_Y.svg" width="50px"> |
-| 2 | 1st | Z   | top–bottom | <img src="../res/misc/b_format_Z.svg" width="30px"> |
-| 3 | 1st | X   | front–rear | <img src="../res/misc/b_format_X.svg" width="50px"> |
+| 0 | 0th | (W) | isotropic / omnidirectional | <img src="../res/misc/b_format_W.svg" width="55px"> |
+| 1 | 1st | Y   | left–right | <img src="../res/misc/b_format_Y.svg" width="55px"> |
+| 2 | 1st | Z   | top–bottom | <img src="../res/misc/b_format_Z.svg" width="55px"> |
+| 3 | 1st | X   | front–rear | <img src="../res/misc/b_format_X.svg" width="55px"> |
 
 ```
 
