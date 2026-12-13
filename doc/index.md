@@ -45,7 +45,7 @@ Ambisonics and on what you want to do with the plugin.
 ```{container} start-cards
 
 - ![](images/icons/ambisonics.svg)
-  [Introduction on Ambisonics](ambisonics.md)  
+  [Introduction to Ambisonics](ambisonics.md)  
   For those who are not familiar with Ambisonics yet...
 - ![](images/icons/headphones.svg)
   [](coming-from-ordinary-audio.md)  
