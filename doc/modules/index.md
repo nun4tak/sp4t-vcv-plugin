@@ -82,7 +82,7 @@ Modules that turn a sound field back into "directional" audio channels.
   Decodes the sound field to a layout of up to 16 output channels.
 - ![SP4T Beams Out](../images/modules_exported/thumbs/SP4T-Beams-Out.png)
   [**Beams Out**](beams-out.md)  
-  Decodes the sound field with up to 16 virtual microphones pointed in arbitrary directions.
+  Decodes the sound field to a layout of up to 16 virtual microphones.
 
 ```
 

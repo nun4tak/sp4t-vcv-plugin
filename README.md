@@ -69,8 +69,8 @@ It contains:
   stereo.
 - **SP4T Channels Out** — Decodes the sound field to a layout of up to 16
   output channels (speakers, virtual microphones, LFE).
-- **SP4T Beams Out** — Decodes the sound field with up to 16 virtual
-  microphones (beams) pointed in arbitrary directions.
+- **SP4T Beams Out** — Decodes the sound field to a layout of up to 16
+  virtual microphones (beams).
 
 ### Processors
 
