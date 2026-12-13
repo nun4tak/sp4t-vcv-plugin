@@ -76,7 +76,7 @@ Modules that turn a sound field back into "directional" audio channels.
   Decodes the sound field to stereo with a pair of virtual coincident microphones (X/Y or M/S).
 - ![SP4T UHJ Out](../images/modules_exported/thumbs/SP4T-Uhj-Out.png)
   [**UHJ Out**](uhj-out.md)  
-  Decodes the sound field to two-channel UHJ stereo.
+  Decodes the sound field to the two-channel UHJ format.
 - ![SP4T Channels Out](../images/modules_exported/thumbs/SP4T-Channels-Out.png)
   [**Channels Out**](channels-out.md)  
   Decodes the sound field to a layout of up to 16 output channels.

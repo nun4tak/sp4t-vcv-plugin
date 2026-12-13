@@ -5,45 +5,55 @@
 :class: module-panel
 ```
 
-*Decodes the sound field to two-channel UHJ stereo.*
+*Decodes the sound field to the two-channel UHJ format.*
 
-Turns the sound field into the two channels of the standard two-channel UHJ
-format (Gerzon, 1985), to be played straight through a pair of speakers or
-headphones. Going from B-format to UHJ is strictly speaking an *encoding* —
-UHJ carries a sound field rather than feeding speakers — but with no UHJ
-decoder to follow it, the module simply ends an ambisonic chain, as Stereo Out
-and Ears Out do.
+This module turns the input sound field **AMB** into the two-channel
+[UHJ format](https://en.wikipedia.org/wiki/Ambisonic_UHJ_format), carried by the
+**L** and **R** outputs.
 
-Where [Stereo Out](stereo-out.md) decodes to two virtual speakers in front
-of the listener, UHJ keeps the whole horizontal sound field in the phase
-relationship between the two channels:
+Unlike [Stereo Out](stereo-out.md), which decodes only to two virtual speakers
+in front of the listener, this module "decodes" the whole horizontal sound
+field (front, left, right and rear). Unlike [XY-MS Out](xy-ms-out.md), which
+picks up the rear with the rear lobes of figure-8 virtual microphones, here the
+rear is folded back into the front stage by a wide-band +90° phase shift, so it
+adds to the front instead of cancelling against it.
 
-- played as plain stereo, front and side sources are sharply imaged and the
-  stage often sounds wider than the speakers themselves. Rear sources are
-  folded into the front stage, where they keep a less focused, recessed
-  quality of their own.
-- the mono sum is clean, with no comb filtering: summing L and R gives a
-  single, slightly forward-oriented pickup, in which a rear source sits about
-  5 dB below the same source in front.
+Undecoded, UHJ has two noticeable effects:
 
-Only the first-order horizontal channels are used: height and everything above
-first order are discarded. There is no orientation control — the front is the
-+X axis, so use the [Rotate](rotate.md) module before this one to aim the
-field.
+- Played as plain stereo, front and side sources are sharply imaged and the
+  stage can sound wider than the speakers themselves (the so-called "super
+  stereo" effect). Rear sources folded into the front stage sound less sharply
+  located.
+- The mono sum has no comb filtering. It is a single, slightly front-oriented
+  pickup, in which a rear source is about 5 dB quieter than the same source in
+  front.
 
-The wide-band +90° phase shift that UHJ is built on is made of allpass
-filters, which add no latency of their own (an FIR Hilbert transformer would
-need a delay of thousands of samples to reach down to 20 Hz). Their group
-delay is frequency-dependent instead: negligible above a few hundred hertz,
-longest at the bottom of the band. Both outputs go through filters of the same
-kind, so L and R stay aligned with each other and the mono sum is unaffected;
-mixing these outputs with an unprocessed copy of the same material — Stereo
-Out fed from the same signal, say — may colour the low end.
+Like the other two-channel (stereo) decoder modules, this module has no
+orientation control. To aim the field, turn it with [Rotate](rotate.md) before
+this module.
+
+```{admonition} 1st-order, horizontal ambisonic channels
+:class: note
+
+The module takes an input signal of any order but uses only the first-order
+horizontal channels (W, X and Y). Height and everything above first order are
+discarded.
+```
+
+```{admonition} UHJ is a surround format (C-format)
+:class: note
+
+Going from B-format to UHJ is strictly speaking an *encoding*: UHJ carries a
+sound field rather than feeding speakers. There is no UHJ decoder to follow it
+here, so this module simply ends an ambisonic chain, as
+[Stereo Out](stereo-out.md) and [Ears Out](ears-out.md) do.
+```
+
+## Output level
 
 A fixed make-up gain of 2 is applied to both channels, which brings a front
-source within half a decibel of what Stereo Out decodes the same source to.
-Being identical on L and R, it leaves the UHJ relationship between them
-untouched.
+source within half a decibel of what [Stereo Out](stereo-out.md) decodes the
+same source to.
 
 ## Technical specifications
 
