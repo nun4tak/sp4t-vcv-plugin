@@ -135,6 +135,7 @@ modules.
 | M/S processing | sending the omni-directional part and the directional part through separate effects | [Split Insert](modules/split-insert.md) |
 | stereo balance | rotating the sound field | [Rotate](modules/rotate.md) |
 | swapping L/R channels | mirroring the field across an axis | [Flip](modules/flip.md) |
+| an auto-panner | modulating the blend between the field and its mirror | [Flip](modules/flip.md) |
 | a chorus effect | decorrelating the channels | [Smear](modules/smear.md) |
 | a mixer | summing two or more sound fields | [Mix3](modules/mix3.md) |
 | a crossfader | fading one whole sound field into another | [XFade](modules/xfade.md) |

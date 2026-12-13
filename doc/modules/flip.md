@@ -8,9 +8,23 @@
 *Mirrors the sound field across one or more axes.*
 
 Each button flips the field across the X (front–rear), Y (left–right) or Z
-(top–bottom) axis. The **DRY/WET** knob blends the result with the original
-field using either an equal-power or a through-zero crossfade, whichever the
-first switch selects.
+(top–bottom) axis.
+
+The **DRY/WET** knob blends the result with the original field using either an
+equal-power or a through-zero crossfade (first switch). The knob is fully wet by
+default and is associated with a trim (attenuverter) and unipolar CV input. Turn
+the trim full left to sweep from full wet to full dry over the whole 0 to +10 V
+input CV range. Or turn the knob full left and the trim full right to sweep from
+full dry to full wet.
+
+```{admonition} Crossfade curves
+:class: note
+
+With the Y axis flipped, the equal-power curve acts as a stereo width control
+(full width, mono at mid-travel, L/R swapped at the other end), while the
+through-zero curve sounds more like tremolo panning or ping-pong when
+**DRY/WET** is modulated.
+```
 
 The second switch selects the behaviour of the buttons and CV inputs: MOM
 (momentary / gate) or LATCH (latching / trigger, the default).
@@ -25,6 +39,6 @@ The second switch selects the behaviour of the buttons and CV inputs: MOM
   - AMB
 - **Parameters**:
   - X, Y and Z buttons
-  - DRY/WET knob, with an attenuverter
+  - DRY/WET (0–100%, default 100%) knob, with an attenuverter for its CV input
   - Crossfade switch (equal-power or through-zero)
   - Trigger mode switch (MOM or LATCH, the default)
