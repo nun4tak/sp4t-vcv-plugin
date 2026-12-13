@@ -7,8 +7,8 @@
 
 *Mirrors the sound field across one or more axes.*
 
-Each button flips the field across the X (front–rear), Y (left–right) or Z
-(top–bottom) axis.
+Each button flips the input **AMB** field across the X (front–rear), Y
+(left–right) or Z (top–bottom) axis.
 
 The **DRY/WET** knob blends the result with the original field using either an
 equal-power or a through-zero crossfade (first switch). The knob is fully wet by

@@ -8,7 +8,7 @@
 *Rotates the whole sound field.*
 
 An exact, lossless rotation of the 3D sound field encoded in the input ambisonic
-signal, around the three axes:
+signal **AMB**, around the three axes:
 
 | Angle | Axis | What it does | Range |
 |---|---|---|---|
