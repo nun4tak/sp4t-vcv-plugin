@@ -2,6 +2,12 @@
 
 #include <algorithm>
 #include <cmath>
+#include <string>
+
+
+/** Air left under the brand text, in mm: where the bottom of it sits above the
+ * bottom edge on every other panel. */
+const float BRAND_BOTTOM = 2.382f;
 
 
 struct SP4TBlank : Module {
@@ -42,32 +48,49 @@ struct SP4TBlank : Module {
 };
 
 
-/** The panel itself: the plugin's panel colour, the brand text standing on end
- * in the middle of it, and the usual panel border.
+/** The panel itself: the plugin's panel colour, the Ambisonic logo in the
+ * middle of it, the brand text at the bottom, and the usual panel border.
  *
  * Nothing here comes from an exported panel in res/, since the width is not
  * known until the module is placed: the background is filled in C++ and the
- * brand text alone is artwork (res/components/SP4TBrandVertical.svg).
+ * logo and the brand text are artwork of their own
+ * (res/components/SP4TAmbisonicLogo.svg and SP4TBrand[Short].svg).
  */
 struct SP4TBlankPanel : widget::Widget {
-	widget::FramebufferWidget* fb;
+	widget::FramebufferWidget* logoFb;
+	widget::SvgWidget* logo;
+	widget::FramebufferWidget* brandFb;
 	widget::SvgWidget* brand;
 	app::PanelBorder* panelBorder;
-	std::shared_ptr<window::Svg> lightSvg;
-	std::shared_ptr<window::Svg> darkSvg;
+	// Light artwork first, dark second, as settings::preferDarkPanels indexes them.
+	std::shared_ptr<window::Svg> logoSvg[2];
+	std::shared_ptr<window::Svg> brandSvg[2];
+	std::shared_ptr<window::Svg> brandShortSvg[2];
 	bool dark = false;
 
 	SP4TBlankPanel() {
-		lightSvg = Svg::load(asset::plugin(pluginInstance, "res/components/SP4TBrandVertical.svg"));
-		darkSvg = Svg::load(asset::plugin(pluginInstance, "res/components/SP4TBrandVertical-dark.svg"));
-
-		fb = new widget::FramebufferWidget;
-		addChild(fb);
-		brand = new widget::SvgWidget;
-		fb->addChild(brand);
+		for (int i = 0; i < 2; i++) {
+			std::string suffix = i ? "-dark" : "";
+			logoSvg[i] = Svg::load(asset::plugin(pluginInstance, "res/components/SP4TAmbisonicLogo" + suffix + ".svg"));
+			brandSvg[i] = Svg::load(asset::plugin(pluginInstance, "res/components/SP4TBrand" + suffix + ".svg"));
+			brandShortSvg[i] =
+				Svg::load(asset::plugin(pluginInstance, "res/components/SP4TBrandShort" + suffix + ".svg"));
+		}
 		dark = settings::preferDarkPanels;
-		brand->setSvg(dark ? darkSvg : lightSvg);
-		fb->box.size = brand->box.size;
+
+		logoFb = new widget::FramebufferWidget;
+		addChild(logoFb);
+		logo = new widget::SvgWidget;
+		logo->setSvg(logoSvg[dark]);
+		logoFb->addChild(logo);
+		logoFb->box.size = logo->box.size;
+
+		brandFb = new widget::FramebufferWidget;
+		addChild(brandFb);
+		brand = new widget::SvgWidget;
+		brand->setSvg(brandSvg[dark]);
+		brandFb->addChild(brand);
+		brandFb->box.size = brand->box.size;
 
 		panelBorder = new app::PanelBorder;
 		addChild(panelBorder);
@@ -76,14 +99,35 @@ struct SP4TBlankPanel : widget::Widget {
 	void step() override {
 		if (dark != settings::preferDarkPanels) {
 			dark = settings::preferDarkPanels;
-			brand->setSvg(dark ? darkSvg : lightSvg);
-			fb->setDirty();
+			logo->setSvg(logoSvg[dark]);
+			logoFb->setDirty();
 		}
-		// The brand text is centred on the panel and left out of a panel too
-		// narrow to hold it with some air on either side. Only the framebuffer
-		// moves, so the text itself is not redrawn on a resize.
-		fb->box.pos = box.size.div(2).minus(fb->box.size.div(2)).round();
-		fb->setVisible(box.size.x >= fb->box.size.x + mm2px(2.f));
+
+		// The logo is centred on the panel and left out of a panel too narrow
+		// to hold it with some air on either side. Only the framebuffer moves,
+		// so the artwork itself is not redrawn on a resize.
+		logoFb->box.pos = box.size.div(2).minus(logoFb->box.size.div(2)).round();
+		logoFb->setVisible(box.size.x >= logoFb->box.size.x + mm2px(2.f));
+
+		// The brand text follows the other panels: the full text centred
+		// between the bottom screws from 8 HP up (SP4T Rotate and wider), and
+		// the short one in the same place at 7 HP, where the screws leave no
+		// room for it. Below that the right-hand screws are gone and the text
+		// stands against the right edge instead, full at 6 HP (SP4T Flip) and
+		// short at 4 and 5 HP (SP4T Smear). A panel of 3 HP or less has none.
+		int hp = (int) std::round(box.size.x / RACK_GRID_WIDTH);
+		bool full = (hp >= 8 || hp == 6);
+		std::shared_ptr<window::Svg> wanted = full ? brandSvg[dark] : brandShortSvg[dark];
+		if (brand->svg != wanted) {
+			brand->setSvg(wanted);
+			brandFb->box.size = brand->box.size;
+			brandFb->setDirty();
+		}
+		brandFb->setVisible(hp >= 4);
+		brandFb->box.pos = Vec(hp > 6 ? (box.size.x - brandFb->box.size.x) / 2.f : box.size.x - brandFb->box.size.x,
+		                       box.size.y - mm2px(BRAND_BOTTOM) - brandFb->box.size.y)
+		                       .round();
+
 		panelBorder->box.size = box.size;
 		Widget::step();
 	}
@@ -143,8 +187,10 @@ struct SP4TBlankResizeHandle : OpaqueWidget {
 	void draw(const DrawArgs& args) override {
 		// One faint groove down the middle of the grip, where VCV's own blank
 		// panel has a pair of them: a hairline in the grey the panels fill the
-		// rectangle behind a group of jacks with.
-		const float margin = 5.f;
+		// rectangle behind a group of jacks with. It stops clear of the screws
+		// and of the brand text, which the right-hand one would otherwise run
+		// into: one HP for the screw, and 2 mm of air under it.
+		const float margin = RACK_GRID_WIDTH + mm2px(2.f);
 		float x = std::round(box.size.x / 2.f) + 0.5f;
 
 		nvgBeginPath(args.vg);

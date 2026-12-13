@@ -24,7 +24,7 @@ well-defined purpose with a carefully designed panel interface and
 CV-controllable parameters. These modules are designed together for flexible
 and creative patching.
 
-```{figure} images/sp4t-modules-20261208-indexed.png
+```{figure} images/sp4t-modules-20261213-indexed.png
 :scale: 100%
 :name: fig:all-modules
 :alt: All SP4T modules

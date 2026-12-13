@@ -26,7 +26,7 @@ well-defined purpose with a carefully designed panel interface and
 CV-controllable parameters. These modules are designed together for flexible
 and creative patching.
 
-<img src="doc/images/sp4t-modules-20261208-indexed.png" alt="SP4T modules" width="100%">
+<img src="doc/images/sp4t-modules-20261213-indexed.png" alt="SP4T modules" width="100%">
 
 Ambisonic input/output signals use the ACN channel ordering and SN3D
 normalization conventions (ambiX), unless otherwise specified. One cable carries

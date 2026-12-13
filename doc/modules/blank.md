@@ -7,8 +7,8 @@
 
 *Nun4tak SP4T blank panel.*
 
-Blank panel with Nun4tak's brand name. Drag either edge to make it wider or
-narrower.
+Blank panel with the Ambisonic logo and Nun4tak's brand name. Drag either
+edge to make it wider or narrower.
 
 ## Technical specifications
 

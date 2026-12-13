@@ -35,11 +35,13 @@ RACK_GRID_WIDTH = 15 * MM_PER_PX
 RACK_GRID_HEIGHT = 380 * MM_PER_PX
 
 # SP4T Blank has no exported panel: it is resizable, so the module widget fills
-# its own background and the brand text standing on end is its only artwork.
-# The picture is drawn the same way, at the width a new blank gets, with the
-# screws of a panel of 6 HP or less (see src/SP4TBlank.cpp).
+# its own background and places the Ambisonic logo and the brand text itself.
+# The picture is drawn the same way, at the width a new blank gets: the screws
+# of a panel of 6 HP or less, and the full brand text against the right edge
+# (see src/SP4TBlank.cpp).
 BLANK = "SP4TBlank"
 BLANK_WIDTH_HP = 6
+BLANK_BRAND_BOTTOM = 2.382  # mm of air under the brand text, as on every panel
 PANEL_COLOUR = {False: "#d8dbdf", True: "#2a2e35"}
 
 # Buttons with no "on" state of their own to show (SP4TActionButton).
@@ -233,7 +235,12 @@ def draw_blank(dark):
     drawing = Drawing()
     drawing.parts.append(f'<rect width="{width}" height="{height}" '
                          f'fill="{PANEL_COLOUR[dark]}" />')
-    drawing.place(art("SP4TBrandVertical", dark), width / 2, height / 2)
+    drawing.place(art("SP4TAmbisonicLogo", dark), width / 2, height / 2)
+
+    brand = art("SP4TBrand", dark)
+    _, (brand_w, brand_h) = drawing.symbol(brand)
+    drawing.place(brand, width - brand_w / 2,
+                  height - BLANK_BRAND_BOTTOM - brand_h / 2)
 
     screw = art("ScrewBlack" if dark else "ScrewSilver", False)
     _, (screw_w, screw_h) = drawing.symbol(screw)
