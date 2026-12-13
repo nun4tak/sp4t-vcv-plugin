@@ -59,6 +59,7 @@ FIGURES = [
     (HERE / "images" / "ms_vs_ambisonic_chain.svg", DRAWN, True),
     (HERE / "images" / "channels_roundtrip.svg", DRAWN, True),
     (HERE / "images" / "frequency_vs_order.svg", DRAWN, True),
+    (HERE / "images" / "focus_signal_path.svg", DRAWN, True),
     (HERE.parent / "res" / "misc" / "spherical_functions.svg", HARMONICS, False),
 ]
 

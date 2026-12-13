@@ -216,6 +216,7 @@ article img[src$="ambisonic_workflow.svg"]    { --dark-figure: url("figures/ambi
 article img[src$="ms_vs_ambisonic_chain.svg"] { --dark-figure: url("figures/ms_vs_ambisonic_chain-dark.svg"); }
 article img[src$="channels_roundtrip.svg"]    { --dark-figure: url("figures/channels_roundtrip-dark.svg"); }
 article img[src$="frequency_vs_order.svg"]    { --dark-figure: url("figures/frequency_vs_order-dark.svg"); }
+article img[src$="focus_signal_path.svg"]     { --dark-figure: url("figures/focus_signal_path-dark.svg"); }
 
 body[data-theme="dark"] article img.custom-figure-spacing {
     content: var(--dark-figure);

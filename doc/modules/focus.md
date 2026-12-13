@@ -7,91 +7,72 @@
 
 *Keeps or removes the sound that arrives from one direction.*
 
-A spatial filter. One beam — a virtual microphone, as on
-[Beams Out](beams-out.md) — is pointed at the direction set by **AZ** and
-**ELEV**, and the switch says what to do with what it picks up:
+This module is a spatial filter applied on the **AMB** input signal. One beam —
+a virtual microphone, as on [Beams Out](beams-out.md) — is pointed at a *target
+direction* given by **AZ** (azimuth) and **ELEV** (elevation), and the switch in
+the middle of the panel determines how the signal captured by the beam is
+handled: **KEEP** passes only the sound from that direction (spatial band-pass)
+while **CUT** takes that sound out and leaves everything else (spatial
+band-reject).
 
-- **KEEP**: only the sound from that direction comes out. A spatial
-  band-pass.
-- **CUT**: that sound is taken out and everything else stays. A spatial
-  band-reject.
+As shown in {numref}`fig:focus-path`, an internal VCA allows to modulate the
+level of the beam signal with the **LEVEL** unipolar CV input (normalled to 10 V
+so that the beam passes untouched with nothing patched). The beam itself then
+leaves as plain audio on **BEAM**, while the filtered sound field is further
+mixed with the input field according to **DRY/WET** before it leaves on the
+**AMB** output. Full wet in **KEEP** mode only passes the beam filtered signal
+through the **AMB** output, while in **CUT** mode it removes it completely.
 
-**ORDER** and **PATTERN** set how wide the beam is, which is the **Q** of this
-filter: the same two settings as on [Beams Out](beams-out.md), with the
-same displays and the same card drawn over the screen. The beam also leaves on
-the **BEAM** jack as plain audio, and the filtered field on **AMB**.
+The screen on the panel shows the target direction (circled symbol while the
+switch is on **CUT**).
 
-What the module computes, with `b` the beam, `u` the target direction and `w`
-the **DRY/WET** setting:
+```{figure} ../images/focus_signal_path.svg
+:scale: 100 %
+:name: fig:focus-path
+:alt: signal path of the Focus module
+:class: custom-figure-spacing
 
-    BEAM = b x LEVEL / 10 V
-    F    = BEAM re-encoded at u
-    AMB  = (1 - w) x in + w x F   (KEEP)
-    AMB  = in - w x F             (CUT)
+Signal path of Focus.
+```
 
-In **KEEP** the output is the beam put back where it came from, so off-target
-sound is gone and what is kept collapses to a point: a spotlight rather than a
-scene. **DRY/WET** mixes it back with the original field.
+```{admonition} Patch ideas
+:class: tip, dropdown
 
-In **CUT** the beam is subtracted instead. A plane wave from the target then
-cancels exactly — at any order, with any pattern, broadband, with no delay and
-no comb filtering — because a beam has unity gain in the direction it looks
-in, so what is subtracted is exactly what came in. **DRY/WET** becomes the
-depth of the cut: fully wet removes the source, halfway brings it down by
-about 6 dB.
+- **Split a source out of the field.** In **CUT**, **BEAM** carries what was
+  taken out and **AMB** everything else: process **BEAM** with any mono effect
+  and encode it back where you like with [Stereo In](stereo-in.md) or
+  [Source4 In](source4-in.md).
+- **Follow a moving source.** Patch [Follow](follow.md)'s **AZ** and **ELEV**
+  outputs into the Focus CV inputs of the same names and turn both
+  attenuverters to 100%: the scales match (5 V for 180° of azimuth, 90° of
+  elevation), so the beam tracks whatever Follow is hearing.
+- **Duck one field by a source in another.** Aim [Probe](probe.md) at a voice
+  in one sound field *A* and patch its **ON AXIS** output into the **LEVEL** of
+  a Focus set to **CUT** on an ambient field *B*, aimed at the same direction.
+  Sum field *A* with the filtered field *B*, i.e., the **AMB** output of Focus,
+  in [Mix3](mix3.md): the ambient loses only what comes from the voice's
+  direction, and only while the voice sounds. Patch field *A* into
+  [Follow](follow.md) and drive both directions from it, so the ducking tracks
+  the voice as it moves.
+```
 
-Two things follow from the beam being the filter:
+## Beam order and pattern
 
-- **The hole in CUT is as wide as the beam.** A source 30° off target has a
-  scaled copy of itself subtracted at the target direction, so it loses level
-  and its image pulls towards the target. A spatial notch is a beam the way a
-  frequency notch is an allpass minus a band-pass. **CUT** therefore wants the
-  highest order the input carries; at 1st order it removes most of the scene.
-- **Hypercardioid and max-rE beams have side and rear lobes of inverted
-  polarity.** In **KEEP**, a sound sitting in one of those comes out inverted
-  at the target direction; in **CUT** it is *added* at the target rather than
-  removed. Cardioid has no inverted lobe.
+**ORDER** and **PATTERN** set how wide the beam is (as on [Beams
+Out](beams-out.md), although here **ORDER** cannot make the beam sharper than
+the input **AMB** allows).
 
-**ORDER** cannot make the beam sharper than the input allows: set above the
-order of the input it is capped there. This is the one difference from
-[Beams Out](beams-out.md), which lets a beam above the input order come out
-quieter — here that would leave the target only partly cancelled in **CUT**.
-The display keeps showing what was asked for, and the card over the screen
-draws the beam actually applied.
+```{admonition} Things to watch out regarding the beam **ORDER** and **PATTERN**
+:class: warning
 
-**LEVEL** is a VCA on the beam, 0 V to 10 V for a gain of 0 to 1, normalled to
-10 V so that the beam passes untouched with nothing patched. It is the way to
-gate the filter: [Probe](probe.md)'s **ON AXIS** output patched in opens it
-only while something is actually sounding at the target direction, which in
-**CUT** means the neighbouring sound is damaged only in the moments the cut
-buys something. There is no smoothing of its own — Probe's outputs are already
-slew-limited, and a stepped CV steps the beam, as it would through any VCA.
+- In **CUT** mode a low-order (wide) beam would remove a large part of
+  the sound field.
 
-**AZ** and **ELEV** work as on [Stereo In](stereo-in.md) and
-[Probe](probe.md): the knob plus the CV through its attenuverter, 5 V
-spanning 180° of azimuth or 90° of elevation. That is the scale of
-[Follow](follow.md)'s **AZ** and **ELEV** outputs, so Follow patches
-straight in with the attenuverters at 100% — the filter then tracks whatever
-Follow is hearing. The attenuverters start at zero, so a CV does nothing until
-they are turned up. The right-click menu has the azimuth direction
-(positive to the left by default, the ambisonic convention Follow outputs).
-
-In **CUT** the **BEAM** output carries what was taken out while **AMB** carries
-everything else, which makes the module a spatial splitter: pull a source out
-of a field, process it on its own, and encode it back somewhere else.
-
-The screen shows the target direction, marked **B** in the green of the beam,
-circled while the switch is on **CUT** to say that this is the direction being
-taken out. It follows the knobs and the CVs, so a modulated target can be
-watched moving. The view modes and the label size of the right-click
-menu are the same as on the encoders.
-
-Throwing the **KEEP** / **CUT** switch crossfades between the two over 5 ms
-rather than jumping, so it does not click: fully wet, with a source on target,
-the two modes are a whole signal apart.
-
-Levels follow the usual convention: a source at 5 V in the target direction
-comes out at 5 V on **BEAM**.
+- Hypercardioid and max-rE beams have side and rear lobes of inverted polarity!
+  In **KEEP** mode, a sound sitting in one of those lobes comes out inverted at
+  the target direction; in **CUT** mode it is *added* at the target rather than
+  removed. A cardioid beam has no inverted lobe.
+```
 
 ## Technical specifications
 
