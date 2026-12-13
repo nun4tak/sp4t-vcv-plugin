@@ -320,8 +320,18 @@ figcaption {
     background: var(--color-background-hover);
 }
 
+/* The icon is taken out of the flow and the text indented past it, so that the
+   title and every line below it start at the same place. A float would not do:
+   the text would wrap back under the icon as soon as it cleared its height,
+   and nothing here can be made to establish a block formatting context --
+   the icon, the title and the text are one paragraph, with no element of
+   their own to put the last two in. Flex is out for the same reason: each of
+   them is an element child, so each would become an item of the row. The
+   indent is the width of the icon plus the gap, and the offsets below are the
+   padding of the card. */
 .start-cards li > p {
     margin: 0;
+    padding-left: 3.05rem;
 }
 
 /* The link is the page's own title and stands as the card's heading, so the
@@ -346,6 +356,17 @@ figcaption {
 
 .start-cards li a strong {
     font-weight: 600;
+}
+
+/* The icon of a start card. It is drawn in the one grey the figures use on
+   both themes, so unlike them it needs no dark twin. */
+.start-cards li img {
+    position: absolute;
+    left: 1rem;
+    top: 0.95rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
 }
 
 /* The panel itself, at a size where its silhouette and colours are what the
