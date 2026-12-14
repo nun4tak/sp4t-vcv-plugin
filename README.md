@@ -46,8 +46,8 @@ It contains:
   processing](https://sp4t.nun4tak.net/coming-from-ordinary-audio.html) helper
   guide
 - [patching tips and
-  ideas](https://sp4t.nun4tak.net/patching-tips-and-ideas.html) (forthcoming,
-  contributions welcome)
+  ideas](https://sp4t.nun4tak.net/patching-tips-and-ideas.html) (contributions
+  welcome)
 
 ## Plugin Modules
 

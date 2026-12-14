@@ -19,3 +19,7 @@ compile_commands.json
 # Sphinx
 doc/_build/
 doc/_art/
+
+# raw patches screenshots
+.DS_Store
+doc/images/patches/raw

@@ -6,7 +6,7 @@ copyright = "Benoit Bovy"
 
 extensions = ["myst_parser", "sphinx_design", "sphinx_togglebutton"]
 
-myst_enable_extensions = ["html_image"]
+myst_enable_extensions = ["html_image", "attrs_inline"]
 myst_heading_anchors = 3
 
 numfig = True
