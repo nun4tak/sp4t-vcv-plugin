@@ -7,16 +7,23 @@
 
 *Two effect inserts, one for the omni part of the field and one for the rest.*
 
-The input is split into two components: the omni-directional component
-(single-channel) goes through the top send and return, every directional channel
-through the bottom ones (polyphonic cables), and the two are merged back into
-the output. Patch an effect into either loop to process one without touching the
-other (e.g., reverb on the omni part only). A send with nothing patched into its
-return passes straight through.
+The input **AMB** signal is split into two paths:
 
-Each loop has a gain before and after the effect, and a delay compensation in
-samples: set it to the latency of the effect in that loop, and both the dry
-signal and the other loop are held back to match.
+- the omni-directional channel (1st one) goes through the top send and
+  return (monophonic cables)
+- the directional channels (all the other ones) go through the bottom send and
+  return (polyphonic cables)
+
+Patch an effect into either path to process one without touching the other
+(e.g., reverb on the omni part only). Each send is normalled to its return.
+
+The two are merged back and are mixed with the input **AMB** signal according to
+**DRY/WET** (linear crossfade) before going through the output **AMB**.
+
+Each path has a pre and post insert gain, as well as a delay compensation in
+samples: set it to the latency of the effect inserted in that path so the dry
+signal and the other path are held back to match. With nothing patched into the
+return, that same knob turns the path into a plain delay of as many samples.
 
 ## Technical specifications
 
