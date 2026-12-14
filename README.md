@@ -89,7 +89,7 @@ It contains:
 
 ### Utilities
 
-- **SP4T Mix3** — Mixes up to three ambisonic signals into one.
+- **SP4T Mix3** — Mixes up to three input ambisonic signals.
 - **SP4T XFade** — Crossfades between two ambisonic signals.
 - **SP4T Gain** — Sets the gain of each ambisonic channel.
 - **SP4T Mute** — Mutes or unmutes ambisonic channels.

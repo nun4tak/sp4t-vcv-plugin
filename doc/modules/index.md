@@ -229,7 +229,7 @@ signal).
 
 - ![SP4T Mix3](../images/modules_exported/thumbs/SP4T-Mix3.png)
   [**Mix3**](mix3.md)  
-  Ambisonic mixer for up to three input signals.
+  Mixes up to three input ambisonic signals.
 - ![SP4T XFade](../images/modules_exported/thumbs/SP4T-XFade.png)
   [**XFade**](xfade.md)  
   Crossfades between two sound fields.
