@@ -10,20 +10,33 @@ plugin
 [development](https://community.vcvrack.com/t/nun4tak-sp4t-development/26247)
 thread of the VCV Community forum.
 
+```{admonition} Cable colour convention
+:class: note, dropdown
+
+The following colours are used in all the patches below depending on the signal
+carried by a cable:
+
+- green: CV signal
+- red: "regular" audio signal
+- blue: ambisonic signal (polyphonic cable)
+```
+
 ## First patches
 
 Basic patches to get familiar with Ambisonics.
 
 ### Single source panning, stereo decoding
 
-The goal of the simple patches below is to explore how each of the ambisonic
-stereo decoder modules available in the SP4T plugin behaves.
+The goal of the simple patches below is to explore how each of the
+ambisonic stereo decoder modules behaves.
 
 A single "mono" source (VCO) is patched to [Stereo In](modules/stereo-in.md),
-panned by modulating **AZ** (azimuth angle) using [Spin](modules/spin.md). The
-ambisonic sound field is then decoded using either [Stereo
-Out](modules/stereo-out.md), [XY-MS Out](modules/xy-ms-out.md), [UHJ
-Out](modules/uhj-out.md) or [Ears Out](modules/ears-out.md).
+panned by modulating **AZ** (azimuth angle) using [Spin](modules/spin.md) (any
+LFO ramp patched to **AZ**'s CV input -- moving the attenuverter away from its
+default position -- would do the job too). The ambisonic sound field is then
+decoded using either [Stereo Out](modules/stereo-out.md), [XY-MS
+Out](modules/xy-ms-out.md), [UHJ Out](modules/uhj-out.md) or [Ears
+Out](modules/ears-out.md).
 
 ```{dropdown} Stereo Out decoder
 ![patch: single source panning with Stereo Out](images/patches/first-patches-panning-stereo-out.png){height=300px}
@@ -71,4 +84,60 @@ output order on Stereo In has no effect on the decoded stereo signal.
 Unlike with the other stereo decoders above, with Ears Out (binaural
 decoding) you can hear the difference in coloration when modulating **ELEV**
 on Stereo In. Changing the output order also has a noticeable effect.
+```
+
+### Rotating multiple noise sources
+
+Multiple ways to rotate several sources (using noise in the examples below).
+
+```{dropdown} Rotating (panning) four noise sources with Source4 In
+![patch: rotating four noise sources with Source4 In](images/patches/first-patches-rotate-source4.png){height=300px}
+
+Four distinct noise sources are panned in different directions using
+[Source4 In](modules/source4-in.md), spun with [Spin](modules/spin.md)
+and decoded with [Ears Out](modules/ears-out.md). In between, the
+[Blur Sharp](modules/blur-sharp.md) module is used to sharpen the spatial
+image for a more pronounced rotation effect.
+
+All sources are spinning in the same direction with the same speed.
+Instead of patching Spin's **OUT** to Source4 In's **AZ** input CV
+(normalled), try assigning Spin's map slots to each input **AZ** angle of
+Source4, with different frequencies and directions.
+
+Also try changing the order of the ambisonic signal encoded with Source4 In
+and hear how it blurs (low order) or sharpens (high order) the spatial image.
+```
+
+```{dropdown} Panning four noise sources and rotating the whole sound field
+![patch: panning four noise sources and rotating the whole sound field](images/patches/first-patches-rotate-rotate.png){height=300px}
+
+Like in the patch example above, four distinct noise sources are panned in
+different directions using [Source4 In](modules/source4-in.md). Here those
+directions are fixed, and instead the whole sound field is rotated in all
+three dimensions with [Spin](modules/spin.md) (via parameter mapping) and
+[Rotate](modules/rotate.md).
+
+The speed of rotation is different in each dimension. Even when decoded
+to stereo (here using [Ears Out](modules/ears-out.md) but you can try with
+other stereo decoders), it creates rich and interesting movement. This
+patch sounds a bit like an organic shaker (the "organic" touch is also added
+via Spin's **ACC**)...
+```
+
+```{dropdown} Rotating two identical (correlated) noise sources, opposite to each other
+![patch: rotating two correlated noise sources](images/patches/first-patches-rotate-correlated.png){height=300px}
+
+The same noise source is duplicated then patched to
+[Smear](modules/smear.md), both sources are panned opposite to each other
+on the XY plane using [Source4 In](modules/source4-in.md), spun with
+[Spin](modules/spin.md) and finally decoded with
+[XY-MS Out](modules/xy-ms-out.md).
+
+When Smear's **AMOUNT** is set to zero, the two sources passed to the
+Source4 In encoder are the same (perfectly correlated). Even if those
+sources are moving, you don't hear any movement. Try turning XY-MS Out's
+**PATTERN** full right (two figure-8 patterns in XY mode) and you don't hear
+anything. This is because the sources are panned such that they cancel each
+other. Try dialling in Smear's **AMOUNT**, and you start hearing something
+again, because the two sources are now decorrelated.
 ```
