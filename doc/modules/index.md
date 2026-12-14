@@ -199,7 +199,7 @@ Modules that measure a sound field and return some diagnostics.
 
 - ![SP4T Power Map](../images/modules_exported/thumbs/SP4T-Power-Map.png)
   [**Power Map**](power-map.md)  
-  A map of where the sound comes from.
+  A sound field visualizer.
 - ![SP4T Follow](../images/modules_exported/thumbs/SP4T-Follow.png)
   [**Follow**](follow.md)  
   Tracks the Direction of Arrival (DoA) of a source in the sound field.
