@@ -9,8 +9,12 @@
 
 The counterpart of [Split](split.md), equivalent to VCV's
 [Merge](https://library.vcvrack.com/Fundamental/Merge) with an ambisonic panel.
-The switch sets the order of the output (1, 2, 3). Inputs with nothing patched
-are 0 V and inputs beyond the chosen order are ignored.
+The 16 ACN (AmbiX) input channels are arranged as a grid, from top-left to
+bottom-right. They are merged into the **AMB** output ambisonic signal following
+that AmbiX convention (note that no channel normalization is done here, this
+module assumes that the input channels are already SN3D normalized). The switch
+sets the order of the output (1, 2, 3). Inputs with nothing patched are 0 V and
+inputs beyond the chosen order are ignored.
 
 ## Technical specifications
 

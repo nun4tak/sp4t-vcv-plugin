@@ -8,9 +8,10 @@
 *Splits an ambisonic signal into its separate channels.*
 
 Equivalent to VCV's [Split](https://library.vcvrack.com/Fundamental/Split), with
-a panel laid out for ambisonics: the 16 ACN channels as a grid, from top-left to
-bottom-right. The output channels that are not covered by the input signal
-(order 1 or 2) stay at 0 V.
+an ambisonic panel. The input **AMB** is split into the 16 AmbiX (ACN, SN3D
+normalized) output channels arranged as a grid, from top-left to bottom-right.
+The output channels that are not covered by the input signal (order 1 or 2) stay
+at 0 V.
 
 ## Technical specifications
 
