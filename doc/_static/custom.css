@@ -248,6 +248,25 @@ article img.patch-screenshot-6u {
     max-height: 600px;
 }
 
+/* The link to the Rack patch file, under the picture of each patch. Sphinx's
+   download role wraps its text in a literal, which suits a file name and not
+   the sentence it carries here, so the monospace and the box that comes with
+   it are taken back off. */
+article a.reference.download {
+    font-size: var(--font-size--small);
+}
+article a.reference.download code {
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+}
+article a.reference.download::before {
+    content: "\2193\00a0";   /* a downwards arrow, then a no-break space */
+}
+
 /* A caption reads as a caption, a notch below the body text. Furo leaves
    figcaption at the body size; its own `.caption-text` rules are scoped to the
    sidebar and the toctrees, so nothing here fights them. */

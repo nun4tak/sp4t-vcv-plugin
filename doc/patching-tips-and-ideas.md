@@ -41,6 +41,8 @@ Out](modules/ears-out.md).
 ```{dropdown} Stereo Out decoder
 ![patch: single source panning with Stereo Out](images/patches/first-patches-panning-stereo-out.png){.patch-screenshot}
 
+{download}`Download the patch file <vcv-patches/first-patches-panning-stereo-out.vcv>`
+
 Stereo Out is a basic decoder. Even if the two virtual speakers are in the
 front, you can still hear the source when it is panned to the rear left and
 rear right sides (the virtual beams used here to decode the ambisonic signal
@@ -59,6 +61,8 @@ hemisphere than with 1st order settings).
 ```{dropdown} XY-MS Out decoder
 ![patch: single source panning with XY-MS Out](images/patches/first-patches-panning-xy-out.png){.patch-screenshot}
 
+{download}`Download the patch file <vcv-patches/first-patches-panning-xy-out.vcv>`
+
 XY-MS Out's **PATTERN** and **SPREAD** parameters, combined together, can
 decode the same ambisonic signal into a wide range of stereo images. Try
 different settings and hear what it does on the decoded stereo signal.
@@ -69,6 +73,8 @@ output order on Stereo In has no effect on the decoded stereo signal.
 
 ```{dropdown} UHJ Out decoder
 ![patch: single source panning with UHJ Out](images/patches/first-patches-panning-uhj-out.png){.patch-screenshot}
+
+{download}`Download the patch file <vcv-patches/first-patches-panning-uhj-out.vcv>`
 
 UHJ Out returns a stereo signal where you can hear the front and the rear
 hemispheres of the sound field at almost similar levels. The rear side is
@@ -81,6 +87,8 @@ output order on Stereo In has no effect on the decoded stereo signal.
 ```{dropdown} Ears Out decoder
 ![patch: single source panning with Ears Out](images/patches/first-patches-panning-ears-out.png){.patch-screenshot}
 
+{download}`Download the patch file <vcv-patches/first-patches-panning-ears-out.vcv>`
+
 Unlike with the other stereo decoders above, with Ears Out (binaural
 decoding) you can hear the difference in coloration when modulating **ELEV**
 on Stereo In. Changing the output order also has a noticeable effect.
@@ -92,6 +100,8 @@ Multiple ways to rotate several sources (using noise in the examples below).
 
 ```{dropdown} Rotating (panning) four noise sources with Source4 In
 ![patch: rotating four noise sources with Source4 In](images/patches/first-patches-rotate-source4.png){.patch-screenshot}
+
+{download}`Download the patch file <vcv-patches/first-patches-rotate-source4.vcv>`
 
 Four distinct noise sources are panned in different directions using
 [Source4 In](modules/source4-in.md), spun with [Spin](modules/spin.md)
@@ -111,6 +121,8 @@ and hear how it blurs (low order) or sharpens (high order) the spatial image.
 ```{dropdown} Panning four noise sources and rotating the whole sound field
 ![patch: panning four noise sources and rotating the whole sound field](images/patches/first-patches-rotate-rotate.png){.patch-screenshot}
 
+{download}`Download the patch file <vcv-patches/first-patches-rotate-rotate.vcv>`
+
 Like in the patch example above, four distinct noise sources are panned in
 different directions using [Source4 In](modules/source4-in.md). Here those
 directions are fixed, and instead the whole sound field is rotated in all
@@ -126,6 +138,8 @@ via Spin's **ACC**)...
 
 ```{dropdown} Rotating two identical (correlated) noise sources, opposite to each other
 ![patch: rotating two correlated noise sources](images/patches/first-patches-rotate-correlated.png){.patch-screenshot}
+
+{download}`Download the patch file <vcv-patches/first-patches-rotate-correlated.vcv>`
 
 The same noise source is duplicated then patched to
 [Smear](modules/smear.md), both sources are panned opposite to each other
@@ -157,7 +171,9 @@ working with regular audio, and finally re-encoding them back into an ambisonic
 signal.
 
 ```{dropdown} Replacing a direction by another source
-![patch: Replacing a direction by another source](images/patches/first-patches-directional-fx-focus.png){.patch-screenshot-6u}
+![patch: Replacing a direction by another source](images/patches/going-further-directional-fx-focus.png){.patch-screenshot-6u}
+
+{download}`Download the patch file <vcv-patches/going-further-directional-fx-focus.vcv>`
 
 A single source (VCO) is panned, i.e., encoded as a sound field, which is then
 filtered (spatial band-reject) at one "replacement" direction, where an
