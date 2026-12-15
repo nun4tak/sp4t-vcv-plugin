@@ -228,6 +228,26 @@ body[data-theme="dark"] article img.custom-figure-spacing {
     }
 }
 
+/* The patch pictures, read at a height of 300px per rack row (3U) so that the
+   modules keep one scale from patch to patch: `patch-screenshot` for a patch
+   on a single row, `patch-screenshot-6u` for one on two. The height is a
+   maximum and not a fixed one: a narrow page clamps the width (Furo's
+   `max-width: 100%`), and only with both as maxima and both axes auto does
+   the browser shrink the picture whole, ratio intact, instead of squeezing it
+   sideways under a height it is still holding. */
+article img.patch-screenshot,
+article img.patch-screenshot-6u {
+    height: auto;
+    width: auto;
+    max-width: 100%;
+}
+article img.patch-screenshot {
+    max-height: 300px;
+}
+article img.patch-screenshot-6u {
+    max-height: 600px;
+}
+
 /* A caption reads as a caption, a notch below the body text. Furo leaves
    figcaption at the body size; its own `.caption-text` rules are scoped to the
    sidebar and the toctrees, so nothing here fights them. */

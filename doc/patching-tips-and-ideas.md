@@ -39,7 +39,7 @@ Out](modules/xy-ms-out.md), [UHJ Out](modules/uhj-out.md) or [Ears
 Out](modules/ears-out.md).
 
 ```{dropdown} Stereo Out decoder
-![patch: single source panning with Stereo Out](images/patches/first-patches-panning-stereo-out.png){height=300px}
+![patch: single source panning with Stereo Out](images/patches/first-patches-panning-stereo-out.png){.patch-screenshot}
 
 Stereo Out is a basic decoder. Even if the two virtual speakers are in the
 front, you can still hear the source when it is panned to the rear left and
@@ -57,7 +57,7 @@ hemisphere than with 1st order settings).
 ```
 
 ```{dropdown} XY-MS Out decoder
-![patch: single source panning with XY-MS Out](images/patches/first-patches-panning-xy-out.png){height=300px}
+![patch: single source panning with XY-MS Out](images/patches/first-patches-panning-xy-out.png){.patch-screenshot}
 
 XY-MS Out's **PATTERN** and **SPREAD** parameters, combined together, can
 decode the same ambisonic signal into a wide range of stereo images. Try
@@ -68,7 +68,7 @@ output order on Stereo In has no effect on the decoded stereo signal.
 ```
 
 ```{dropdown} UHJ Out decoder
-![patch: single source panning with UHJ Out](images/patches/first-patches-panning-uhj-out.png){height=300px}
+![patch: single source panning with UHJ Out](images/patches/first-patches-panning-uhj-out.png){.patch-screenshot}
 
 UHJ Out returns a stereo signal where you can hear the front and the rear
 hemispheres of the sound field at almost similar levels. The rear side is
@@ -79,7 +79,7 @@ output order on Stereo In has no effect on the decoded stereo signal.
 ```
 
 ```{dropdown} Ears Out decoder
-![patch: single source panning with Ears Out](images/patches/first-patches-panning-ears-out.png){height=300px}
+![patch: single source panning with Ears Out](images/patches/first-patches-panning-ears-out.png){.patch-screenshot}
 
 Unlike with the other stereo decoders above, with Ears Out (binaural
 decoding) you can hear the difference in coloration when modulating **ELEV**
@@ -91,7 +91,7 @@ on Stereo In. Changing the output order also has a noticeable effect.
 Multiple ways to rotate several sources (using noise in the examples below).
 
 ```{dropdown} Rotating (panning) four noise sources with Source4 In
-![patch: rotating four noise sources with Source4 In](images/patches/first-patches-rotate-source4.png){height=300px}
+![patch: rotating four noise sources with Source4 In](images/patches/first-patches-rotate-source4.png){.patch-screenshot}
 
 Four distinct noise sources are panned in different directions using
 [Source4 In](modules/source4-in.md), spun with [Spin](modules/spin.md)
@@ -109,7 +109,7 @@ and hear how it blurs (low order) or sharpens (high order) the spatial image.
 ```
 
 ```{dropdown} Panning four noise sources and rotating the whole sound field
-![patch: panning four noise sources and rotating the whole sound field](images/patches/first-patches-rotate-rotate.png){height=300px}
+![patch: panning four noise sources and rotating the whole sound field](images/patches/first-patches-rotate-rotate.png){.patch-screenshot}
 
 Like in the patch example above, four distinct noise sources are panned in
 different directions using [Source4 In](modules/source4-in.md). Here those
@@ -125,7 +125,7 @@ via Spin's **ACC**)...
 ```
 
 ```{dropdown} Rotating two identical (correlated) noise sources, opposite to each other
-![patch: rotating two correlated noise sources](images/patches/first-patches-rotate-correlated.png){height=300px}
+![patch: rotating two correlated noise sources](images/patches/first-patches-rotate-correlated.png){.patch-screenshot}
 
 The same noise source is duplicated then patched to
 [Smear](modules/smear.md), both sources are panned opposite to each other
@@ -141,3 +141,58 @@ anything. This is because the sources are panned such that they cancel each
 other. Try dialling in Smear's **AMOUNT**, and you start hearing something
 again, because the two sources are now decorrelated.
 ```
+
+## Going further
+
+### Directional third-party effects
+
+Examples of creative patching that combine SP4T ambisonic modules with
+third-party modules working with mono or stereo audio.
+
+Directional, arbitrary effects are achieved typically by decoding or extracting
+"directional" channels from an ambisonic signal (i.e., extracting regular audio
+channels each pointing in a direction, not extracting spherical harmonic
+channels from the ambisonic signal), processing those channels with any module
+working with regular audio, and finally re-encoding them back into an ambisonic
+signal.
+
+```{dropdown} Replacing a direction by another source
+![patch: Replacing a direction by another source](images/patches/first-patches-directional-fx-focus.png){.patch-screenshot-6u}
+
+A single source (VCO) is panned, i.e., encoded as a sound field, which is then
+filtered (spatial band-reject) at one "replacement" direction, where an
+alternative source (another VCO) is encoded instead.
+
+- The original VCO source is encoded with [Source4 In](modules/source4-in.md)
+  into field *A*; the source is set in motion by [Spin](modules/spin.md)
+  patched into Source4 In's **AZ** CV input.
+- Sound field *A* is filtered with [Focus](modules/focus.md) at the
+  "replacement" direction, in **CUT** mode, which lowers the level of any sound
+  coming from that direction.
+- Sound field *A* is also patched into [Probe](modules/probe.md), steered
+  towards the "replacement" direction; Probe's **ON AXIS** CV output is patched
+  into Focus's **LEVEL** CV input to enhance the ducking effect when the
+  original source crosses the "replacement" direction, and to clean up the
+  beam's side and rear lobes the rest of the time.
+- A second VCO source is encoded with another Source4 In instance into field
+  *B*; this source is oriented in the "replacement" direction, and Probe's
+  **ON AXIS** is also patched into a VCA between the VCO and Source4 In for a
+  cleaner source replacement effect.
+- Both fields *A* and *B* are summed together with [Mix3](modules/mix3.md) so
+  they sound like one field with the direction replaced by the second source;
+  the result is then decoded using [XY-MS Out](modules/xy-ms-out.md).
+
+To give a bit more movement:
+
+- Focus's **BEAM** output is patched into the **FM** input of both VCOs, so
+  there is some FM modulation going on when the original source is in the
+  vicinity of the "replacement" direction (the modulation being the part of sound
+  field *A* extracted at that direction before it is filtered out).
+- The "replacement" direction is itself modulated by another instance of Spin,
+  mapped to the **AZ** (azimuth) parameter of Focus, Probe and the second
+  Source4 In instance.
+
+Try turning the **FREQ** knob of either instance of Spin. Also try turning
+Probe's **Q** knob.
+```
+
