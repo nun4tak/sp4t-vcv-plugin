@@ -16,6 +16,7 @@ thread of the VCV Community forum.
 The following colours are used in all the patches below depending on the signal
 carried by a cable:
 
+- yellow: CV/oct signal
 - green: CV signal
 - red: "regular" audio signal
 - blue: ambisonic signal (polyphonic cable)
@@ -170,6 +171,26 @@ channels from the ambisonic signal), processing those channels with any module
 working with regular audio, and finally re-encoding them back into an ambisonic
 signal.
 
+```{dropdown} Decoding/encoding round-trip with effects inserted in between
+![patch: Decoding/encoding round-trip with effects inserted in between](images/patches/going-further-directional-fx-delays.png){.patch-screenshot-6u}
+
+{download}`Download the patch file <vcv-patches/going-further-directional-fx-delays.vcv>`
+
+A single VCO source is encoded as a sound field with [Stereo
+In](modules/stereo-in.md), panned by [Spin](modules/spin.md) patched into its
+**AZ** CV input (and into the VCO's **PWM** input as well, for a bit of
+timbral movement).
+
+The sound field then goes through a decoding/encoding round-trip with the
+[Channels Out](modules/channels-out.md) and [Channels
+In](modules/channels-in.md) twin modules, using the "Quad" layout preset
+(quadraphonic channels). In between, only two of the four channels go through a
+delay each, tuned slightly differently. The two other channels are used to
+modulate the time of the two delay effects, so only two directions of the
+Quad layout (front-left and rear-right) come back into the re-encoded field,
+which is finally decoded with [UHJ Out](modules/uhj-out.md).
+```
+
 ```{dropdown} Replacing a direction by another source
 ![patch: Replacing a direction by another source](images/patches/going-further-directional-fx-focus.png){.patch-screenshot-6u}
 
@@ -202,8 +223,8 @@ To give a bit more movement:
 
 - Focus's **BEAM** output is patched into the **FM** input of both VCOs, so
   there is some FM modulation going on when the original source is in the
-  vicinity of the "replacement" direction (the modulation being the part of sound
-  field *A* extracted at that direction before it is filtered out).
+  vicinity of the "replacement" direction (the modulation being the part of
+  sound field *A* extracted at that direction before it is filtered out).
 - The "replacement" direction is itself modulated by another instance of Spin,
   mapped to the **AZ** (azimuth) parameter of Focus, Probe and the second
   Source4 In instance.
