@@ -136,7 +136,7 @@ html_theme_options = {
         "color-header-background": "#0B0E14",
         "color-header-border": "#232834",
     },
-    "announcement": "🚧🚧🚧🚧🚧 This documentation is still <b>work in progress</b> (until the next release) 🚧🚧🚧🚧🚧",
+    # "announcement": "🚧🚧🚧🚧🚧 This documentation is still <b>work in progress</b> (until the next release) 🚧🚧🚧🚧🚧",
 }
 
 
